@@ -1,0 +1,3 @@
+const TIPO_CAMBIO_USD = 18.5;
+const PROPIEDADES_INICIALES = [
+    

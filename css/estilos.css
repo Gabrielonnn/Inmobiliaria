@@ -1,32 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
 :root {
-    --bg: #030817;
+    --fondo: #030817;
     --panel: #0b1427;
-    --card: #101a30;
-    --border: #1d2a43;
-    --text: #f5f7fb;
-    --muted: #93a1b8;
-    --gold: #ffa000;
-    --gold2: #ffc04d;
-    --green: #17a673;
+    --tarjeta: #101a30;
+    --borde: #1d2a43;
+    --texto: #f5f7fb;
+    --tenue: #93a1b8;
+    --dorado: #ffa000;
+    --dorado2: #ffc04d;
+    --verde: #17a673;
 }
-/* configuracion general*/
+
+/* Configuración general */
 * {
     box-sizing: border-box;
 }
+
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 90px;
 }
+
 body {
     margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--fondo);
+    color: var(--texto);
     font-family: 'DM Sans', Arial, sans-serif;
     font-size: 14px;
 }
-/*barra de navegacion*/
-.topbar {
+
+/* Barra de navegación */
+.barra-superior {
     height: 66px;
     padding: 0 3.5%;
     display: flex;
@@ -38,22 +43,26 @@ body {
     top: 0;
     z-index: 10;
 }
-.brand {
+
+.marca {
     font-weight: 800;
     color: #fff;
     text-decoration: none;
     font-size: 17px;
     white-space: nowrap;
 }
-.brand span {
-    color: var(--gold);
+
+.marca span {
+    color: var(--dorado);
 }
+
 nav {
     display: flex;
     align-items: center;
     gap: 20px;
     flex: 1;
 }
+
 nav a {
     color: #9ba8bc;
     text-decoration: none;
@@ -61,24 +70,28 @@ nav a {
     font-weight: 600;
     white-space: nowrap;
 }
+
 nav a:hover,
-nav a.active {
-    color: var(--gold);
+nav a.activo {
+    color: var(--dorado);
 }
-.top-actions {
+
+.acciones-superiores {
     display: flex;
     gap: 12px;
     align-items: center;
 }
-.menu-toggle {
+
+.boton-menu {
     display: none;
     background: none;
     color: white;
     border: 0;
     font-size: 22px;
 }
-/* botones */
-.btn {
+
+/* Botones */
+.boton {
     border: 0;
     border-radius: 8px;
     padding: 11px 16px;
@@ -90,33 +103,39 @@ nav a.active {
     align-items: center;
     gap: 7px;
 }
-.btn-gold {
-    background: var(--gold);
+
+.boton-dorado {
+    background: var(--dorado);
     color: #17130a;
 }
-.btn-gold:hover {
-    background: var(--gold2);
+
+.boton-dorado:hover {
+    background: var(--dorado2);
 }
-.btn-outline {
-    border: 1px solid var(--gold);
-    color: var(--gold);
+
+.boton-contorno {
+    border: 1px solid var(--dorado);
+    color: var(--dorado);
     background: transparent;
 }
-.icon-btn,
-.view-btn,
-.text-btn {
-    border: 1px solid var(--border);
+
+.boton-icono,
+.boton-vista,
+.boton-texto {
+    border: 1px solid var(--borde);
     background: #0d1729;
     color: #c3ccda;
     border-radius: 8px;
     padding: 9px 12px;
     cursor: pointer;
 }
-.icon-btn {
+
+.boton-icono {
     font-size: 17px;
 }
-/*seccion principal */
-.hero {
+
+/* Sección principal */
+.portada {
     margin: 42px auto 0;
     width: min(1200px, 94%);
     border: 1px solid #1c2941;
@@ -129,40 +148,43 @@ nav a.active {
     );
     padding: 55px 4.5% 42px;
 }
-.hero-content {
+
+.contenido-portada {
     text-align: center;
 }
-.eyebrow {
+
+.antetitulo {
     font-size: 10px;
     letter-spacing: 1.2px;
     font-weight: 800;
-    color: var(--gold);
+    color: var(--dorado);
     margin: 0 0 15px;
 }
-.hero h1 {
+
+.portada h1 {
     font-size: clamp(30px, 4vw, 48px);
     line-height: 1.13;
     letter-spacing: -1.7px;
     margin: 0 auto 14px;
     font-weight: 800;
 }
-.hero-copy {
+
+.texto-portada {
     color: #aab5c7;
     max-width: 660px;
     margin: 0 auto 30px;
     line-height: 1.6;
 }
 
-/*panel de busqueda */
-
-.search-panel {
+/* Panel de búsqueda */
+.panel-busqueda {
     border: 1px solid #1b2942;
     background: #050b19;
     border-radius: 15px;
     padding: 17px 18px;
 }
 
-.search-toolbar {
+.barra-busqueda {
     display: flex;
     justify-content: space-between;
     gap: 12px;
@@ -171,7 +193,7 @@ nav a.active {
     border-bottom: 1px solid #172238;
 }
 
-.tabs {
+.pestanas {
     display: flex;
     gap: 4px;
     flex-wrap: wrap;
@@ -180,8 +202,8 @@ nav a.active {
     padding: 4px;
 }
 
-.tab,
-.currency {
+.pestana,
+.moneda {
     border: 0;
     background: transparent;
     color: #8997ad;
@@ -191,14 +213,14 @@ nav a.active {
     cursor: pointer;
 }
 
-.tab.active,
-.currency.active {
-    background: var(--gold);
+.pestana.activa,
+.moneda.activa {
+    background: var(--dorado);
     color: #17130a;
     font-weight: 800;
 }
 
-.currency-switch {
+.selector-moneda {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -206,22 +228,21 @@ nav a.active {
     font-size: 11px;
 }
 
-.currency {
+.moneda {
     padding: 7px 9px;
     background: #111b30;
 }
 
-/* filtros,campos*/
-
-.filters {
+/* Filtros y campos */
+.filtros {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px 18px;
     padding: 17px 0;
 }
 
-.filters label,
-.form-grid label {
+.filtros label,
+.cuadricula-formulario label {
     display: grid;
     gap: 7px;
     color: #92a1b8;
@@ -243,14 +264,14 @@ select {
 
 input:focus,
 select:focus {
-    border-color: var(--gold);
+    border-color: var(--dorado);
 }
 
 select option {
     background: #111b30;
 }
 
-.filter-footer {
+.pie-filtros {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -258,25 +279,24 @@ select option {
     font-size: 11px;
 }
 
-.filter-footer span::first-letter {
-    color: var(--green);
+.pie-filtros span::first-letter {
+    color: var(--verde);
 }
 
-.text-btn {
+.boton-texto {
     border: 0;
     background: transparent;
     color: #8290a6;
 }
 
-/* catalogo de propiedades*/
-
-.catalog-section,
-.admin-section {
+/* Catálogo de propiedades */
+.seccion-catalogo,
+.seccion-administrativa {
     width: min(1200px, 94%);
     margin: 38px auto;
 }
 
-.section-heading {
+.encabezado-seccion {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -286,43 +306,42 @@ select option {
     margin-bottom: 24px;
 }
 
-.section-heading h2,
-.info-section h2,
-.tool-card h2 {
+.encabezado-seccion h2,
+.seccion-informativa h2,
+.tarjeta-herramienta h2 {
     font-size: 22px;
     margin: 0;
     letter-spacing: -0.5px;
 }
 
-.section-heading .eyebrow {
+.encabezado-seccion .antetitulo {
     margin-bottom: 6px;
 }
 
-.view-actions {
+.acciones-vista {
     display: flex;
     gap: 7px;
 }
 
-.view-btn {
+.boton-vista {
     font-size: 11px;
 }
 
-.view-btn.selected {
-    background: var(--gold);
+.boton-vista.seleccionada {
+    background: var(--dorado);
     color: #17130a;
-    border-color: var(--gold);
+    border-color: var(--dorado);
     font-weight: 800;
 }
 
-/* tarjetas de propiedades*/
-
-.property-grid {
+/* Tarjetas de propiedades */
+.cuadricula-propiedades {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
 }
 
-.property-card {
+.tarjeta-propiedad {
     border: 1px solid #1d2b44;
     border-radius: 14px;
     overflow: hidden;
@@ -330,20 +349,20 @@ select option {
     min-width: 0;
 }
 
-.property-image {
+.imagen-propiedad {
     height: 205px;
     position: relative;
     background: #111d33;
 }
 
-.property-image img {
+.imagen-propiedad img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
 
-.property-tag {
+.etiqueta-propiedad {
     position: absolute;
     top: 12px;
     left: 12px;
@@ -355,7 +374,7 @@ select option {
     font-weight: 800;
 }
 
-.heart {
+.corazon {
     position: absolute;
     right: 12px;
     top: 10px;
@@ -369,32 +388,33 @@ select option {
     font-size: 17px;
 }
 
-.heart.fav {
+.corazon.favorito {
     color: #ff435e;
 }
-/* informacion de propiedades */
-.property-body {
+
+/* Información de propiedades */
+.cuerpo-propiedad {
     padding: 15px;
 }
 
-.price {
+.precio {
     font-size: 18px;
     font-weight: 800;
     margin: 0 0 10px;
 }
 
-.location {
+.ubicacion {
     color: #9eacc0;
     font-size: 10px;
     margin-bottom: 10px;
 }
 
-.property-title {
+.titulo-propiedad {
     font-size: 14px;
     margin: 0 0 9px;
 }
 
-.features {
+.caracteristicas {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
@@ -402,14 +422,14 @@ select option {
     font-size: 10px;
 }
 
-.description {
+.descripcion {
     font-size: 10px;
     color: #8392a9;
     line-height: 1.55;
     margin: 12px 0;
 }
 
-.property-bottom {
+.pie-propiedad {
     border-top: 1px solid #1c2a42;
     padding: 11px 14px;
     display: flex;
@@ -417,8 +437,9 @@ select option {
     align-items: center;
     gap: 8px;
 }
-/* asesores,botones */
-.advisor {
+
+/* Asesores y botones pequeños */
+.asesor {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -433,19 +454,19 @@ select option {
     background: #263b59;
     display: grid;
     place-items: center;
-    color: var(--gold);
+    color: var(--dorado);
     font-weight: 800;
 }
 
-.advisor small,
-.agent-chip small {
+.asesor small,
+.ficha-asesor small {
     display: block;
     color: #7f8ea5;
     font-size: 9px;
     margin-top: 3px;
 }
 
-.small-btn {
+.boton-pequeno {
     background: #1c2a42;
     color: #dbe3ef;
     border: 0;
@@ -456,22 +477,24 @@ select option {
     cursor: pointer;
     white-space: nowrap;
 }
-/*estados, visibilidad*/
-.empty-state {
+
+/* Estados y visibilidad */
+.estado-vacio {
     text-align: center;
-    color: var(--muted);
+    color: var(--tenue);
     padding: 35px;
 }
 
-.hidden {
+.oculto {
     display: none !important;
 }
-/*seccion de informe*/
-.info-section {
+
+/* Sección informativa */
+.seccion-informativa {
     width: min(1200px, 94%);
     margin: 45px auto;
     padding: 28px 30px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--borde);
     border-radius: 15px;
     background: linear-gradient(110deg, #101b31, #080f1e);
     display: flex;
@@ -480,12 +503,13 @@ select option {
     gap: 20px;
 }
 
-.info-section p:not(.eyebrow) {
-    color: var(--muted);
+.seccion-informativa p:not(.antetitulo) {
+    color: var(--tenue);
     line-height: 1.6;
 }
-/* herramientas */
-.tools-grid {
+
+/* Herramientas */
+.cuadricula-herramientas {
     width: min(1200px, 94%);
     margin: 35px auto;
     display: grid;
@@ -493,49 +517,50 @@ select option {
     gap: 18px;
 }
 
-.tool-card {
+.tarjeta-herramienta {
     padding: 25px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--borde);
     border-radius: 15px;
     background: #0b1426;
 }
 
-.tool-card > p:not(.eyebrow) {
-    color: var(--muted);
+.tarjeta-herramienta > p:not(.antetitulo) {
+    color: var(--tenue);
     line-height: 1.6;
 }
 
-.form-grid {
+.cuadricula-formulario {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     margin: 18px 0;
 }
 
-.calculation-result {
-    color: var(--gold2) !important;
+.resultado-calculo {
+    color: var(--dorado2) !important;
     font-weight: 800;
 }
 
-.tool-card small {
+.tarjeta-herramienta small {
     color: #78879e;
     font-size: 10px;
 }
 
-.stack-form {
+.formulario-apilado {
     display: grid;
     gap: 11px;
     margin-top: 18px;
 }
 
-.stack-form label {
+.formulario-apilado label {
     display: grid;
     gap: 7px;
-    color: var(--muted);
+    color: var(--tenue);
     font-size: 11px;
 }
-/* asesores*/
-.agent-chip {
+
+/* Asesores */
+.ficha-asesor {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -543,45 +568,47 @@ select option {
     padding: 12px 17px;
     border-radius: 10px;
 }
-/*panel administrativo*/
-.admin-stats {
+
+/* Panel administrativo */
+.estadisticas-admin {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
 }
 
-.admin-stats div {
+.estadisticas-admin div {
     background: #101b30;
-    border: 1px solid var(--border);
+    border: 1px solid var(--borde);
     padding: 18px;
     border-radius: 10px;
 }
 
-.admin-stats strong {
+.estadisticas-admin strong {
     display: block;
     font-size: 25px;
-    color: var(--gold);
+    color: var(--dorado);
 }
 
-.admin-stats span {
-    color: var(--muted);
+.estadisticas-admin span {
+    color: var(--tenue);
     font-size: 11px;
 }
 
-.demo-label {
+.etiqueta-demo {
     font-size: 10px;
     color: #8b9ab0;
 }
 
-.request-list {
+.lista-solicitudes {
     margin-top: 15px;
-    color: var(--muted);
+    color: var(--tenue);
     font-size: 12px;
     line-height: 1.8;
 }
-/* pie de pagina */
+
+/* Pie de página */
 footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--borde);
     padding: 25px 4%;
     display: flex;
     justify-content: space-between;
@@ -591,17 +618,18 @@ footer {
     font-size: 11px;
 }
 
-.footer-note {
+.nota-pie {
     max-width: 360px;
     text-align: right;
 }
-/* venanas modales*/
+
+/* Ventanas modales */
 .modal {
     width: min(540px, 92%);
     max-height: 88vh;
     overflow: auto;
     background: #0b1426;
-    color: var(--text);
+    color: var(--texto);
     border: 1px solid #293852;
     border-radius: 16px;
     padding: 28px;
@@ -615,7 +643,7 @@ footer {
     margin-top: 0;
 }
 
-.modal-close {
+.cerrar-modal {
     float: right;
     background: none;
     border: 0;
@@ -624,14 +652,15 @@ footer {
     cursor: pointer;
 }
 
-.detail-image {
+.imagen-detalle {
     width: 100%;
     height: 230px;
     object-fit: cover;
     border-radius: 10px;
 }
-/* notificaciones */
-.toast {
+
+/* Notificaciones */
+.notificacion {
     position: fixed;
     bottom: 22px;
     left: 50%;
@@ -647,18 +676,18 @@ footer {
     z-index: 30;
 }
 
-.toast.show {
+.notificacion.visible {
     opacity: 1;
 }
 
-.demo-warning {
+.advertencia-demo {
     color: #ffc04d;
     font-size: 11px;
 }
-/*tablet*/
-@media (max-width: 900px) {
 
-    .topbar {
+/* Tabletas */
+@media (max-width: 900px) {
+    .barra-superior {
         gap: 15px;
         padding: 0 3%;
     }
@@ -671,23 +700,23 @@ footer {
         font-size: 10px;
     }
 
-    .top-actions .btn {
+    .acciones-superiores .boton {
         padding: 9px;
     }
 
-    .property-grid {
+    .cuadricula-propiedades {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-/*moviles*/
-@media (max-width: 650px) {
 
-    .topbar {
+/* Móviles */
+@media (max-width: 650px) {
+    .barra-superior {
         height: 60px;
         justify-content: space-between;
     }
 
-    .menu-toggle {
+    .boton-menu {
         display: block;
         order: 3;
     }
@@ -702,83 +731,83 @@ footer {
         padding: 18px;
         flex-direction: column;
         align-items: flex-start;
-        border-bottom: 1px solid var(--border);
+        border-bottom: 1px solid var(--borde);
     }
 
-    nav.open {
+    nav.abierto {
         display: flex;
     }
 
-    .top-actions {
+    .acciones-superiores {
         margin-left: auto;
     }
 
-    .top-actions .btn {
+    .acciones-superiores .boton {
         font-size: 10px;
     }
 
-    .icon-btn {
+    .boton-icono {
         padding: 7px;
     }
 
-    .hero {
+    .portada {
         margin-top: 18px;
         padding: 36px 16px 20px;
     }
 
-    .hero h1 {
+    .portada h1 {
         font-size: 31px;
     }
 
-    .search-toolbar {
+    .barra-busqueda {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .tabs {
+    .pestanas {
         width: 100%;
     }
 
-    .tab {
+    .pestana {
         flex: 1;
         padding: 8px 5px;
         font-size: 9px;
     }
 
-    .filters {
+    .filtros {
         grid-template-columns: 1fr;
         gap: 12px;
     }
 
-    .property-grid {
+    .cuadricula-propiedades {
         grid-template-columns: 1fr;
     }
 
-    .property-image {
+    .imagen-propiedad {
         height: 220px;
     }
 
-    .section-heading {
+    .encabezado-seccion {
         align-items: flex-start;
         flex-direction: column;
     }
 
-    .view-actions {
+    .acciones-vista {
         width: 100%;
         overflow: auto;
     }
 
-    .tools-grid {
+    .cuadricula-herramientas {
         grid-template-columns: 1fr;
     }
 
-    .info-section {
+    .seccion-informativa {
         align-items: flex-start;
         flex-direction: column;
         padding: 22px;
     }
 
-    .form-grid {
+    .cuadricula-formulario {
         grid-template-columns: 1fr 1fr;
     }
 
@@ -787,11 +816,11 @@ footer {
         align-items: flex-start;
     }
 
-    .footer-note {
+    .nota-pie {
         text-align: left;
     }
 
-    .admin-stats {
+    .estadisticas-admin {
         grid-template-columns: 1fr 1fr;
     }
 }
