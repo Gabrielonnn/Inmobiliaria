@@ -9,144 +9,139 @@
 </head>
 <body>
   <header class="barra-superior">
-    <a class="marca" href="#inicio">Inmobiliaria <span>Sagi</span></a>
+    <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
     <button class="boton-menu" id="botonMenu" aria-label="Abrir menú">☰</button>
     <nav id="navegacionPrincipal">
-      <a class="activo" href="#propiedades">Propiedades</a>
-      <a href="#preventas">Preventas</a>
-      <a href="#simulador">Simulador</a>
-      <a href="#valuar">Vender / Rentar</a>
-      <a href="#asesores">Asesores</a>
-      <a href="#panel">Panel</a>
+      <a class="activo" href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
+      <a href="#preventas" data-ir-vista="vistaPreventas">Preventas</a>
+      <a href="#simulador" data-ir-vista="vistaSimulador">Simulador</a>
+      <a href="#valuar" data-ir-vista="vistaValuar">Valuar</a>
+      <a href="#asesores" data-ir-vista="vistaAsesores">Asesores</a>
+      <a href="#panelAsesor" data-ir-vista="vistaPanelAsesor">Panel Asesor</a>
+      <a href="#sofomAsesor" data-ir-vista="vistaSofomAsesor">SOFOM Asesor</a>
+      <a href="#gerencia" data-ir-vista="vistaGerencia">Gerencia</a>
     </nav>
     <div class="acciones-superiores">
+      <button class="boton boton-contorno" data-abrir="modalCita"> Pedir Crédito SOFOM</button>
       <button class="boton-icono" id="atajoFavoritos" title="Ver favoritos">♡ <span id="contadorFavoritos">0</span></button>
-      <button class="boton boton-dorado" data-abrir="modalCita">▣ Agendar cita / Solicitar</button>
+      <button class="boton boton-dorado" data-abrir="modalCita"> Agendar Cita</button>
     </div>
   </header>
 
   <main>
-    <section class="portada" id="inicio">
-      <div class="contenido-portada">
-        <p class="antetitulo">INMOBILIARIA SAGI × CREDIX SOFOM · PORTAFOLIO DE INMUEBLES EXCLUSIVOS</p>
-        <h1>Encuentra tu próximo hogar<br>o desarrollo de inversión</h1>
-        <p class="texto-portada">Residencias de autor, penthouses panorámicos y espacios corporativos en las zonas de mayor plusvalía de México, con financiamiento y respaldos de Credix SOFOM.</p>
-      </div>
+    <!-- PANTALLA DE INICIO (ÚNICA VISIBLE AL CARGAR) -->
+    <div id="vistaInicio" class="vista-pagina">
+      <section class="portada" id="inicio">
+        <div class="contenido-portada">
+          <p class="antetitulo">INMOBILIARIA SAGI · PORTAFOLIO DE INMUEBLES EXCLUSIVOS</p>
+          <h1>Encuentra tu próximo hogar<br>o desarrollo de inversión</h1>
+          <p class="texto-portada">Residencias de autor, penthouses panorámicos y espacios corporativos en las zonas de mayor plusvalía de México.</p>
+        </div>
 
-      <div class="panel-busqueda" aria-label="Buscador de propiedades">
-        <div class="barra-busqueda">
-          <div class="pestanas" id="pestanasOperacion">
-            <button class="pestana activa" data-operacion="Todos">Todos los inmuebles</button>
-            <button class="pestana" data-operacion="Venta">Comprar (Venta)</button>
-            <button class="pestana" data-operacion="Renta">Rentar</button>
-            <button class="pestana" data-operacion="Preventa">Preventas e inversión</button>
+        <div class="panel-busqueda" aria-label="Buscador de propiedades">
+          <div class="barra-busqueda">
+            <div class="pestanas" id="pestanasOperacion">
+              <button class="pestana activa" data-operacion="Todos">Todos los Inmuebles</button>
+              <button class="pestana" data-operacion="Venta">Comprar (Venta)</button>
+              <button class="pestana" data-operacion="Renta">Rentar</button>
+              <button class="pestana" data-operacion="Preventa">Preventas &amp; Inversión</button>
+            </div>
+            <div class="selector-moneda">
+              <span>Moneda:</span>
+              <button class="moneda activa" data-moneda="MXN">MXN ($)</button>
+              <button class="moneda" data-moneda="USD">USD ($)</button>
+            </div>
           </div>
-          <div class="selector-moneda">
-            <span>Moneda:</span>
-            <button class="moneda activa" data-moneda="MXN">MXN ($)</button>
-            <button class="moneda" data-moneda="USD">USD ($)</button>
+
+          <div class="filtros filtros-cuatro">
+            <label> Ciudad / Zona
+              <select id="filtroCiudad">
+                <option value="">Todas las ciudades</option>
+                <option>Mazatlán</option>
+                <option>Ciudad de México</option>
+                <option>Guadalajara</option>
+                <option>Monterrey</option>
+                <option>San Pedro Garza García</option>
+              </select>
+            </label>
+            <label> Tipo de Inmueble
+              <select id="filtroTipo">
+                <option value="">Cualquier tipología</option>
+                <option>Casa</option>
+                <option>Departamento</option>
+                <option>Penthouse</option>
+                <option>Local comercial</option>
+                <option>Oficina</option>
+                <option>Terreno</option>
+                <option>Bodega</option>
+              </select>
+            </label>
+            <label>Recámaras Mínimas
+              <select id="filtroRecamaras">
+                <option value="0">Indiferente</option>
+                <option value="1">1 o más</option>
+                <option value="2">2 o más</option>
+                <option value="3">3 o más</option>
+                <option value="4">4 o más</option>
+              </select>
+            </label>
+            <label> Palabra clave
+              <input id="filtroPalabraClave" type="search" placeholder="Alberca, Polanco, Terraza...">
+            </label>
+          </div>
+
+          <div class="pie-filtros">
+            <span id="conteoResultados">Mostrando propiedades disponibles</span>
+            <button class="boton-texto" id="limpiarFiltros">↻ Limpiar Filtros</button>
           </div>
         </div>
+      </section>
 
-        <div class="filtros">
-          <label>📍 Ciudad / Zona
-            <select id="filtroCiudad">
-              <option value="">Todas las ciudades</option>
-              <option>Mazatlán</option>
-              <option>Ciudad de México</option>
-              <option>Guadalajara</option>
-              <option>Monterrey</option>
-              <option>San Pedro Garza García</option>
-            </select>
-          </label>
-          <label>▣ Tipo de inmueble
-            <select id="filtroTipo">
-              <option value="">Cualquier tipología</option>
-              <option>Casa</option>
-              <option>Departamento</option>
-              <option>Penthouse</option>
-              <option>Local comercial</option>
-              <option>Oficina</option>
-              <option>Terreno</option>
-              <option>Bodega</option>
-            </select>
-          </label>
-          <label>Recámaras mínimas
-            <select id="filtroRecamaras">
-              <option value="0">Indiferente</option>
-              <option value="1">1 o más</option>
-              <option value="2">2 o más</option>
-              <option value="3">3 o más</option>
-              <option value="4">4 o más</option>
-            </select>
-          </label>
-          <label>🔎 Palabra clave
-            <input id="filtroPalabraClave" type="search" placeholder="Alberca, Polanco, terraza...">
-          </label>
+      <section class="seccion-catalogo" id="propiedades">
+        <div class="encabezado-seccion">
+          <div>
+            <h2>Catálogo de Inmuebles</h2>
+          </div>
+          <div class="acciones-vista">
+            <button class="boton-vista" id="mostrarFavoritos">♡ Favoritos (<span id="contadorFavoritos2">0</span>)</button>
+            <button class="boton-vista seleccionada"> Cuadrícula</button>
+            <button class="boton-vista" id="avisoMapa"> Mapa</button>
+          </div>
         </div>
+        <div class="cuadricula-propiedades" id="cuadriculaPropiedades"></div>
+        <p class="estado-vacio oculto" id="estadoVacio">No encontramos propiedades con esos filtros. Prueba modificando tu búsqueda.</p>
+      </section>
+    </div>
 
-        <div class="pie-filtros">
-          <span id="conteoResultados">Mostrando propiedades disponibles</span>
-          <button class="boton-texto" id="limpiarFiltros">↻ Limpiar filtros</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="seccion-catalogo" id="propiedades">
-      <div class="encabezado-seccion">
-        <div>
-          <p class="antetitulo">PORTAFOLIO SAGI</p>
-          <h2>Catálogo de inmuebles</h2>
-        </div>
-        <div class="acciones-vista">
-          <button class="boton-vista" id="mostrarFavoritos">♡ Favoritos (<span id="contadorFavoritos2">0</span>)</button>
-          <button class="boton-vista seleccionada">▦ Cuadrícula</button>
-          <button class="boton-vista" id="avisoMapa">♧ Mapa</button>
-        </div>
-      </div>
-      <div class="cuadricula-propiedades" id="cuadriculaPropiedades"></div>
-      <p class="estado-vacio oculto" id="estadoVacio">No encontramos propiedades con esos filtros. Prueba modificando tu búsqueda o guarda una alerta.</p>
-    </section>
-
-    <section class="seccion-informativa" id="preventas">
+    <!-- VISTAS SECUNDARIAS (OCULTAS AL INICIO, SE ABREN DESDE EL MENÚ) -->
+    <section id="vistaPreventas" class="seccion-informativa vista-pagina oculto">
       <div>
         <p class="antetitulo">OPORTUNIDADES SAGI</p>
         <h2>Preventas e inversión</h2>
         <p>Explora proyectos con potencial de crecimiento, opciones para invertir y precalificación con Credix SOFOM.</p>
       </div>
-      <a class="boton boton-contorno" href="#propiedades">Explorar propiedades</a>
+      <button class="boton boton-contorno" data-ir-vista="vistaInicio">Explorar propiedades</button>
     </section>
 
-    <section class="cuadricula-herramientas">
-      <article class="tarjeta-herramienta" id="simulador">
+    <section id="vistaSimulador" class="seccion-catalogo vista-pagina oculto">
+      <article class="tarjeta-herramienta">
         <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
         <h2>Simulador hipotecario y solvencia</h2>
-        <p>Calcula una mensualidad estimada con base en el precio, enganche, tasa y plazo para tu evaluación con Credix SOFOM.</p>
+        <p>Calcula una mensualidad estimada con base en el precio, enganche, tasa y plazo.</p>
         <div class="cuadricula-formulario">
-          <label>Precio de la propiedad (MXN)
-            <input id="precioCredito" type="number" value="2500000" min="1">
-          </label>
-          <label>Enganche (%)
-            <input id="enganchePorcentaje" type="number" value="20" min="0" max="99">
-          </label>
-          <label>Tasa anual (%)
-            <input id="tasaAnual" type="number" value="10.5" min="0" step="0.1">
-          </label>
-          <label>Plazo (años)
-            <select id="plazoAnios">
-              <option>10</option>
-              <option selected>15</option>
-              <option>20</option>
-              <option>25</option>
-            </select>
-          </label>
+          <label>Precio de la propiedad (MXN)<input id="precioCredito" type="number" value="2500000" min="1"></label>
+          <label>Enganche (%)<input id="enganchePorcentaje" type="number" value="20" min="0" max="99"></label>
+          <label>Tasa anual (%)<input id="tasaAnual" type="number" value="10.5" min="0" step="0.1"></label>
+          <label>Plazo (años)<select id="plazoAnios"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label>
         </div>
         <button class="boton boton-dorado" id="calcularCredito">Calcular mensualidad</button>
         <p class="resultado-calculo" id="resultadoCredito">Ingresa los datos para calcular.</p>
         <small>Estimación ilustrativa; la autorización definitiva depende del dictamen de Financiera Credix SOFOM.</small>
       </article>
+    </section>
 
-      <article class="tarjeta-herramienta" id="valuar">
+    <section id="vistaValuar" class="seccion-catalogo vista-pagina oculto">
+      <article class="tarjeta-herramienta">
         <p class="antetitulo">SERVICIO PARA PROPIETARIOS (UC2 / UC4)</p>
         <h2>¿Quieres vender o poner en renta?</h2>
         <p>Registra los datos de tu inmueble para iniciar el avalúo, validación del asesor y aprobación del Gerente Regional.</p>
@@ -174,7 +169,7 @@
       </article>
     </section>
 
-    <section class="seccion-informativa seccion-asesores" id="asesores">
+    <section id="vistaAsesores" class="seccion-informativa seccion-asesores vista-pagina oculto">
       <div>
         <p class="antetitulo">ATENCIÓN PERSONALIZADA</p>
         <h2>Asesores inmobiliarios</h2>
@@ -186,20 +181,100 @@
       </div>
     </section>
 
-    <section class="seccion-administrativa" id="panel">
+    <section id="vistaPanelAsesor" class="panel-asesor-seccion vista-pagina oculto">
+      <div class="barra-subpestanas-asesor">
+        <div class="subpestanas-asesor">
+          <button class="subpestana-asesor activa" id="pestanaContratos"> Contratos &amp; Cobranza <span class="insignia-conteo" id="conteoContratos">4</span></button>
+          <button class="subpestana-asesor" id="pestanaRecordatorios"> Recordatorios (Visitas, Firmas &amp; Avalúos) <span class="insignia-alerta" id="conteoRecordatorios">9</span></button>
+        </div>
+        <button class="boton boton-dorado" id="botonNuevoContrato">+ Generar Nuevo Contrato</button>
+      </div>
+
+      <div id="vistaContratosAsesor">
+        <div class="kpis-contratos">
+          <article class="tarjeta-kpi">
+            <span>CONTRATOS VIGENTES</span>
+            <strong id="kpiVigentes">3</strong>
+            <small id="kpiTotalesTexto">de 4 totales</small>
+            <em class="texto-verde">Instrumentos en curso legal</em>
+          </article>
+          <article class="tarjeta-kpi">
+            <span>VALOR DE CARTERA</span>
+            <strong class="texto-dorado" id="kpiCartera">$57.7M</strong>
+            <small>MXN</small>
+            <em class="texto-tenue">Monto acumulado contractual</em>
+          </article>
+          <article class="tarjeta-kpi">
+            <span>MONTO COBRADO</span>
+            <strong class="texto-verde" id="kpiCobrado">$39.89M</strong>
+            <small>MXN</small>
+            <div class="barra-progreso"><span id="barraCobrado" style="width: 69%;"></span></div>
+            <em class="texto-tenue" id="porcentajeCobrado">69%</em>
+          </article>
+          <article class="tarjeta-kpi">
+            <span>POR VENCER (&lt;30 DÍAS)</span>
+            <strong class="texto-naranja" id="kpiPorVencer">1</strong>
+            <small>&nbsp;</small>
+            <em class="texto-naranja">Atención notarial requerida</em>
+          </article>
+        </div>
+
+        <div class="rejilla-contratos">
+          <aside class="columna-lista-contratos">
+            <input type="search" id="buscarContrato" placeholder="🔍 Buscar por folio, cliente, RFC o asesor...">
+            <div class="filtros-contrato">
+              <label>Estado de Vigencia
+                <select id="filtroEstadoContrato">
+                  <option value="">Todos los Estados</option>
+                  <option value="VIGENTE">Vigente</option>
+                  <option value="POR VENCER">Por vencer</option>
+                  <option value="CONCLUIDO">Concluido</option>
+                </select>
+              </label>
+              <label>Tipo de Contrato
+                <select id="filtroTipoContrato">
+                  <option value="">Todos los Tipos</option>
+                  <option value="COMPRAVENTA">Compraventa</option>
+                  <option value="ARRENDAMIENTO">Arrendamiento</option>
+                </select>
+              </label>
+            </div>
+            <div class="lista-tarjetas-contrato" id="listaContratos"></div>
+          </aside>
+
+          <article class="detalle-contrato" id="detalleContrato"></article>
+        </div>
+      </div>
+
+      <div class="vista-recordatorios oculto" id="vistaRecordatoriosAsesor">
+        <p class="antetitulo">AGENDA OPERATIVA (UC1 – UC4)</p>
+        <h3>Recordatorios de visitas, firmas notariales y avalúos</h3>
+        <div class="lista-recordatorios" id="listaRecordatorios"></div>
+      </div>
+    </section>
+
+    <section id="vistaSofomAsesor" class="seccion-administrativa vista-pagina oculto">
       <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">FLUJO OPERATIVO UC1–UC4 · GESTIÓN LOCAL DE DEMOSTRACIÓN</p>
-          <h2>Panel de operaciones y solicitudes</h2>
+          <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1 / UC3)</p>
+          <h2>Bandeja de solicitudes de crédito y solvencia</h2>
         </div>
-        <span class="etiqueta-demo">Datos guardados en este navegador</span>
+      </div>
+      <div class="lista-solicitudes" id="listaSolicitudes">Aún no hay solicitudes registradas.</div>
+    </section>
+
+    <section id="vistaGerencia" class="seccion-administrativa vista-pagina oculto">
+      <div class="encabezado-seccion">
+        <div>
+          <p class="antetitulo">GERENCIA REGIONAL · APROBACIÓN Y REPORTES (UC2 / UC4)</p>
+          <h2>Supervisión de altas y cartera regional</h2>
+        </div>
       </div>
       <div class="estadisticas-admin">
-        <div><strong id="totalCitas">0</strong><span>Citas y solicitudes (UC1 / UC3)</span></div>
+        <div><strong id="totalCitas">0</strong><span>Citas y créditos (UC1 / UC3)</span></div>
         <div><strong id="totalValuaciones">0</strong><span>Consignaciones y avalúos (UC2 / UC4)</span></div>
         <div><strong id="totalFavoritos">0</strong><span>Favoritos</span></div>
       </div>
-      <div class="lista-solicitudes" id="listaSolicitudes">Aún no hay solicitudes registradas.</div>
     </section>
   </main>
 
@@ -247,5 +322,6 @@
   <script src="js/propiedades.js"></script>
   <script src="js/app.js"></script>
   <script src="js/filtros.js"></script>
+  <script src="js/contratos.js"></script>
 </body>
 </html>
