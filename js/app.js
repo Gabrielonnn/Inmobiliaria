@@ -155,6 +155,61 @@ function iniciarCitaPropiedad(idPropiedad) {
 }
 
 // =========================================================================
+// SUBIDA DE IMAGEN A SUPABASE STORAGE (UC2) -> URL CORTA PARA VARCHAR(500)
+// =========================================================================
+async function subirImagenPropiedadASupabase(archivo) {
+    if (!archivo) {
+        return "imagenes/id_1_2.jpg";
+    }
+
+    if (typeof supabaseClient === "undefined" || !supabaseClient?.storage) {
+        throw new Error("Supabase Storage no está disponible.");
+    }
+
+    const blobComprimido = await new Promise((resolve) => {
+        const lector = new FileReader();
+        lector.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const maxAncho = 900;
+                const escala = img.width > maxAncho ? maxAncho / img.width : 1;
+                const canvas = document.createElement("canvas");
+                canvas.width = Math.round(img.width * escala);
+                canvas.height = Math.round(img.height * escala);
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                canvas.toBlob((blob) => resolve(blob || archivo), "image/jpeg", 0.8);
+            };
+            img.onerror = () => resolve(archivo);
+            img.src = String(ev.target?.result || "");
+        };
+        lector.onerror = () => resolve(archivo);
+        lector.readAsDataURL(archivo);
+    });
+
+    const nombreUnico = `uc2_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.jpg`;
+
+    const { error: errUpload } = await supabaseClient
+        .storage
+        .from("propiedades")
+        .upload(nombreUnico, blobComprimido, {
+            contentType: "image/jpeg",
+            upsert: false
+        });
+
+    if (errUpload) {
+        throw new Error(`Error al subir foto a Storage: ${errUpload.message}`);
+    }
+
+    const { data: publicData } = supabaseClient
+        .storage
+        .from("propiedades")
+        .getPublicUrl(nombreUnico);
+
+    return publicData?.publicUrl || "imagenes/id_1_2.jpg";
+}
+
+// =========================================================================
 // SINCRONIZACIÓN CON LAS 15 TABLAS DE SUPABASE
 // =========================================================================
 async function cargarCatalogosYActoresDesdeSupabase() {
@@ -300,10 +355,11 @@ async function registrarConsignacionUC2(datosForm) {
         .single();
     if (errProp) throw errProp;
 
-    await supabaseClient.from("FotografiaPropiedad").insert([{
+    const { error: errFoto } = await supabaseClient.from("FotografiaPropiedad").insert([{
         idPropiedad: propNueva.idPropiedad,
         urlFotografia: datosForm.imagen || "imagenes/id_1_2.jpg"
     }]);
+    if (errFoto) throw errFoto;
 
     const folio = `VTA-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
     const hoy = new Date().toISOString().slice(0, 10);
@@ -324,24 +380,6 @@ async function registrarConsignacionUC2(datosForm) {
     if (errOp) throw errOp;
 
     return { folio, idPropiedad: propNueva.idPropiedad };
-    
-    function leerArchivoComoDataURL(archivo, maxBytes = 1500000) {
-        return new Promise((resolve, reject) => {
-            if (!archivo) {
-                resolve("imagenes/id_1_2.jpg");
-                return;
-            }
-            if (archivo.size > maxBytes) {
-                reject(new Error("La imagen supera el límite recomendado de 1.5 MB para la demo."));
-                return;
-            }
-            const lector = new FileReader();
-            lector.onload = () => resolve(String(lector.result || "imagenes/id_1_2.jpg"));
-            lector.onerror = () => reject(new Error("No se pudo leer el archivo de imagen."));
-            lector.readAsDataURL(archivo);
-        });
-    }
-
 }
 
 // =========================================================================
@@ -607,22 +645,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     });
 
-    // Submit UC2: Venta de Casa / Consignación
-    document.getElementById("formularioValuacion")?.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const datos = Object.fromEntries(new FormData(e.target).entries());
-        try {
-            const { folio, idPropiedad } = await registrarConsignacionUC2(datos);
-            e.target.reset();
-            await recargarTodoDesdeSupabase();
-            mostrarNotificacion(`Propiedad #${idPropiedad} (${folio}) guardada en Supabase en estado "En Revision".`);
-            activarVista("vistaGerencia");
-        } catch (err) {
-            console.error(err);
-            mostrarNotificacion("Error al registrar propiedad en Supabase.");
-        }
-    });
-
     // Vista previa al elegir imagen en UC2
     document.getElementById("inputImagenValuacion")?.addEventListener("change", (e) => {
         const archivo = e.target.files?.[0];
@@ -636,15 +658,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         lector.readAsDataURL(archivo);
     });
 
-    // Submit UC2: Venta de Casa / Consignación con imagen subida por el cliente
+    // Submit UC2: Venta de Casa / Consignación con subida a Supabase Storage
     document.getElementById("formularioValuacion")?.addEventListener("submit", async (e) => {
         e.preventDefault();
         const form = e.target;
         const datos = Object.fromEntries(new FormData(form).entries());
-        const archivoImagen = form.querySelector('input[name="archivoImagen"]')?.files?.[0];
+        const archivoImagen = document.getElementById("inputImagenValuacion")?.files?.[0];
 
         try {
-            const urlFotografia = await leerArchivoComoDataURL(archivoImagen);
+            const urlFotografia = await subirImagenPropiedadASupabase(archivoImagen);
             const { folio, idPropiedad } = await registrarConsignacionUC2({
                 ...datos,
                 imagen: urlFotografia
