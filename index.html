@@ -25,6 +25,7 @@
       <button class="boton boton-contorno" data-abrir="modalCita">Pedir Crédito SOFOM</button>
       <button class="boton-icono" id="atajoFavoritos" title="Ver favoritos">♡ <span id="contadorFavoritos">0</span></button>
       <button class="boton boton-dorado" data-abrir="modalCita">Agendar Cita (UC1)</button>
+      <button class="boton boton-contorno" id="botonAbrirLogin" type="button">Iniciar Sesión</button>
     </div>
   </header>
 
@@ -441,12 +442,38 @@
       <button class="boton boton-dorado" type="submit">Ejecutar Formalización y Guardar</button>
     </form>
   </dialog>
-
+  <dialog class="modal" id="modalLogin">
+    <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
+    <p class="antetitulo">CONTROL DE ACCESO · INMOBILIARIA SAGI</p>
+    <h2>Iniciar sesión</h2>
+    <p class="texto-portada" style="margin:0 0 16px;text-align:left;font-size:12px;">
+      Selecciona tu rol para habilitar las vistas y permisos correspondientes.
+    </p>
+    <form id="formularioLogin" class="formulario-apilado">
+      <label>Correo o usuario
+        <input name="usuario" type="text" placeholder="ej. asesor@sagi.mx" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" placeholder="••••••••" required>
+      </label>
+      <label>Rol de acceso
+        <select name="rol" id="selectRolLogin" required>
+          <option value="cliente">Cliente</option>
+          <option value="asesor">Asesor</option>
+          <option value="valuador">Valuador</option>
+          <option value="credix_sofom">Credix SOFOM</option>
+          <option value="gerente">Gerente</option>
+        </select>
+      </label>
+      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
+    </form>
+  </dialog>
   <div class="notificacion" id="notificacion" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase.js"></script>
   <script src="js/propiedades.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
   <script src="js/filtros.js"></script>
   <script src="js/contratos.js"></script>

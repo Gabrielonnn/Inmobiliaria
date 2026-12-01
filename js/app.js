@@ -39,24 +39,28 @@ function formatearPrecio(mxn, esRenta = false) {
 }
 
 function activarVista(idVista) {
-    const vistas = document.querySelectorAll(".vista-pagina");
-    let encontrada = false;
-    vistas.forEach((vista) => {
-        const esObjetivo = vista.id === idVista;
-        vista.classList.toggle("oculto", !esObjetivo);
-        if (esObjetivo) encontrada = true;
-    });
+    const vistaSolicitada = idVista || "vistaInicio";
+    let vistaFinal = vistaSolicitada;
 
-    if (!encontrada) {
-        document.getElementById("vistaInicio")?.classList.remove("oculto");
-        idVista = "vistaInicio";
+    if (typeof tienePermisoVista === "function" && !tienePermisoVista(vistaSolicitada)) {
+        if (typeof mostrarNotificacion === "function") {
+        mostrarNotificacion("Tu rol actual no tiene permisos para acceder a esa sección.");
+        }
+        vistaFinal = "vistaInicio";
     }
 
-    document.querySelectorAll("#navegacionPrincipal a").forEach((enlace) => {
-        enlace.classList.toggle("activo", enlace.dataset.irVista === idVista);
+    document.querySelectorAll(".vista-pagina").forEach((seccion) => {
+        seccion.classList.toggle("oculto", seccion.id !== vistaFinal);
     });
 
-    document.getElementById("navegacionPrincipal")?.classList.remove("abierto");
+    document.querySelectorAll("#navegacionPrincipal a").forEach((enlace) => {
+        enlace.classList.toggle("activo", enlace.dataset.irVista === vistaFinal);
+    });
+
+    if (typeof aplicarPermisosEnInterfaz === "function") {
+        aplicarPermisosEnInterfaz();
+    }
+
     window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
