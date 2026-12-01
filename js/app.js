@@ -37,6 +37,14 @@ function escaparHtml(valor) {
     })[caracter]);
 }
 
+function textoVisibleSinCodigosUC(valor) {
+    return String(valor ?? "")
+        .replace(/\s*\(?UC[12]\)?/gi, "")
+        .replace(/\s*[/–-]\s*$/, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+}
+
 function obtenerCategoriaGerencia(estado) {
     const estadoNormalizado = normalizarTexto(estado);
     if (estadoNormalizado.includes("rechaz")) return "rechazadas";
@@ -475,7 +483,7 @@ async function registrarConsignacionUC2(datosForm) {
             folio,
             fechaInicio: hoy,
             tipoOperacion: "Venta",
-            estadoOperacion: "Pendiente de Avalúo (UC2)",
+            estadoOperacion: "Pendiente de Avalúo",
             idCliente: cliente.idCliente,
             idAsesor,
             idGerente,
@@ -651,7 +659,7 @@ function renderizarPanelSofom() {
     );
 
     if (!compras.length) {
-        contenedor.innerHTML = `<p>No hay solicitudes de compra (UC1) registradas todavía. Usa "Agendar Cita (UC1)" para crear una.</p>`;
+        contenedor.innerHTML = `<p>No hay solicitudes de compra registradas todavía. Usa "Agendar Cita" para crear una.</p>`;
         return;
     }
 
@@ -667,7 +675,7 @@ function renderizarPanelSofom() {
                     <p class="antetitulo">${op.folio} · INICIO: ${op.fechaInicio}</p>
                     <h4>${cliente?.nombre || "Comprador"} — ${prop?.direccion || "Propiedad"}</h4>
                     <p>Precio inmueble: <b>${formatearPrecio(prop?.precio || 0)}</b> · Asesor: ${asesor?.nombre || "Usiel Garcia"}</p>
-                    <p>Estado operación: <b>${op.estadoOperacion}</b></p>
+                    <p>Estado operación: <b>${escaparHtml(textoVisibleSinCodigosUC(op.estadoOperacion))}</b></p>
                     ${evalCred
                         ? `<p>Dictamen Credix SOFOM (<b>${evalCred.folioEvaluacion}</b>): <b>${evalCred.dictamen}</b> · Monto autorizado: <b>${formatearPrecio(evalCred.montoAutorizado)}</b></p>`
                         : `<p class="texto-tenue">Sin dictamen de Financiera Credix SOFOM emitido aún.</p>`
@@ -764,7 +772,7 @@ function renderizarPanelGerencia() {
                         ? `<p class="detalle-avaluo">Avalúo <b>${escaparHtml(avaluo.folioAvaluo)}</b> · Valor comercial <b>${formatearPrecio(avaluo.valorComercial, false, "MXN")}</b><br>${escaparHtml(avaluo.observaciones || "Dictaminado")}</p>`
                         : `<p class="detalle-avaluo pendiente-avaluo">Pendiente de dictamen del valuador.</p>`
                     }
-                    ${opAsociada ? `<p class="operacion-gerencia">Operación ${escaparHtml(opAsociada.folio)} · <b>${escaparHtml(opAsociada.estadoOperacion)}</b></p>` : ""}
+                    ${opAsociada ? `<p class="operacion-gerencia">Operación ${escaparHtml(opAsociada.folio)} · <b>${escaparHtml(textoVisibleSinCodigosUC(opAsociada.estadoOperacion))}</b></p>` : ""}
                 </div>
                 <div class="acciones-modal acciones-gerencia">
                     ${botonEditar}
@@ -848,7 +856,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             e.target.reset();
             cerrarModales();
             await recargarTodoDesdeSupabase();
-            mostrarNotificacion(`Operación UC1 registrada en Supabase con folio ${folio}.`);
+            mostrarNotificacion(`Solicitud registrada en Supabase con folio ${folio}.`);
         } catch (err) {
             console.error(err);
             mostrarNotificacion("Error al registrar solicitud de compra en Supabase.");

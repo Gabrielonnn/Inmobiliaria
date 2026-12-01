@@ -123,11 +123,11 @@ function renderizarContratos() {
     });
 
     if (!filtrados.length) {
-        listaEl.innerHTML = `<p class="texto-tenue">No hay contratos formalizados aún. Usa "+ Generar Contrato / Pago (UC1)" para cerrar o suspender una operación.</p>`;
+        listaEl.innerHTML = `<p class="texto-tenue">No hay contratos formalizados aún. Usa "+ Generar Contrato / Pago" para cerrar o suspender una operación.</p>`;
         detalleEl.innerHTML = `
             <p class="antetitulo">EXPEDIENTE CONTRACTUAL Y NOTARIAL</p>
             <h3>Sin contrato seleccionado</h3>
-            <p>Cuando formalices una operación de compra (UC1), aquí verás el número de contrato, términos notariales, pagos registrados y el estado final de la propiedad.</p>
+            <p>Cuando formalices una operación de compra, aquí verás el número de contrato, términos notariales, pagos registrados y el estado final de la propiedad.</p>
         `;
         return;
     }
@@ -160,7 +160,7 @@ function renderizarContratos() {
         <h3>Contrato ${sel.numeroContrato}</h3>
         <p>Comprador: <b>${sel.cliente}</b> (${sel.telefono}) · Asesor: <b>${sel.asesor}</b></p>
         <p>Inmueble: <b>${sel.propiedad}</b> · Estado en catálogo: <b>${sel.estadoPropiedad}</b></p>
-        <p>Estado Operación: <b>${sel.estadoOperacion}</b></p>
+        <p>Estado Operación: <b>${escaparHtml(textoVisibleSinCodigosUC(sel.estadoOperacion))}</b></p>
         <p>Firma: <b>${sel.fechaFirma}</b> · Vencimiento: <b>${sel.fechaVencimiento}</b> · Admin/Notaría: <b>${sel.personal}</b></p>
         <p>Términos: ${sel.terminos}</p>
         <h4>Pagos registrados en Supabase</h4>
@@ -192,7 +192,7 @@ function renderizarRecordatorios() {
                 <div>
                     <p class="antetitulo">${op.folio} · ${op.tipoOperacion.toUpperCase()} · ${op.fechaInicio}</p>
                     <h4>${cliente?.nombre || "Cliente"} — ${prop?.direccion || "Propiedad"}</h4>
-                    <p>Estado: <b>${op.estadoOperacion}</b> · Estado Propiedad: <b>${prop?.estado || ""}</b></p>
+                    <p>Estado: <b>${escaparHtml(textoVisibleSinCodigosUC(op.estadoOperacion))}</b> · Estado Propiedad: <b>${escaparHtml(prop?.estado || "")}</b></p>
                 </div>
                 <div class="acciones-modal">
                     ${esCompra
@@ -270,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const op = estadoApp.operaciones.find((o) => Number(o.idOperacion) === idOp);
 
         if (!op) {
-            mostrarNotificacion("Primero registra una operación de compra (UC1).");
+            mostrarNotificacion("Primero registra una operación de compra.");
             return;
         }
 
