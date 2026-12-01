@@ -405,7 +405,9 @@ function normalizarPropiedadBD(fila, indice) {
         tipo: tipoInmueble,
         precioMXN: precioNum,
         recamaras: Number(espec?.habitaciones ?? respaldo.recamaras ?? 0),
-        banos: Number(espec?.banos ?? respaldo.banos ?? 1),
+        banos: espec?.banos !== null && espec?.banos !== undefined
+            ? Number(espec.banos)
+            : (respaldo.banos ?? 0),
         superficie: Number(espec?.superficie ?? respaldo.superficie ?? 0),
         asesor: asesorNombre,
         iniciales,
@@ -489,7 +491,7 @@ async function actualizarPropiedadEnSupabase(datosEditados) {
                     tipoInmueble: String(datosEditados.tipo || "Casa").trim(),
                     superficie: Number(datosEditados.superficie || 0),
                     habitaciones: Number(datosEditados.recamaras || 0),
-                    banos: Number(datosEditados.banos || 1),
+                    banos: Number(datosEditados.banos ?? 0),
                     descripcion: String(datosEditados.descripcion || "").trim()
                 })
                 .eq("idEspecificacion", Number(datosEditados.idEspecificacion));
