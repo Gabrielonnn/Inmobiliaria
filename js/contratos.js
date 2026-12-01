@@ -123,11 +123,11 @@ function renderizarContratos() {
     });
 
     if (!filtrados.length) {
-        listaEl.innerHTML = `<p class="texto-tenue">No hay contratos formalizados aún. Usa "+ Generar Contrato / Pago (UC1)" para cerrar o suspender una operación.</p>`;
+        listaEl.innerHTML = `<p class="texto-tenue">No hay contratos formalizados aún. Usa "+ Generar Contrato / Pago " para cerrar o suspender una operación.</p>`;
         detalleEl.innerHTML = `
             <p class="antetitulo">EXPEDIENTE CONTRACTUAL Y NOTARIAL</p>
             <h3>Sin contrato seleccionado</h3>
-            <p>Cuando formalices una operación de compra (UC1), aquí verás el número de contrato, términos notariales, pagos registrados y el estado final de la propiedad.</p>
+            <p>Cuando formalices una operación de compra , aquí verás el número de contrato, términos notariales, pagos registrados y el estado final de la propiedad.</p>
         `;
         return;
     }
@@ -163,7 +163,7 @@ function renderizarContratos() {
         <p>Estado Operación: <b>${sel.estadoOperacion}</b></p>
         <p>Firma: <b>${sel.fechaFirma}</b> · Vencimiento: <b>${sel.fechaVencimiento}</b> · Admin/Notaría: <b>${sel.personal}</b></p>
         <p>Términos: ${sel.terminos}</p>
-        <h4>Pagos registrados en Supabase</h4>
+        <h4>Pagos registrados:</h4>
         <ul>${historialPagos}</ul>
     `;
 }
@@ -277,7 +277,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const op = (estadoApp?.operaciones || []).find((o) => Number(o.idOperacion) === idOp);
 
         if (!op) {
-            mostrarNotificacion("Primero registra una operación de compra (UC1).");
+            mostrarNotificacion("Primero registra una operación de compra.");
             return;
         }
 
@@ -354,7 +354,7 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         } catch (err) {
             console.error(err);
-            mostrarNotificacion("Error al formalizar contrato o pago en Supabase.");
+            mostrarNotificacion("Error al formalizar contrato o pago.");
         }
     });
 });
