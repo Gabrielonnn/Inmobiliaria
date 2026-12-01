@@ -1175,3 +1175,97 @@ footer {
 .mapa-propiedades .leaflet-overlay-pane {
     filter: invert(100%) hue-rotate(180deg);
 }
+.tarjeta-propiedad {
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.28s ease,
+                border-color 0.28s ease;
+    will-change: transform;
+}
+
+.tarjeta-propiedad:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 160, 0, 0.65);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(255, 160, 0, 0.22),
+                0 10px 24px rgba(255, 160, 0, 0.12);
+}
+
+.tarjeta-propiedad .imagen-propiedad img {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarjeta-propiedad:hover .imagen-propiedad img {
+    transform: scale(1.05);
+}
+
+.tarjeta-propiedad:hover .titulo-propiedad {
+    color: var(--dorado);
+    transition: color 0.22s ease;
+}
+
+.tarjeta-propiedad:hover .boton-pequeno {
+    border-color: var(--dorado);
+    color: var(--dorado);
+    transition: border-color 0.22s ease, color 0.22s ease;
+}
+/* Iluminación y resplandor en botones al pasar el puntero */
+.boton,
+.boton-pequeno,
+.boton-icono,
+.boton-vista,
+.pestana,
+.moneda {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.25s ease,
+                border-color 0.22s ease,
+                background-color 0.22s ease,
+                color 0.22s ease;
+}
+
+.boton:hover,
+.boton-pequeno:hover,
+.boton-icono:hover,
+.boton-vista:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(255, 160, 0, 0.25),
+                0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.boton-dorado:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(255, 160, 0, 0.55),
+                0 8px 20px rgba(255, 160, 0, 0.25);
+    filter: brightness(1.06);
+}
+
+.boton-contorno:hover,
+.boton-pequeno:hover,
+.boton-vista:hover:not(.seleccionada):not(.activa),
+.boton-icono:hover {
+    border-color: rgba(255, 160, 0, 0.75);
+    color: var(--dorado, #ffa000);
+}
+
+.boton-vista.seleccionada:hover,
+.boton-vista.activa:hover {
+    box-shadow: 0 0 20px rgba(255, 160, 0, 0.5);
+}
+
+/* Pestañas y monedas: resplandor sin ocultar el texto de la pestaña activa */
+.pestana:hover:not(.activa),
+.moneda:hover:not(.activa) {
+    box-shadow: 0 0 14px rgba(255, 160, 0, 0.22);
+    color: var(--dorado, #ffa000);
+}
+
+.pestana.activa:hover,
+.moneda.activa:hover {
+    box-shadow: 0 0 18px rgba(255, 160, 0, 0.45);
+}
+
+.boton:active,
+.boton-pequeno:active,
+.boton-icono:active,
+.boton-vista:active {
+    transform: translateY(0) scale(0.98);
+}
