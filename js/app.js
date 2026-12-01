@@ -15,8 +15,42 @@ const estadoApp = {
     evaluaciones: []
 };
 
+const ASESORES_EQUIPO = [
+    { nombre: "Usiel Garcia", iniciales: "UG" },
+    { nombre: "Gabriel Romero", iniciales: "GR" },
+    { nombre: "Mario Caro", iniciales: "MC" }
+];
+
+let filtroGerenciaActual = "todas";
+
 function guardarEstadoLocal() {
     localStorage.setItem("sagi_favoritos", JSON.stringify(estadoApp.favoritos));
+}
+
+function escaparHtml(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, (caracter) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+    })[caracter]);
+}
+
+function obtenerCategoriaGerencia(estado) {
+    const estadoNormalizado = normalizarTexto(estado);
+    if (estadoNormalizado.includes("rechaz")) return "rechazadas";
+    if (estadoNormalizado.includes("disponible") || estadoNormalizado.includes("preventa")) {
+        return "publicadas";
+    }
+    if (
+        estadoNormalizado.includes("revision") ||
+        estadoNormalizado.includes("pendiente") ||
+        estadoNormalizado.includes("suspend")
+    ) {
+        return "revision";
+    }
+    return "otras";
 }
 
 function mostrarNotificacion(mensaje) {
@@ -28,14 +62,14 @@ function mostrarNotificacion(mensaje) {
     toast.temporizador = setTimeout(() => toast.classList.remove("visible"), 3800);
 }
 
-function formatearPrecio(mxn, esRenta = false) {
-    const valor = estadoApp.moneda === "USD" ? Number(mxn) / TIPO_CAMBIO_USD : Number(mxn);
-    const formato = valor.toLocaleString(estadoApp.moneda === "USD" ? "en-US" : "es-MX", {
+function formatearPrecio(mxn, esRenta = false, moneda = estadoApp.moneda) {
+    const valor = moneda === "USD" ? Number(mxn) / TIPO_CAMBIO_USD : Number(mxn);
+    const formato = valor.toLocaleString(moneda === "USD" ? "en-US" : "es-MX", {
         style: "currency",
-        currency: estadoApp.moneda,
+        currency: moneda,
         maximumFractionDigits: 0
     });
-    return esRenta ? `${formato} / mes` : `${formato} ${estadoApp.moneda}`;
+    return esRenta ? `${formato} / mes` : `${formato} ${moneda}`;
 }
 
 function activarVista(idVista) {
@@ -132,7 +166,7 @@ function abrirDetallePropiedad(id) {
             <p class="antetitulo">${prop.operacion} · ${prop.estado} · ${prop.ciudad}</p>
             <h2>${prop.titulo}</h2>
             <p class="precio">${formatearPrecio(prop.precioMXN, esRenta)}</p>
-            <p>📍 ${prop.zona}, ${prop.ciudad}</p>
+            <p>📍 ${formatearUbicacionPropiedad(prop)}</p>
             <p>${prop.descripcion}</p>
             <div class="caracteristicas">
                 <span>${prop.tipo}</span>
@@ -280,8 +314,75 @@ async function recargarTodoDesdeSupabase() {
     if (typeof renderizarPropiedades === "function") renderizarPropiedades();
     renderizarPanelSofom();
     renderizarPanelGerencia();
+    renderizarAsesores();
     if (typeof renderizarRecordatorios === "function") renderizarRecordatorios();
     if (typeof renderizarContratos === "function") renderizarContratos();
+}
+
+function renderizarAsesores() {
+    const contenedor = document.getElementById("listaAsesores");
+    if (!contenedor) return;
+
+    const tarjetas = ASESORES_EQUIPO.map((asesor, indice) => {
+        const propiedades = estadoApp.propiedades.filter(
+            (prop) => normalizarTexto(prop.asesor) === normalizarTexto(asesor.nombre)
+        );
+        const ciudades = [...new Set(propiedades.map((prop) => prop.ciudad).filter(Boolean))]
+            .sort((a, b) => a.localeCompare(b, "es"));
+
+        const tarjeta = document.createElement("article");
+        tarjeta.className = "tarjeta-asesor";
+
+        const retrato = document.createElement("div");
+        retrato.className = `retrato-asesor retrato-asesor-${indice + 1}`;
+        retrato.setAttribute("role", "img");
+        retrato.setAttribute("aria-label", `Avatar temporal de ${asesor.nombre}`);
+
+        const iniciales = document.createElement("span");
+        iniciales.textContent = asesor.iniciales;
+        retrato.appendChild(iniciales);
+
+        const etiquetaAvatar = document.createElement("span");
+        etiquetaAvatar.className = "etiqueta-avatar";
+        etiquetaAvatar.textContent = "Avatar temporal";
+        retrato.appendChild(etiquetaAvatar);
+
+        const contenido = document.createElement("div");
+        contenido.className = "contenido-tarjeta-asesor";
+
+        const nombre = document.createElement("h3");
+        nombre.textContent = asesor.nombre;
+
+        const puesto = document.createElement("p");
+        puesto.className = "puesto-asesor";
+        puesto.textContent = "Asesor inmobiliario";
+
+        const descripcion = document.createElement("p");
+        descripcion.className = "descripcion-asesor";
+        descripcion.textContent = "Acompañamiento en búsqueda, visitas y seguimiento de tu operación.";
+
+        const resumen = document.createElement("div");
+        resumen.className = "resumen-asesor";
+        const total = document.createElement("strong");
+        total.textContent = String(propiedades.length);
+        const etiquetaTotal = document.createElement("span");
+        etiquetaTotal.textContent = propiedades.length === 1 ? "inmueble en catálogo" : "inmuebles en catálogo";
+        resumen.append(total, etiquetaTotal);
+
+        const cobertura = document.createElement("div");
+        cobertura.className = "cobertura-asesor";
+        const etiquetaCobertura = document.createElement("span");
+        etiquetaCobertura.textContent = "Cobertura actual";
+        const ciudadesTexto = document.createElement("strong");
+        ciudadesTexto.textContent = ciudades.length ? ciudades.join(" · ") : "Por asignar";
+        cobertura.append(etiquetaCobertura, ciudadesTexto);
+
+        contenido.append(nombre, puesto, descripcion, resumen, cobertura);
+        tarjeta.append(retrato, contenido);
+        return tarjeta;
+    });
+
+    contenedor.replaceChildren(...tarjetas);
 }
 
 async function obtenerOCrearCliente({ nombre, telefono, correo, direccion }) {
@@ -453,6 +554,39 @@ function abrirModalAvaluo(idPropiedad, idOperacion) {
     abrirModal("modalAvaluo");
 }
 
+function abrirModalEdicionPropiedad(idPropiedad) {
+    const propiedad = estadoApp.propiedades.find((prop) => Number(prop.id) === Number(idPropiedad));
+    const formulario = document.getElementById("formularioEditarPropiedad");
+    if (!propiedad || !formulario) return;
+
+    if (!propiedad.idEspecificacion) {
+        mostrarNotificacion("Esta propiedad de demostración no está guardada en Supabase y no se puede editar.");
+        return;
+    }
+
+    const campos = formulario.elements;
+    campos.namedItem("idPropiedad").value = propiedad.id;
+    campos.namedItem("idEspecificacion").value = propiedad.idEspecificacion;
+    campos.namedItem("titulo").value = propiedad.titulo || "";
+    campos.namedItem("zona").value = propiedad.zona || "";
+    campos.namedItem("ciudad").value = propiedad.ciudad || "";
+    campos.namedItem("tipoInmueble").value = propiedad.tipo || "Casa";
+    campos.namedItem("precio").value = propiedad.precioMXN || "";
+    campos.namedItem("superficie").value = propiedad.superficie || "";
+    campos.namedItem("habitaciones").value = propiedad.recamaras ?? 0;
+    campos.namedItem("banos").value = propiedad.banos || "";
+    campos.namedItem("descripcion").value = propiedad.descripcion || "";
+    campos.namedItem("archivoImagen").value = "";
+
+    const preview = document.getElementById("previewImagenEdicion");
+    if (preview) {
+        preview.src = propiedad.imagen || "";
+        preview.classList.toggle("oculto", !propiedad.imagen);
+    }
+
+    abrirModal("modalEditarPropiedad");
+}
+
 async function dictaminarGerenciaUC2(idPropiedad, idOperacion, aprobar) {
     try {
         const nuevoEstadoProp = aprobar ? "Disponible" : "Rechazada";
@@ -555,33 +689,88 @@ function renderizarPanelGerencia() {
     const opsVenta = estadoApp.operaciones.filter(
         (o) => normalizarTexto(o.tipoOperacion) === "venta"
     );
+    const conteos = {
+        todas: estadoApp.propiedades.length,
+        revision: estadoApp.propiedades.filter((prop) => obtenerCategoriaGerencia(prop.estado) === "revision").length,
+        publicadas: estadoApp.propiedades.filter((prop) => obtenerCategoriaGerencia(prop.estado) === "publicadas").length,
+        rechazadas: estadoApp.propiedades.filter((prop) => obtenerCategoriaGerencia(prop.estado) === "rechazadas").length
+    };
+    const elementoPendientes = document.getElementById("gerenciaPendientes");
+    const elementoTotal = document.getElementById("gerenciaTotalPropiedades");
+    if (elementoPendientes) elementoPendientes.textContent = conteos.revision;
+    if (elementoTotal) elementoTotal.textContent = estadoApp.propiedades.length;
 
-    if (!estadoApp.propiedades.length && !opsVenta.length) {
-        contenedor.innerHTML = `<p>No hay propiedades registradas en Gerencia.</p>`;
+    Object.entries(conteos).forEach(([categoria, total]) => {
+        const contador = document.getElementById(`gerenciaCount${categoria[0].toUpperCase()}${categoria.slice(1)}`);
+        if (contador) contador.textContent = total;
+    });
+    document.querySelectorAll("[data-filtro-gerencia]").forEach((boton) => {
+        const activo = boton.dataset.filtroGerencia === filtroGerenciaActual;
+        boton.classList.toggle("activo", activo);
+        boton.setAttribute("aria-pressed", String(activo));
+    });
+
+    const propiedadesVisibles = estadoApp.propiedades.filter(
+        (prop) => filtroGerenciaActual === "todas" ||
+            obtenerCategoriaGerencia(prop.estado) === filtroGerenciaActual
+    );
+    if (!propiedadesVisibles.length) {
+        const mensajes = {
+            todas: "No hay propiedades registradas en Gerencia.",
+            revision: "No hay inmuebles pendientes de revisión.",
+            publicadas: "Todavía no hay inmuebles publicados.",
+            rechazadas: "No hay inmuebles rechazados."
+        };
+        contenedor.innerHTML = `<p class="estado-vacio">${mensajes[filtroGerenciaActual] || mensajes.todas}</p>`;
         return;
     }
 
-    contenedor.innerHTML = estadoApp.propiedades.map((prop) => {
+    contenedor.innerHTML = propiedadesVisibles.map((prop) => {
         const opAsociada = opsVenta.find((o) => Number(o.idPropiedad) === Number(prop.id));
         const avaluo = estadoApp.avaluos.find((a) => Number(a.idPropiedad) === Number(prop.id));
         const cliente = extraerPrimerElemento(opAsociada?.Cliente);
+        const estado = String(prop.estado || "Sin estado");
+        const estadoNormalizado = normalizarTexto(estado);
+        const claseEstado = estadoNormalizado.includes("revision")
+            || estadoNormalizado.includes("suspend")
+            ? "pendiente"
+            : estadoNormalizado.includes("rechaz")
+                ? "rechazada"
+                : estadoNormalizado.includes("disponible") || estadoNormalizado.includes("preventa")
+                ? "publicada"
+                : estadoNormalizado.includes("vendida")
+                    ? "cerrada"
+                    : "neutral";
+        const idOperacion = Number(opAsociada?.idOperacion);
+        const argumentoOperacion = Number.isFinite(idOperacion) ? idOperacion : "null";
+        const botonEditar = prop.idEspecificacion
+            ? `<button class="boton boton-contorno" onclick="abrirModalEdicionPropiedad(${Number(prop.id)})">Editar inmueble</button>`
+            : "";
 
         return `
-            <article class="tarjeta-solicitud">
-                <div>
-                    <p class="antetitulo">PROPIEDAD #${prop.id} · ESTADO ACTUAL: ${prop.estado.toUpperCase()}</p>
-                    <h4>${prop.titulo} (${prop.ciudad})</h4>
-                    <p>Precio pretendido: <b>${formatearPrecio(prop.precioMXN)}</b>${cliente ? ` · Propietario: <b>${cliente.nombre}</b>` : ""}</p>
+            <article class="tarjeta-solicitud tarjeta-gerencia">
+                <div class="contenido-solicitud-gerencia">
+                    <div class="cabecera-solicitud-gerencia">
+                        <span class="folio-gerencia">INMUEBLE #${escaparHtml(prop.id)}</span>
+                        <span class="estado-gerencia estado-gerencia-${claseEstado}">${escaparHtml(estado)}</span>
+                    </div>
+                    <h4>${escaparHtml(prop.titulo)} <span>· ${escaparHtml(prop.ciudad)}</span></h4>
+                    <p class="ubicacion-gerencia">${escaparHtml(prop.zona || "Zona por confirmar")}</p>
+                    <div class="datos-solicitud-gerencia">
+                        <div><small>Precio pretendido</small><strong>${formatearPrecio(prop.precioMXN, false, "MXN")}</strong></div>
+                        <div><small>Propietario</small><strong>${escaparHtml(cliente?.nombre || "Sin asignar")}</strong></div>
+                    </div>
                     ${avaluo
-                        ? `<p>Avalúo <b>${avaluo.folioAvaluo}</b>: Valor comercial <b>${formatearPrecio(avaluo.valorComercial)}</b> (${avaluo.observaciones || "Dictaminado"})</p>`
-                        : `<p class="texto-naranja">Pendiente de dictamen del Valuador.</p>`
+                        ? `<p class="detalle-avaluo">Avalúo <b>${escaparHtml(avaluo.folioAvaluo)}</b> · Valor comercial <b>${formatearPrecio(avaluo.valorComercial, false, "MXN")}</b><br>${escaparHtml(avaluo.observaciones || "Dictaminado")}</p>`
+                        : `<p class="detalle-avaluo pendiente-avaluo">Pendiente de dictamen del valuador.</p>`
                     }
-                    ${opAsociada ? `<p>Operación ${opAsociada.folio}: <b>${opAsociada.estadoOperacion}</b></p>` : ""}
+                    ${opAsociada ? `<p class="operacion-gerencia">Operación ${escaparHtml(opAsociada.folio)} · <b>${escaparHtml(opAsociada.estadoOperacion)}</b></p>` : ""}
                 </div>
-                <div class="acciones-modal">
-                    <button class="boton boton-contorno" onclick="abrirModalAvaluo(${prop.id}, ${opAsociada?.idOperacion || "null"})">Registrar Avalúo</button>
-                    <button class="boton boton-dorado" onclick="dictaminarGerenciaUC2(${prop.id}, ${opAsociada?.idOperacion || "null"}, true)">Aprobar y Publicar</button>
-                    <button class="boton boton-contorno" onclick="dictaminarGerenciaUC2(${prop.id}, ${opAsociada?.idOperacion || "null"}, false)">Rechazar</button>
+                <div class="acciones-modal acciones-gerencia">
+                    ${botonEditar}
+                    <button class="boton boton-contorno" onclick="abrirModalAvaluo(${Number(prop.id)}, ${argumentoOperacion})">Registrar Avalúo</button>
+                    <button class="boton boton-dorado" onclick="dictaminarGerenciaUC2(${Number(prop.id)}, ${argumentoOperacion}, true)">Aprobar y Publicar</button>
+                    <button class="boton boton-contorno" onclick="dictaminarGerenciaUC2(${Number(prop.id)}, ${argumentoOperacion}, false)">Rechazar</button>
                 </div>
             </article>
         `;
@@ -592,14 +781,18 @@ function renderizarPanelGerencia() {
 // INICIALIZACIÓN DE EVENTOS
 // =========================================================================
 document.addEventListener("DOMContentLoaded", async () => {
-    document.getElementById("botonMenu")?.addEventListener("click", () => {
-        document.getElementById("navegacionPrincipal")?.classList.toggle("abierto");
+    const botonMenu = document.getElementById("botonMenu");
+    botonMenu?.addEventListener("click", () => {
+        const abierto = document.getElementById("navegacionPrincipal")?.classList.toggle("abierto") || false;
+        botonMenu.setAttribute("aria-expanded", String(abierto));
     });
 
     document.querySelectorAll("[data-ir-vista]").forEach((elemento) => {
         elemento.addEventListener("click", (evento) => {
             evento.preventDefault();
             activarVista(elemento.dataset.irVista);
+            document.getElementById("navegacionPrincipal")?.classList.remove("abierto");
+            botonMenu?.setAttribute("aria-expanded", "false");
         });
     });
 
@@ -614,23 +807,36 @@ document.addEventListener("DOMContentLoaded", async () => {
         btn.addEventListener("click", cerrarModales);
     });
 
+    document.querySelectorAll("[data-filtro-gerencia]").forEach((boton) => {
+        boton.addEventListener("click", () => {
+            filtroGerenciaActual = boton.dataset.filtroGerencia || "todas";
+            renderizarPanelGerencia();
+        });
+    });
+
     // Simulador hipotecario
     document.getElementById("calcularCredito")?.addEventListener("click", () => {
-        const precio = Number(document.getElementById("precioCredito")?.value || 0);
-        const enganche = Number(document.getElementById("enganchePorcentaje")?.value || 0);
-        const tasa = Number(document.getElementById("tasaAnual")?.value || 0) / 100 / 12;
-        const meses = Number(document.getElementById("plazoAnios")?.value || 15) * 12;
-        const montoFinanciar = precio * (1 - enganche / 100);
+        const precio = Number(document.getElementById("precioCredito")?.value);
+        const enganche = Number(document.getElementById("enganchePorcentaje")?.value);
+        const tasaAnual = Number(document.getElementById("tasaAnual")?.value);
+        const meses = Number(document.getElementById("plazoAnios")?.value) * 12;
         const salida = document.getElementById("resultadoCredito");
         if (!salida) return;
-        if (montoFinanciar <= 0 || meses <= 0) {
-            salida.textContent = "Ingresa valores válidos mayores a cero.";
+        if (
+            !Number.isFinite(precio) || precio <= 0 ||
+            !Number.isFinite(enganche) || enganche < 0 || enganche > 99 ||
+            !Number.isFinite(tasaAnual) || tasaAnual < 0 ||
+            !Number.isFinite(meses) || meses <= 0
+        ) {
+            salida.textContent = "Revisa los datos: el precio debe ser mayor a cero, el enganche de 0 a 99% y la tasa no puede ser negativa.";
             return;
         }
+        const tasa = tasaAnual / 100 / 12;
+        const montoFinanciar = precio * (1 - enganche / 100);
         const mensualidad = tasa === 0
             ? montoFinanciar / meses
             : (montoFinanciar * tasa) / (1 - Math.pow(1 + tasa, -meses));
-        salida.textContent = `Monto a financiar: ${formatearPrecio(montoFinanciar)} · Mensualidad estimada: ${formatearPrecio(mensualidad)}`;
+        salida.textContent = `Monto a financiar: ${formatearPrecio(montoFinanciar, false, "MXN")} · Mensualidad estimada: ${formatearPrecio(mensualidad, false, "MXN")}`;
     });
 
     // Submit UC1: Compra de Casa / Cita
@@ -653,6 +859,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("inputImagenValuacion")?.addEventListener("change", (e) => {
         const archivo = e.target.files?.[0];
         const preview = document.getElementById("previewImagenValuacion");
+        if (!archivo || !preview) return;
+        const lector = new FileReader();
+        lector.onload = () => {
+            preview.src = String(lector.result || "");
+            preview.classList.remove("oculto");
+        };
+        lector.readAsDataURL(archivo);
+    });
+
+    document.getElementById("imagenEditarPropiedad")?.addEventListener("change", (e) => {
+        const archivo = e.target.files?.[0];
+        const preview = document.getElementById("previewImagenEdicion");
         if (!archivo || !preview) return;
         const lector = new FileReader();
         lector.onload = () => {
@@ -687,6 +905,78 @@ document.addEventListener("DOMContentLoaded", async () => {
         } catch (err) {
             console.error(err);
             mostrarNotificacion(err.message || "Error al registrar propiedad en Supabase.");
+        }
+    });
+
+    document.getElementById("formularioEditarPropiedad")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!supabaseClient) {
+            mostrarNotificacion("No hay conexión con Supabase; no se pueden guardar los cambios.");
+            return;
+        }
+
+        const formulario = e.target;
+        const datos = Object.fromEntries(new FormData(formulario).entries());
+        const propiedad = estadoApp.propiedades.find((prop) => Number(prop.id) === Number(datos.idPropiedad));
+        if (!propiedad?.idEspecificacion) {
+            mostrarNotificacion("No se encontró el registro guardado que quieres editar.");
+            return;
+        }
+
+        const catalogo = estadoApp.catalogos.find(
+            (item) => normalizarTexto(item.nombreRegion) === normalizarTexto(datos.ciudad)
+        );
+        if (!catalogo) {
+            mostrarNotificacion(`La ciudad ${datos.ciudad} no está configurada en el catálogo de Supabase.`);
+            return;
+        }
+
+        try {
+            const { error: errorEspecificacion } = await supabaseClient
+                .from("EspecificacionInmueble")
+                .update({
+                    tipoInmueble: datos.tipoInmueble,
+                    superficie: Number(datos.superficie),
+                    habitaciones: Number(datos.habitaciones),
+                    banos: Number(datos.banos),
+                    descripcion: datos.descripcion
+                })
+                .eq("idEspecificacion", Number(datos.idEspecificacion));
+            if (errorEspecificacion) throw errorEspecificacion;
+
+            const { error: errorPropiedad } = await supabaseClient
+                .from("Propiedad")
+                .update({
+                    idCatalogo: catalogo.idCatalogo,
+                    direccion: [datos.titulo, datos.zona, datos.ciudad].filter(Boolean).join(" · "),
+                    precio: Number(datos.precio)
+                })
+                .eq("idPropiedad", Number(datos.idPropiedad));
+            if (errorPropiedad) throw errorPropiedad;
+
+            const archivoImagen = document.getElementById("imagenEditarPropiedad")?.files?.[0];
+            if (archivoImagen) {
+                const urlFotografia = await subirImagenPropiedadASupabase(archivoImagen);
+                if (propiedad.idFotografia) {
+                    const { error: errorFoto } = await supabaseClient
+                        .from("FotografiaPropiedad")
+                        .update({ urlFotografia })
+                        .eq("idFotografia", Number(propiedad.idFotografia));
+                    if (errorFoto) throw errorFoto;
+                } else {
+                    const { error: errorFoto } = await supabaseClient
+                        .from("FotografiaPropiedad")
+                        .insert([{ idPropiedad: Number(datos.idPropiedad), urlFotografia }]);
+                    if (errorFoto) throw errorFoto;
+                }
+            }
+
+            cerrarModales();
+            await recargarTodoDesdeSupabase();
+            mostrarNotificacion("Los datos de la propiedad se actualizaron correctamente.");
+        } catch (err) {
+            console.error(err);
+            mostrarNotificacion(err.message || "No fue posible guardar los cambios de la propiedad.");
         }
     });
 

@@ -85,7 +85,7 @@ function renderizarPropiedades() {
             </div>
             <div class="cuerpo-propiedad">
                 <p class="precio">${formatearPrecio(prop.precioMXN, esRenta)}</p>
-                <p class="ubicacion"> ${prop.zona}, ${prop.ciudad}</p>
+                <p class="ubicacion"> ${formatearUbicacionPropiedad(prop)}</p>
                 <h3 class="titulo-propiedad">${prop.titulo}</h3>
                 <div class="caracteristicas">
                     <span>${prop.tipo}</span>
@@ -160,6 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const activarVistaFavoritos = () => {
+        activarVista("vistaInicio");
         estadoApp.soloFavoritos = !estadoApp.soloFavoritos;
         document.getElementById("mostrarFavoritos")?.classList.toggle("seleccionada", estadoApp.soloFavoritos);
         renderizarPropiedades();
@@ -168,10 +169,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("mostrarFavoritos")?.addEventListener("click", activarVistaFavoritos);
     document.getElementById("atajoFavoritos")?.addEventListener("click", activarVistaFavoritos);
-
-    document.getElementById("avisoMapa")?.addEventListener("click", () => {
-        if (typeof mostrarNotificacion === "function") {
-            mostrarNotificacion("Vista de mapa disponible próximamente con el catálogo de zonas.");
-        }
-    });
 });

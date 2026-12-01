@@ -11,7 +11,7 @@
 <body>
   <header class="barra-superior">
     <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
-    <button class="boton-menu" id="botonMenu" aria-label="Abrir menú">☰</button>
+    <button class="boton-menu" id="botonMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav id="navegacionPrincipal">
       <a class="activo" href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
       <a href="#preventas" data-ir-vista="vistaPreventas">Preventas</a>
@@ -72,11 +72,6 @@
                 <option value="">Cualquier tipología</option>
                 <option>Casa</option>
                 <option>Departamento</option>
-                <option>Penthouse</option>
-                <option>Local comercial</option>
-                <option>Oficina</option>
-                <option>Terreno</option>
-                <option>Bodega</option>
               </select>
             </label>
             <label>Recámaras Mínimas
@@ -161,6 +156,7 @@
             <option value="Culiacán">Culiacán</option>
             <option value="Ciudad de México">Ciudad de México</option>
             <option value="Guadalajara">Guadalajara</option>
+            <option value="Monterrey">Monterrey</option>
             <option value="San Pedro Garza García">San Pedro Garza García</option>
           </select>
           <input name="direccion" placeholder="Nombre / Dirección de la propiedad (ej. Casa Sol · Col. Las Quintas)" required>
@@ -168,9 +164,6 @@
             <option value="">Tipo de inmueble</option>
             <option value="Casa">Casa</option>
             <option value="Departamento">Departamento</option>
-            <option value="Terreno">Terreno</option>
-            <option value="Local comercial">Local comercial</option>
-            <option value="Oficina">Oficina</option>
           </select>
           <div class="cuadricula-formulario">
             <label>Superficie (m²)<input name="superficie" type="number" value="220" min="1" required></label>
@@ -189,16 +182,16 @@
     </section>
 
     <!-- ASESORES -->
-    <section id="vistaAsesores" class="seccion-informativa seccion-asesores vista-pagina oculto">
-      <div>
-        <p class="antetitulo">ATENCIÓN PERSONALIZADA</p>
-        <h2>Asesores inmobiliarios</h2>
-        <p>Te acompañamos durante la búsqueda, visita, avalúo certificado, evaluación crediticia Credix SOFOM, validación notarial, contrato y pagos.</p>
-      </div>
-      <div class="ficha-asesor">
-        <span class="avatar">UG</span>
-        <span><b>Usiel Garcia · Gabriel Romero · Mario Caro</b><small>Equipo comercial · Mazatlán y Culiacán</small></span>
-      </div>
+    <section id="vistaAsesores" class="seccion-asesores vista-pagina oculto">
+      <header class="encabezado-asesores">
+        <div>
+          <p class="antetitulo">ATENCIÓN PERSONALIZADA</p>
+          <h2>Conoce a nuestros asesores</h2>
+          <p>Asesoría personalizada para encontrar, visitar y comprar o rentar tu próximo inmueble.</p>
+        </div>
+        <span class="insignia-equipo">Equipo comercial · Inmobiliaria Sagi</span>
+      </header>
+      <div class="rejilla-asesores" id="listaAsesores" aria-live="polite"></div>
     </section>
 
     <!-- PANEL ASESOR, VALUADOR, NOTARÍA, CONTRATOS Y PAGOS -->
@@ -287,23 +280,71 @@
 
     <!-- GERENCIA REGIONAL (UC2 / SUPERVISIÓN GENERAL) -->
     <section id="vistaGerencia" class="seccion-administrativa vista-pagina oculto">
-      <div class="encabezado-seccion">
-        <div>
-          <p class="antetitulo">GERENCIA REGIONAL · APROBACIÓN DE PROPIEDADES Y CARTERA (UC2 / UC1)</p>
-          <h2>Supervisión de altas en catálogo y operaciones</h2>
+      <header class="hero-gerencia">
+        <div class="contenido-hero-gerencia">
+          <span class="icono-gerencia" aria-hidden="true">SG</span>
+          <div>
+            <p class="antetitulo">GERENCIA REGIONAL · INMOBILIARIA SAGI</p>
+            <h2>Centro de supervisión</h2>
+            <p>Revisa consignaciones, avalúos y operaciones desde un solo lugar.</p>
+          </div>
         </div>
-      </div>
+        <span class="estado-panel-gerencia"><span></span> Panel de gestión</span>
+      </header>
       <div class="estadisticas-admin">
-        <div><strong id="totalCitas">0</strong><span>Operaciones Compra (UC1)</span></div>
-        <div><strong id="totalValuaciones">0</strong><span>Consignaciones Venta (UC2)</span></div>
-        <div><strong id="totalFavoritos">0</strong><span>Favoritos</span></div>
+        <article class="tarjeta-indicador-gerencia">
+          <span class="icono-indicador">01</span>
+          <strong id="totalCitas">0</strong>
+          <span>Operaciones de compra</span>
+          <small>Solicitudes UC1</small>
+        </article>
+        <article class="tarjeta-indicador-gerencia">
+          <span class="icono-indicador">02</span>
+          <strong id="totalValuaciones">0</strong>
+          <span>Consignaciones de venta</span>
+          <small>Solicitudes UC2</small>
+        </article>
+        <article class="tarjeta-indicador-gerencia">
+          <span class="icono-indicador">03</span>
+          <strong id="gerenciaPendientes">0</strong>
+          <span>Propiedades por revisar</span>
+          <small>Pendientes de aprobación</small>
+        </article>
+        <article class="tarjeta-indicador-gerencia">
+          <span class="icono-indicador">04</span>
+          <strong id="totalFavoritos">0</strong>
+          <span>Favoritos guardados</span>
+          <small>Interés del catálogo</small>
+        </article>
       </div>
-      <div class="lista-solicitudes" id="listaGerencia">Cargando propiedades en revisión y aprobadas...</div>
+      <div class="encabezado-lista-gerencia">
+        <div>
+          <p class="antetitulo">CATÁLOGO Y DICTÁMENES</p>
+          <h3>Propiedades bajo supervisión</h3>
+          <p>Consulta el estado de cada inmueble y continúa su proceso de revisión.</p>
+        </div>
+        <span class="contador-gerencia"><strong id="gerenciaTotalPropiedades">0</strong> inmuebles</span>
+      </div>
+      <div class="filtros-gerencia" role="group" aria-label="Filtrar propiedades por estado">
+        <button class="filtro-gerencia activo" type="button" aria-pressed="true" data-filtro-gerencia="todas">
+          Todas <span id="gerenciaCountTodas">0</span>
+        </button>
+        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="revision">
+          En revisión <span id="gerenciaCountRevision">0</span>
+        </button>
+        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="publicadas">
+          Publicadas <span id="gerenciaCountPublicadas">0</span>
+        </button>
+        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="rechazadas">
+          Rechazadas <span id="gerenciaCountRechazadas">0</span>
+        </button>
+      </div>
+      <div class="lista-solicitudes lista-gerencia" id="listaGerencia">Cargando propiedades en revisión y aprobadas...</div>
     </section>
   </main>
 
   <footer>
-    <a class="marca" href="#inicio">Inmobiliaria <span>Sagi</span></a>
+    <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
     <p>© 2026 Inmobiliaria Sagi y Credix SOFOM. Proyecto académico.</p>
     
   </footer>
@@ -442,6 +483,64 @@
       </label>
       <input name="comprobante" placeholder="Folio o referencia de comprobante (Ej. SPEI-994821)" required>
       <button class="boton boton-dorado" type="submit">Ejecutar Formalización y Guardar</button>
+    </form>
+  </dialog>
+  <dialog id="modalEditarPropiedad" class="modal">
+    <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
+    <p class="antetitulo">GERENCIA REGIONAL · ACTUALIZACIÓN DE INMUEBLE</p>
+    <h2>Editar propiedad</h2>
+    <form id="formularioEditarPropiedad" class="formulario-apilado">
+      <input type="hidden" name="idPropiedad">
+      <input type="hidden" name="idEspecificacion">
+      <label>Nombre del inmueble
+        <input name="titulo" required>
+      </label>
+      <div class="cuadricula-formulario">
+        <label>Ciudad
+          <select name="ciudad" required>
+            <option value="Mazatlán">Mazatlán</option>
+            <option value="Culiacán">Culiacán</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Guadalajara">Guadalajara</option>
+            <option value="Monterrey">Monterrey</option>
+            <option value="San Pedro Garza García">San Pedro Garza García</option>
+          </select>
+        </label>
+        <label>Zona / colonia
+          <input name="zona">
+        </label>
+      </div>
+      <div class="cuadricula-formulario">
+        <label>Tipo de inmueble
+          <select name="tipoInmueble" required>
+            <option value="Casa">Casa</option>
+            <option value="Departamento">Departamento</option>
+          </select>
+        </label>
+        <label>Precio (MXN)
+          <input name="precio" type="number" min="1" step="1" required>
+        </label>
+      </div>
+      <div class="cuadricula-formulario">
+        <label>Superficie (m²)
+          <input name="superficie" type="number" min="1" required>
+        </label>
+        <label>Recámaras
+          <input name="habitaciones" type="number" min="0" required>
+        </label>
+        <label>Baños
+          <input name="banos" type="number" min="1" required>
+        </label>
+      </div>
+      <label>Descripción
+        <input name="descripcion" required>
+      </label>
+      <label>Actualizar fotografía (opcional)
+        <input name="archivoImagen" type="file" accept="image/*" id="imagenEditarPropiedad">
+      </label>
+      <small class="ayuda-edicion">Si no seleccionas una foto, se conservará la actual.</small>
+      <img id="previewImagenEdicion" class="imagen-modal" alt="Fotografía actualizada de la propiedad">
+      <button class="boton boton-dorado" type="submit">Guardar cambios</button>
     </form>
   </dialog>
   <dialog class="modal" id="modalLogin">

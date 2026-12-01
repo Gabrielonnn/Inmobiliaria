@@ -61,7 +61,7 @@ function renderizarMapaRespaldo(lista) {
           <span class="tipo-etiqueta">${coords[0].toFixed(4)}, ${coords[1].toFixed(4)}</span>
         </div>
         <strong style="font-size:14px;color:#fff;">${prop.titulo}</strong>
-        <span style="font-size:12px;color:var(--tenue);">📍 ${prop.zona}, ${prop.ciudad}</span>
+        <span style="font-size:12px;color:var(--tenue);">📍 ${formatearUbicacionPropiedad(prop)}</span>
         <span style="font-size:15px;font-weight:800;color:var(--dorado);">${formatearPrecio(prop.precioMXN, esRenta)}</span>
         <button class="boton boton-dorado" style="padding:8px 12px;" onclick="abrirDetallePropiedad(${prop.id})">Ver detalle</button>
       </article>
@@ -144,7 +144,7 @@ function actualizarMarcadoresMapa(listaPropiedades) {
         <img src="${prop.imagen}" alt="${prop.titulo}">
         <h4>${prop.titulo}</h4>
         <p class="precio-popup">${formatearPrecio(prop.precioMXN, esRenta)}</p>
-        <small>📍 ${prop.zona}, ${prop.ciudad} · ${prop.operacion}</small>
+        <small>📍 ${formatearUbicacionPropiedad(prop)} · ${prop.operacion}</small>
         <button class="boton boton-dorado" style="width:100%;padding:8px;" onclick="abrirDetallePropiedad(${prop.id})">
           Ver propiedad
         </button>

@@ -102,6 +102,210 @@ const PROPIEDADES_INICIALES = [
         iniciales: "UG",
         imagen: "imagenes/id_6.png",
         descripcion: "Proyecto en preventa con alta plusvalia, alberca infinity, gimnasio y planes de enganche directo o financiamiento Credix SOFOM."
+    },
+    {
+        id: 7,
+        titulo: "Residencia Marina del Sol",
+        operacion: "Venta",
+        estado: "Disponible",
+        ciudad: "Mazatlán",
+        zona: "Cerritos",
+        tipo: "Casa",
+        precioMXN: 7250000,
+        recamaras: 4,
+        banos: 3,
+        superficie: 280,
+        asesor: "Usiel Garcia",
+        iniciales: "UG",
+        imagen: "imagenes/id_1_2.jpg",
+        descripcion: "Casa amplia con terraza y espacios familiares en una zona residencial cercana a la playa."
+    },
+    {
+        id: 8,
+        titulo: "Condominio Costa Azul",
+        operacion: "Renta",
+        estado: "Disponible",
+        ciudad: "Mazatlán",
+        zona: "Sabalo Country",
+        tipo: "Departamento",
+        precioMXN: 28500,
+        recamaras: 2,
+        banos: 2,
+        superficie: 98,
+        asesor: "Gabriel Romero",
+        iniciales: "GR",
+        imagen: "imagenes/id_2.png",
+        descripcion: "Departamento amueblado con balcon, alberca compartida y acceso controlado."
+    },
+    {
+        id: 9,
+        titulo: "Departamento Tres Rios",
+        operacion: "Venta",
+        estado: "Disponible",
+        ciudad: "Culiacán",
+        zona: "Tres Rios",
+        tipo: "Departamento",
+        precioMXN: 3200000,
+        recamaras: 2,
+        banos: 2,
+        superficie: 104,
+        asesor: "Mario Caro",
+        iniciales: "MC",
+        imagen: "imagenes/id_6.png",
+        descripcion: "Departamento con distribucion funcional, estacionamiento y servicios cercanos."
+    },
+    {
+        id: 10,
+        titulo: "Casa Nueva La Primavera",
+        operacion: "Preventa",
+        estado: "Disponible",
+        ciudad: "Culiacán",
+        zona: "La Primavera",
+        tipo: "Casa",
+        precioMXN: 4800000,
+        recamaras: 3,
+        banos: 3,
+        superficie: 215,
+        asesor: "Usiel Garcia",
+        iniciales: "UG",
+        imagen: "imagenes/id_3.png",
+        descripcion: "Casa en desarrollo con patio y espacios personalizables durante la etapa de preventa."
+    },
+    {
+        id: 11,
+        titulo: "Departamento Roma Norte",
+        operacion: "Venta",
+        estado: "Disponible",
+        ciudad: "Ciudad de México",
+        zona: "Roma Norte",
+        tipo: "Departamento",
+        precioMXN: 5900000,
+        recamaras: 2,
+        banos: 2,
+        superficie: 110,
+        asesor: "Gabriel Romero",
+        iniciales: "GR",
+        imagen: "imagenes/id_2.png",
+        descripcion: "Departamento iluminado cerca de comercios, parques y transporte publico."
+    },
+    {
+        id: 12,
+        titulo: "Casa Coyoacan",
+        operacion: "Renta",
+        estado: "Disponible",
+        ciudad: "Ciudad de México",
+        zona: "Coyoacan",
+        tipo: "Casa",
+        precioMXN: 39000,
+        recamaras: 3,
+        banos: 2,
+        superficie: 180,
+        asesor: "Mario Caro",
+        iniciales: "MC",
+        imagen: "imagenes/id_5.png",
+        descripcion: "Casa con patio y areas independientes en una zona residencial tranquila."
+    },
+    {
+        id: 13,
+        titulo: "Residencia Providencia",
+        operacion: "Venta",
+        estado: "Disponible",
+        ciudad: "Guadalajara",
+        zona: "Providencia",
+        tipo: "Casa",
+        precioMXN: 6100000,
+        recamaras: 4,
+        banos: 3,
+        superficie: 260,
+        asesor: "Usiel Garcia",
+        iniciales: "UG",
+        imagen: "imagenes/id_1_2.jpg",
+        descripcion: "Residencia con jardin y cochera, ubicada cerca de servicios y vias principales."
+    },
+    {
+        id: 14,
+        titulo: "Departamento Chapalita",
+        operacion: "Renta",
+        estado: "Disponible",
+        ciudad: "Guadalajara",
+        zona: "Chapalita",
+        tipo: "Departamento",
+        precioMXN: 21000,
+        recamaras: 2,
+        banos: 2,
+        superficie: 95,
+        asesor: "Gabriel Romero",
+        iniciales: "GR",
+        imagen: "imagenes/id_6.png",
+        descripcion: "Departamento equipado con vigilancia y facil acceso a zonas comerciales."
+    },
+    {
+        id: 15,
+        titulo: "Torre Valle Oriente",
+        operacion: "Preventa",
+        estado: "Disponible",
+        ciudad: "Monterrey",
+        zona: "Valle Oriente",
+        tipo: "Departamento",
+        precioMXN: 6800000,
+        recamaras: 2,
+        banos: 2,
+        superficie: 105,
+        asesor: "Mario Caro",
+        iniciales: "MC",
+        imagen: "imagenes/id_2.png",
+        descripcion: "Departamento en desarrollo con amenidades y esquema de pagos durante la preventa."
+    },
+    {
+        id: 16,
+        titulo: "Casa Contry",
+        operacion: "Renta",
+        estado: "Disponible",
+        ciudad: "Monterrey",
+        zona: "Contry",
+        tipo: "Casa",
+        precioMXN: 35000,
+        recamaras: 3,
+        banos: 3,
+        superficie: 220,
+        asesor: "Usiel Garcia",
+        iniciales: "UG",
+        imagen: "imagenes/id_3.png",
+        descripcion: "Casa familiar con patio, cochera y espacios amplios para estancia prolongada."
+    },
+    {
+        id: 17,
+        titulo: "Residencia Del Valle",
+        operacion: "Venta",
+        estado: "Disponible",
+        ciudad: "San Pedro Garza García",
+        zona: "Del Valle",
+        tipo: "Casa",
+        precioMXN: 12500000,
+        recamaras: 4,
+        banos: 4,
+        superficie: 380,
+        asesor: "Mario Caro",
+        iniciales: "MC",
+        imagen: "imagenes/id_5.png",
+        descripcion: "Residencia con espacios amplios y jardin en una zona residencial consolidada."
+    },
+    {
+        id: 18,
+        titulo: "Departamento Valle Oriente",
+        operacion: "Preventa",
+        estado: "Disponible",
+        ciudad: "San Pedro Garza García",
+        zona: "Valle Oriente",
+        tipo: "Departamento",
+        precioMXN: 8200000,
+        recamaras: 3,
+        banos: 2,
+        superficie: 150,
+        asesor: "Gabriel Romero",
+        iniciales: "GR",
+        imagen: "imagenes/id_6.png",
+        descripcion: "Departamento en preventa con distribucion contemporanea y amenidades residenciales."
     }
 ];
 
@@ -134,6 +338,21 @@ function separarDireccionYZona(direccionCompleta, respaldoTitulo, respaldoZona) 
         titulo: raw,
         zona: respaldoZona || raw
     };
+}
+
+function quitarCiudadDeZona(zona, ciudad) {
+    const partes = String(zona || "").split("·").map((parte) => parte.trim()).filter(Boolean);
+    if (partes.length && normalizarTexto(partes[partes.length - 1]) === normalizarTexto(ciudad)) {
+        partes.pop();
+    }
+    return partes.join(" · ");
+}
+
+function formatearUbicacionPropiedad(propiedad) {
+    const zona = normalizarTexto(propiedad.zona) === normalizarTexto(propiedad.ciudad)
+        ? ""
+        : String(propiedad.zona || "").trim();
+    return [zona, propiedad.ciudad].filter(Boolean).join(", ");
 }
 
 function inferirOperacion(tipoInmueble, precio, estado) {
@@ -169,18 +388,20 @@ function normalizarPropiedadBD(fila, indice) {
     const tipoInmueble = espec?.tipoInmueble || respaldo.tipo || "Casa";
     const precioNum = Number(fila.precio ?? respaldo.precioMXN ?? 0);
     const estadoProp = fila.estado || "Disponible";
+    const ciudad = catalogo?.nombreRegion || fila.ciudad || respaldo.ciudad || "Mazatlán";
 
     return {
         id: Number(idProp),
         idEspecificacion: espec?.idEspecificacion ?? fila.idEspecificacion ?? null,
         idCatalogo: catalogo?.idCatalogo ?? fila.idCatalogo ?? null,
+        idFotografia: foto?.idFotografia ?? null,
         idValuador: fila.idValuador ?? valuador?.idValuador ?? null,
         valuadorNombre: valuador?.nombre || "",
         titulo,
         operacion: fila.operacion || inferirOperacion(tipoInmueble, precioNum, estadoProp),
         estado: estadoProp,
-        ciudad: catalogo?.nombreRegion || fila.ciudad || respaldo.ciudad || "Mazatlán",
-        zona,
+        ciudad,
+        zona: quitarCiudadDeZona(zona, ciudad),
         tipo: tipoInmueble,
         precioMXN: precioNum,
         recamaras: Number(espec?.habitaciones ?? respaldo.recamaras ?? 0),
