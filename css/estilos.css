@@ -2305,7 +2305,7 @@ footer {
 .barra-superior .marca {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 4px;
     margin-right: 2px;
     padding-right: 20px;
     border-right: 1px solid #293650;
@@ -2349,7 +2349,7 @@ footer {
     }
 
     .barra-superior .marca {
-        gap: 6px;
+        gap: 4px;
         font-size: 13px;
     }
 
