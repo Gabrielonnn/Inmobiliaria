@@ -1795,6 +1795,576 @@ footer {
 .mapa-propiedades .leaflet-overlay-pane {
     filter: invert(100%) hue-rotate(180deg);
 }
+
+/* Interfaces de navegación */
+#vistaInicio .portada {
+    position: relative;
+    overflow: hidden;
+    border-color: #293650;
+    background:
+        radial-gradient(ellipse at 82% 4%, rgba(255, 160, 0, 0.13), transparent 34%),
+        radial-gradient(ellipse at 15% 0%, #162744 0, #080f20 50%, #050b19 100%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
+#vistaInicio .contenido-portada {
+    max-width: 760px;
+    margin: 0 auto 34px;
+}
+
+#vistaInicio .contenido-portada .antetitulo {
+    display: inline-flex;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 160, 0, 0.25);
+    border-radius: 999px;
+    background: rgba(255, 160, 0, 0.07);
+}
+
+#vistaInicio .portada h1 {
+    text-wrap: balance;
+}
+
+#vistaInicio .panel-busqueda {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+#vistaInicio .seccion-catalogo {
+    margin-top: 52px;
+}
+
+#vistaInicio .encabezado-seccion {
+    border-bottom-color: #24334d;
+}
+
+#vistaPreventas,
+#vistaSimulador,
+#vistaValuar {
+    width: min(1200px, 94%);
+    margin: 42px auto;
+}
+
+#vistaPreventas .hero-preventas,
+#vistaSimulador .hero-simulador {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    padding: clamp(26px, 5vw, 48px);
+    border: 1px solid #293650;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 88% 10%, rgba(255, 160, 0, 0.15), transparent 34%),
+        linear-gradient(115deg, #121f37, #080f1e 74%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+#vistaPreventas .hero-preventas > div,
+#vistaSimulador .hero-simulador > div {
+    max-width: 720px;
+}
+
+#vistaPreventas .hero-preventas h2,
+#vistaSimulador .hero-simulador h2,
+#vistaValuar .hero-valuar h2,
+#vistaPanelAsesor .hero-panel-operativo h2 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 38px);
+    letter-spacing: -1px;
+    line-height: 1.15;
+}
+
+#vistaPreventas .hero-preventas p:not(.antetitulo),
+#vistaSimulador .hero-simulador p:not(.antetitulo),
+#vistaValuar .hero-valuar > p:last-child,
+#vistaPanelAsesor .hero-panel-operativo p:not(.antetitulo) {
+    max-width: 650px;
+    margin: 12px 0 0;
+    color: #aab5c7;
+    line-height: 1.7;
+}
+
+.sello-preventas,
+.sello-simulador,
+.sello-panel-operativo,
+.sello-sofom {
+    display: grid;
+    flex: 0 0 auto;
+    place-content: center;
+    width: 92px;
+    height: 92px;
+    border: 1px solid rgba(255, 160, 0, 0.35);
+    border-radius: 24px;
+    background: rgba(255, 160, 0, 0.08);
+    color: var(--dorado2);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    letter-spacing: 1px;
+    transform: rotate(4deg);
+}
+
+#vistaPreventas .beneficios-preventas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+#vistaPreventas .tarjeta-beneficio-preventa {
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #101b30, #091121);
+}
+
+#vistaPreventas .tarjeta-beneficio-preventa > span,
+#vistaSimulador .paso-simulador,
+#vistaValuar .paso-simulador {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 160, 0, 0.32);
+    border-radius: 12px;
+    background: rgba(255, 160, 0, 0.09);
+    color: var(--dorado2);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+#vistaPreventas .tarjeta-beneficio-preventa h3 {
+    margin: 18px 0 8px;
+    font-size: 16px;
+}
+
+#vistaPreventas .tarjeta-beneficio-preventa p {
+    margin: 0;
+    color: var(--tenue);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#vistaPreventas .acciones-preventas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#vistaSimulador .hero-simulador {
+    margin-bottom: 20px;
+}
+
+#vistaSimulador .tarjeta-simulador {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: clamp(20px, 4vw, 34px);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #101b30, #091121);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+#vistaSimulador .encabezado-simulador,
+#vistaValuar .encabezado-consignacion {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 8px;
+}
+
+#vistaSimulador .encabezado-simulador h3,
+#vistaValuar .encabezado-consignacion h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+#vistaSimulador .encabezado-simulador p,
+#vistaValuar .encabezado-consignacion p {
+    margin: 5px 0 0;
+    color: var(--tenue);
+    font-size: 12px;
+}
+
+#vistaSimulador .cuadricula-formulario {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+}
+
+#vistaSimulador #calcularCredito {
+    min-width: 210px;
+}
+
+#vistaSimulador .resultado-calculo {
+    min-height: 48px;
+    margin: 18px 0 8px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 160, 0, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 160, 0, 0.06);
+    line-height: 1.6;
+}
+
+#vistaSimulador .tarjeta-simulador > small {
+    display: block;
+    line-height: 1.6;
+}
+
+#vistaValuar .hero-valuar {
+    margin-bottom: 22px;
+    padding: 28px clamp(22px, 4vw, 40px);
+    border: 1px solid #293650;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 90% 0%, rgba(255, 160, 0, 0.12), transparent 36%),
+        linear-gradient(110deg, #121f37, #080f1e);
+}
+
+#vistaValuar .hero-valuar .antetitulo {
+    margin-bottom: 10px;
+}
+
+#vistaValuar .consignacion-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(260px, 0.75fr);
+    align-items: start;
+    gap: 18px;
+}
+
+#vistaValuar .tarjeta-consignacion,
+#vistaValuar .panel-proceso-consignacion {
+    border: 1px solid var(--borde);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #101b30, #091121);
+}
+
+#vistaValuar .tarjeta-consignacion {
+    padding: clamp(18px, 3vw, 28px);
+}
+
+#vistaValuar .tarjeta-consignacion .formulario-apilado {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#vistaValuar .tarjeta-consignacion .formulario-apilado > input[name="direccion"],
+#vistaValuar .tarjeta-consignacion .formulario-apilado > .cuadricula-formulario,
+#vistaValuar .tarjeta-consignacion .formulario-apilado > label,
+#vistaValuar .tarjeta-consignacion .formulario-apilado > img,
+#vistaValuar .tarjeta-consignacion .formulario-apilado > button {
+    grid-column: 1 / -1;
+}
+
+#vistaValuar .tarjeta-consignacion .cuadricula-formulario {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 4px 0;
+}
+
+#vistaValuar .tarjeta-consignacion .imagen-modal {
+    max-width: min(100%, 420px);
+    justify-self: start;
+}
+
+#vistaValuar .panel-proceso-consignacion {
+    position: sticky;
+    top: 88px;
+    padding: 24px;
+}
+
+#vistaValuar .panel-proceso-consignacion h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+#vistaValuar .panel-proceso-consignacion ol {
+    display: grid;
+    gap: 20px;
+    margin: 25px 0;
+    padding: 0;
+    list-style: none;
+}
+
+#vistaValuar .panel-proceso-consignacion li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+#vistaValuar .panel-proceso-consignacion li > span {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: rgba(255, 160, 0, 0.12);
+    color: var(--dorado2);
+    font-weight: 800;
+}
+
+#vistaValuar .panel-proceso-consignacion li div {
+    display: grid;
+    gap: 4px;
+}
+
+#vistaValuar .panel-proceso-consignacion li small,
+#vistaValuar .nota-proceso {
+    color: var(--tenue);
+    line-height: 1.6;
+}
+
+#vistaValuar .nota-proceso {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde);
+    font-size: 11px;
+}
+
+#vistaPanelAsesor .hero-panel-operativo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 30px clamp(22px, 4vw, 40px);
+    border: 1px solid #293650;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 88% 0%, rgba(255, 160, 0, 0.13), transparent 35%),
+        linear-gradient(115deg, #121f37, #080f1e);
+}
+
+#vistaPanelAsesor .hero-panel-operativo .antetitulo {
+    margin-bottom: 10px;
+}
+
+#vistaPanelAsesor .barra-subpestanas-asesor {
+    padding: 14px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #101b30, #0b1427);
+}
+
+#vistaPanelAsesor .subpestana-asesor {
+    min-height: 42px;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+#vistaPanelAsesor .subpestana-asesor:not(.activa):hover {
+    border-color: rgba(255, 160, 0, 0.5);
+    color: var(--texto);
+}
+
+#vistaPanelAsesor .tarjeta-kpi {
+    background: linear-gradient(145deg, #101b30, #091121);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+#vistaPanelAsesor .columna-lista-contratos,
+#vistaPanelAsesor .detalle-contrato,
+#vistaPanelAsesor .vista-recordatorios {
+    border-color: #293650;
+    background: linear-gradient(145deg, #0e192c, #091121);
+}
+
+#vistaSofomAsesor .encabezado-sofom {
+    align-items: center;
+    min-height: 150px;
+    padding: 26px 30px;
+    border: 1px solid #293650;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse at 92% 10%, rgba(255, 160, 0, 0.14), transparent 34%),
+        linear-gradient(115deg, #121f37, #080f1e);
+}
+
+#vistaSofomAsesor .encabezado-sofom h2 {
+    max-width: 760px;
+    font-size: clamp(23px, 3vw, 31px);
+}
+
+#vistaSofomAsesor .encabezado-sofom > div > p:last-child {
+    margin: 10px 0 0;
+    color: var(--tenue);
+    line-height: 1.6;
+}
+
+#vistaSofomAsesor .sello-sofom {
+    width: 100px;
+    height: 72px;
+    border-radius: 16px;
+    font-size: 12px;
+    transform: rotate(-3deg);
+}
+
+#vistaSofomAsesor .lista-solicitudes {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+#vistaSofomAsesor .lista-solicitudes > p {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed #34445e;
+    border-radius: 14px;
+    background: #0b1426;
+}
+
+#vistaSofomAsesor .lista-solicitudes > .tarjeta-solicitud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #101b30, #091121);
+}
+
+#vistaSofomAsesor .lista-solicitudes .tarjeta-solicitud h4 {
+    margin: 8px 0;
+    color: var(--texto);
+    font-size: 16px;
+}
+
+#vistaSofomAsesor .lista-solicitudes .tarjeta-solicitud p {
+    margin: 7px 0;
+    color: #aab5c7;
+}
+
+#vistaSofomAsesor .lista-solicitudes .tarjeta-solicitud .acciones-modal {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+    #vistaPreventas .beneficios-preventas {
+        grid-template-columns: 1fr;
+    }
+
+    #vistaValuar .consignacion-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #vistaValuar .panel-proceso-consignacion {
+        position: static;
+    }
+
+    #vistaValuar .tarjeta-consignacion .cuadricula-formulario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #vistaSofomAsesor .lista-solicitudes > .tarjeta-solicitud {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 520px) {
+    #vistaPreventas .hero-preventas,
+    #vistaSimulador .hero-simulador,
+    #vistaPanelAsesor .hero-panel-operativo {
+        align-items: flex-start;
+    }
+
+    .sello-preventas,
+    .sello-simulador,
+    .sello-panel-operativo {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        font-size: 11px;
+    }
+
+    #vistaSimulador .cuadricula-formulario,
+    #vistaValuar .tarjeta-consignacion .formulario-apilado,
+    #vistaValuar .tarjeta-consignacion .cuadricula-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    #vistaValuar .tarjeta-consignacion .formulario-apilado > input[name="direccion"],
+    #vistaValuar .tarjeta-consignacion .formulario-apilado > .cuadricula-formulario,
+    #vistaValuar .tarjeta-consignacion .formulario-apilado > label,
+    #vistaValuar .tarjeta-consignacion .formulario-apilado > img,
+    #vistaValuar .tarjeta-consignacion .formulario-apilado > button {
+        grid-column: auto;
+    }
+
+    #vistaSofomAsesor .encabezado-sofom {
+        align-items: flex-start;
+        padding: 22px;
+    }
+
+    #vistaSofomAsesor .sello-sofom {
+        width: 70px;
+        height: 58px;
+    }
+}
+
+.barra-superior .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-right: 2px;
+    padding-right: 20px;
+    border-right: 1px solid #293650;
+}
+
+.barra-superior .marca::before {
+    display: grid;
+    flex: 0 0 30px;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 160, 0, 0.35);
+    border-radius: 9px;
+    background: rgba(255, 160, 0, 0.09);
+    color: var(--dorado);
+    content: "S";
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.barra-superior nav {
+    padding-left: 18px;
+    border-left: 1px solid #293650;
+}
+
+@media (max-width: 960px) {
+    .barra-superior .marca {
+        padding-right: 0;
+        border-right: 0;
+    }
+
+    .barra-superior nav {
+        padding: 18px;
+        border-left: 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .barra-superior {
+        gap: 8px;
+    }
+
+    .barra-superior .marca {
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .barra-superior .marca::before {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    .barra-superior .acciones-superiores {
+        gap: 6px;
+    }
+}
+
 .tarjeta-propiedad {
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
                 box-shadow 0.28s ease,

@@ -113,21 +113,56 @@
     </div>
 
     <!-- PREVENTAS -->
-    <section id="vistaPreventas" class="seccion-informativa vista-pagina oculto">
-      <div>
-        <p class="antetitulo">OPORTUNIDADES SAGI</p>
-        <h2>Preventas e inversión</h2>
-        <p>Explora proyectos con potencial de crecimiento, opciones para invertir y precalificación con Credix SOFOM.</p>
+    <section id="vistaPreventas" class="vista-pagina vista-preventas oculto">
+      <header class="hero-preventas">
+        <div>
+          <p class="antetitulo">OPORTUNIDADES SAGI · COMPRA ANTICIPADA</p>
+          <h2>Invierte en el siguiente capítulo</h2>
+          <p>Conoce opciones en etapa de preventa, compara sus características y revisa cómo planear tu compra.</p>
+        </div>
+        <span class="sello-preventas" aria-hidden="true">PRE<br>VENTA</span>
+      </header>
+      <div class="beneficios-preventas">
+        <article class="tarjeta-beneficio-preventa">
+          <span>01</span>
+          <h3>Explora el catálogo</h3>
+          <p>Consulta las propiedades disponibles y revisa ubicación, precio y características.</p>
+        </article>
+        <article class="tarjeta-beneficio-preventa">
+          <span>02</span>
+          <h3>Compara con calma</h3>
+          <p>Define qué tipo de inmueble y zona se ajustan mejor a tus planes.</p>
+        </article>
+        <article class="tarjeta-beneficio-preventa">
+          <span>03</span>
+          <h3>Planea tu compra</h3>
+          <p>Usa el simulador hipotecario como referencia para estimar una mensualidad.</p>
+        </article>
       </div>
-      <button class="boton boton-contorno" data-ir-vista="vistaInicio">Explorar propiedades</button>
+      <div class="acciones-preventas">
+        <button class="boton boton-dorado" data-ir-vista="vistaInicio">Explorar propiedades</button>
+        <button class="boton boton-contorno" data-ir-vista="vistaSimulador">Ir al simulador</button>
+      </div>
     </section>
 
     <!-- SIMULADOR -->
-    <section id="vistaSimulador" class="seccion-catalogo vista-pagina oculto">
-      <article class="tarjeta-herramienta">
-        <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
-        <h2>Simulador hipotecario y solvencia</h2>
-        <p>Calcula una mensualidad estimada con base en el precio, enganche, tasa y plazo.</p>
+    <section id="vistaSimulador" class="seccion-catalogo vista-pagina vista-simulador oculto">
+      <header class="hero-simulador">
+        <div>
+          <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
+          <h2>Calcula tu mensualidad estimada</h2>
+          <p>Prueba distintos escenarios de precio, enganche, tasa y plazo antes de dar el siguiente paso.</p>
+        </div>
+        <span class="sello-simulador" aria-hidden="true">MXN<br>↗</span>
+      </header>
+      <article class="tarjeta-herramienta tarjeta-simulador">
+        <div class="encabezado-simulador">
+          <span class="paso-simulador">01</span>
+          <div>
+            <h3>Configura tu escenario</h3>
+            <p>Modifica los valores para obtener una estimación ilustrativa.</p>
+          </div>
+        </div>
         <div class="cuadricula-formulario">
           <label>Precio de la propiedad (MXN)<input id="precioCredito" type="number" value="2500000" min="1"></label>
           <label>Enganche (%)<input id="enganchePorcentaje" type="number" value="20" min="0" max="99"></label>
@@ -135,18 +170,28 @@
           <label>Plazo (años)<select id="plazoAnios"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label>
         </div>
         <button class="boton boton-dorado" id="calcularCredito">Calcular mensualidad</button>
-        <p class="resultado-calculo" id="resultadoCredito">Ingresa los datos para calcular.</p>
+        <p class="resultado-calculo" id="resultadoCredito" aria-live="polite">Ingresa los datos para calcular.</p>
         <small>Estimación ilustrativa; la autorización definitiva depende del dictamen de Financiera Credix SOFOM.</small>
       </article>
     </section>
 
     <!-- UC2: CONSIGNACIÓN Y VENTA DE CASA -->
-    <section id="vistaValuar" class="seccion-catalogo vista-pagina oculto">
-      <article class="tarjeta-herramienta">
-        <p class="antetitulo">SERVICIO PARA PROPIETARIOS · CASO DE USO 2 (VENTA DE CASA)</p>
+    <section id="vistaValuar" class="seccion-catalogo vista-pagina vista-valuar oculto">
+      <header class="hero-valuar">
+        <p class="antetitulo">SERVICIO PARA PROPIETARIOS · INMOBILIARIA SAGI</p>
         <h2>Pon tu inmueble en venta</h2>
-        <p>Registra los datos de tu propiedad en Supabase para iniciar la inspección técnica del Valuador y la autorización del Gerente Regional.</p>
-        <form id="formularioValuacion" class="formulario-apilado">
+        <p>Comparte la información de tu propiedad para iniciar el proceso de avalúo y revisión de Gerencia.</p>
+      </header>
+      <div class="consignacion-layout">
+        <article class="tarjeta-herramienta tarjeta-consignacion">
+          <div class="encabezado-consignacion">
+            <span class="paso-simulador">01</span>
+            <div>
+              <h3>Datos del inmueble</h3>
+              <p>Completa los campos para enviar la solicitud de consignación.</p>
+            </div>
+          </div>
+          <form id="formularioValuacion" class="formulario-apilado">
           <input name="propietario" placeholder="Nombre completo del propietario" required>
           <input name="telefono" placeholder="Teléfono de contacto" required>
           <input name="correo" type="email" placeholder="Correo electrónico" required>
@@ -176,9 +221,20 @@
           </label>
           <img id="previewImagenValuacion" class="imagen-modal oculto" alt="Vista previa de la propiedad">
           <input name="descripcion" placeholder="Descripción general y estado de escrituras / libre de gravamen" required>
-          <button class="boton boton-dorado" type="submit">Registrar propiedad y solicitar avalúo (UC2)</button>
-        </form>
-      </article>
+          <button class="boton boton-dorado" type="submit">Registrar propiedad y solicitar avalúo</button>
+          </form>
+        </article>
+        <aside class="panel-proceso-consignacion">
+          <p class="antetitulo">¿QUÉ SIGUE?</p>
+          <h3>Un proceso claro, paso a paso</h3>
+          <ol>
+            <li><span>1</span><div><b>Registro</b><small>Recibimos tus datos y fotografías.</small></div></li>
+            <li><span>2</span><div><b>Avalúo</b><small>El equipo revisa la información del inmueble.</small></div></li>
+            <li><span>3</span><div><b>Dictamen</b><small>Gerencia determina si se publica o requiere ajustes.</small></div></li>
+          </ol>
+          <p class="nota-proceso">Ten a la mano los datos de superficie, habitaciones, baños y precio pretendido.</p>
+        </aside>
+      </div>
     </section>
 
     <!-- ASESORES -->
@@ -196,6 +252,14 @@
 
     <!-- PANEL ASESOR, VALUADOR, NOTARÍA, CONTRATOS Y PAGOS -->
     <section id="vistaPanelAsesor" class="panel-asesor-seccion vista-pagina oculto">
+      <header class="hero-panel-operativo">
+        <div>
+          <p class="antetitulo">OPERACIÓN COMERCIAL · INMOBILIARIA SAGI</p>
+          <h2>Panel de seguimiento</h2>
+          <p>Consulta expedientes, contratos, pagos y tareas relacionadas con las operaciones.</p>
+        </div>
+        <span class="sello-panel-operativo" aria-hidden="true">SG<br>CRM</span>
+      </header>
       <div class="barra-subpestanas-asesor">
         <div class="subpestanas-asesor">
           <button class="subpestana-asesor activa" id="pestanaContratos">Operaciones, Contratos &amp; Pagos <span class="insignia-conteo" id="conteoContratos">0</span></button>
@@ -269,11 +333,13 @@
 
     <!-- BANDEJA FINANCIERA CREDIX SOFOM (UC1) -->
     <section id="vistaSofomAsesor" class="seccion-administrativa vista-pagina oculto">
-      <div class="encabezado-seccion">
+      <div class="encabezado-seccion encabezado-sofom">
         <div>
           <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1)</p>
           <h2>Bandeja de solicitudes de crédito hipotecario y dictámenes</h2>
+          <p>Revisa expedientes y da seguimiento a los dictámenes de crédito.</p>
         </div>
+        <span class="sello-sofom" aria-hidden="true">CREDIX</span>
       </div>
       <div class="lista-solicitudes" id="listaSolicitudes">Cargando expedientes de crédito...</div>
     </section>
