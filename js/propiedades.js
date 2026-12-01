@@ -452,3 +452,60 @@ async function cargarPropiedadesDesdeSupabase() {
         return null;
     }
 }
+
+async function actualizarPropiedadEnSupabase(datosEditados) {
+    const idProp = Number(datosEditados.id);
+    if (!idProp) {
+        throw new Error("ID de propiedad no válido.");
+    }
+
+    const tituloLimpio = String(datosEditados.titulo || "").trim();
+    const zonaLimpia = String(datosEditados.zona || "").trim();
+    const direccionGuardar = zonaLimpia && !normalizarTexto(tituloLimpio).includes(normalizarTexto(zonaLimpia))
+        ? `${tituloLimpio} · ${zonaLimpia}`
+        : tituloLimpio;
+
+    const precioNum = Number(datosEditados.precioMXN || 0);
+    const estadoLimpio = String(datosEditados.estado || "Disponible").trim();
+
+    if (typeof supabaseClient !== "undefined" && supabaseClient) {
+        const { error: errorProp } = await supabaseClient
+            .from("Propiedad")
+            .update({
+                direccion: direccionGuardar,
+                precio: precioNum,
+                estado: estadoLimpio
+            })
+            .eq("idPropiedad", idProp);
+
+        if (errorProp) {
+            throw new Error(`Propiedad: ${errorProp.message}`);
+        }
+
+        if (datosEditados.idEspecificacion) {
+            const { error: errorEspec } = await supabaseClient
+                .from("EspecificacionInmueble")
+                .update({
+                    tipoInmueble: String(datosEditados.tipo || "Casa").trim(),
+                    superficie: Number(datosEditados.superficie || 0),
+                    habitaciones: Number(datosEditados.recamaras || 0),
+                    banos: Number(datosEditados.banos || 1),
+                    descripcion: String(datosEditados.descripcion || "").trim()
+                })
+                .eq("idEspecificacion", Number(datosEditados.idEspecificacion));
+
+            if (errorEspec) {
+                throw new Error(`EspecificacionInmueble: ${errorEspec.message}`);
+            }
+        }
+    }
+
+    return {
+        ...datosEditados,
+        id: idProp,
+        titulo: tituloLimpio,
+        zona: zonaLimpia,
+        precioMXN: precioNum,
+        estado: estadoLimpio
+    };
+}

@@ -111,6 +111,50 @@ function renderizarPropiedades() {
     }
 }
 
+function buscarPropiedadPorId(id) {
+    const idNum = Number(id);
+    if (Array.isArray(estadoApp?.propiedades)) {
+        const encontrada = estadoApp.propiedades.find((p) => Number(p.id) === idNum);
+        if (encontrada) return encontrada;
+    }
+    if (Array.isArray(typeof PROPIEDADES_INICIALES !== "undefined" ? PROPIEDADES_INICIALES : null)) {
+        return PROPIEDADES_INICIALES.find((p) => Number(p.id) === idNum) || null;
+    }
+    return null;
+}
+
+function abrirModalEditarInmueblePorId(id) {
+    const prop = buscarPropiedadPorId(id);
+    const modal = document.getElementById("modalEditarInmueble");
+    if (!modal || !prop) {
+        if (typeof mostrarNotificacion === "function") {
+            mostrarNotificacion("No se encontró el inmueble para editar.");
+        }
+        return;
+    }
+
+    const setValor = (elId, val) => {
+        const el = document.getElementById(elId);
+        if (el) el.value = val ?? "";
+    };
+
+    setValor("editarIdInmueble", prop.id);
+    setValor("editarTituloInmueble", prop.titulo);
+    setValor("editarCiudadInmueble", prop.ciudad);
+    setValor("editarTipoInmueble", prop.tipo);
+    setValor("editarUbicacionInmueble", prop.zona || prop.ciudad);
+    setValor("editarPrecioInmueble", prop.precioMXN);
+    setValor("editarEstadoInmueble", prop.estado);
+    setValor("editarSuperficieInmueble", prop.superficie);
+    setValor("editarHabitacionesInmueble", prop.recamaras);
+    setValor("editarBanosInmueble", prop.banos);
+    setValor("editarOperacionInmueble", prop.operacion);
+    setValor("editarDescripcionInmueble", prop.descripcion);
+
+    modal.dataset.idEspecificacion = prop.idEspecificacion ?? "";
+    modal.showModal();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     renderizarPropiedades();
 
@@ -169,4 +213,112 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("mostrarFavoritos")?.addEventListener("click", activarVistaFavoritos);
     document.getElementById("atajoFavoritos")?.addEventListener("click", activarVistaFavoritos);
+
+    // Delegación por si el botón "Editar inmueble" en #listaGerencia tiene data-id o data-editar-inmueble
+    document.getElementById("listaGerencia")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-editar-inmueble], [data-editar-id], .btn-editar-inmueble");
+        if (!btn) return;
+        const id = btn.dataset.editarInmueble || btn.dataset.editarId || btn.dataset.id || btn.closest("[data-id]")?.dataset.id;
+        if (id) abrirModalEditarInmueblePorId(id);
+    });
+
+    // Guardar cambios al enviar #formularioEditarInmueble
+    document.getElementById("formularioEditarInmueble")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const modal = document.getElementById("modalEditarInmueble");
+        const datos = new FormData(e.target);
+
+        const id = Number(datos.get("idInmueble"));
+        const titulo = String(datos.get("titulo") || "").trim();
+        const ciudad = String(datos.get("ciudad") || "").trim();
+        const tipo = String(datos.get("tipoInmueble") || "Casa").trim();
+        const zona = String(datos.get("ubicacion") || "").trim();
+        const precioMXN = Number(datos.get("precio") || 0);
+        const estado = String(datos.get("estado") || "Disponible").trim();
+        const superficie = Number(datos.get("superficie") || 0);
+        const recamaras = Number(datos.get("habitaciones") || 0);
+        const banos = Number(datos.get("banos") || 1);
+        const operacion = String(datos.get("operacion") || "Venta").trim();
+        const descripcion = String(datos.get("descripcion") || "").trim();
+        const idEspecificacion = modal?.dataset.idEspecificacion ? Number(modal.dataset.idEspecificacion) : null;
+
+        if (!id || !titulo || precioMXN <= 0) {
+            if (typeof mostrarNotificacion === "function") {
+                mostrarNotificacion("Verifica el título y el precio del inmueble.");
+            }
+            return;
+        }
+
+        const direccionGuardar = zona && !normalizarTexto(titulo).includes(normalizarTexto(zona))
+            ? `${titulo} · ${zona}`
+            : titulo;
+
+        if (typeof supabaseClient !== "undefined" && supabaseClient) {
+            const { error: errorProp } = await supabaseClient
+                .from("Propiedad")
+                .update({
+                    direccion: direccionGuardar,
+                    precio: precioMXN,
+                    estado
+                })
+                .eq("idPropiedad", id);
+
+            if (errorProp) {
+                console.error("Error al actualizar Propiedad:", errorProp);
+                if (typeof mostrarNotificacion === "function") {
+                    mostrarNotificacion(`Error al guardar inmueble: ${errorProp.message}`);
+                }
+                return;
+            }
+
+            if (idEspecificacion) {
+                const { error: errorEspec } = await supabaseClient
+                    .from("EspecificacionInmueble")
+                    .update({
+                        tipoInmueble: tipo,
+                        superficie,
+                        habitaciones: recamaras,
+                        banos,
+                        descripcion
+                    })
+                    .eq("idEspecificacion", idEspecificacion);
+
+                if (errorEspec) {
+                    console.error("Error al actualizar EspecificacionInmueble:", errorEspec);
+                    if (typeof mostrarNotificacion === "function") {
+                        mostrarNotificacion(`Error al guardar especificaciones: ${errorEspec.message}`);
+                    }
+                    return;
+                }
+            }
+        }
+
+        if (Array.isArray(estadoApp?.propiedades)) {
+            estadoApp.propiedades = estadoApp.propiedades.map((p) => {
+                if (Number(p.id) !== id) return p;
+                return {
+                    ...p,
+                    titulo,
+                    ciudad: ciudad || p.ciudad,
+                    tipo,
+                    zona: quitarCiudadDeZona(zona, ciudad || p.ciudad),
+                    precioMXN,
+                    estado,
+                    superficie,
+                    recamaras,
+                    banos,
+                    operacion,
+                    descripcion
+                };
+            });
+        }
+
+        modal?.close();
+        renderizarPropiedades();
+
+        if (typeof cargarGerencia === "function") cargarGerencia();
+        if (typeof mostrarNotificacion === "function") {
+            mostrarNotificacion("Inmueble actualizado correctamente.");
+        }
+    });
 });

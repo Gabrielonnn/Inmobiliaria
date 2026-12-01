@@ -80,7 +80,7 @@ function actualizarKpisContratos() {
     const cartera = contratosAsesor.reduce((acc, c) => acc + c.valorTotal, 0);
     const cobrado = contratosAsesor.reduce((acc, c) => acc + c.cobrado, 0);
     const porcentaje = cartera > 0 ? Math.min(100, Math.round((cobrado / cartera) * 100)) : 0;
-    const opsActivas = estadoApp.operaciones.filter(
+    const opsActivas = (estadoApp?.operaciones || []).filter(
         (o) => !normalizarTexto(o.estadoOperacion).includes("cerrada")
     ).length;
 
@@ -90,7 +90,7 @@ function actualizarKpisContratos() {
     };
 
     set("conteoContratos", total);
-    set("conteoRecordatorios", estadoApp.operaciones.length);
+    set("conteoRecordatorios", (estadoApp?.operaciones || []).length);
     set("kpiVigentes", total);
     set("kpiTotalesTexto", `en tabla Contrato`);
     set("kpiCartera", formatoMillones(cartera));
@@ -177,29 +177,32 @@ function renderizarRecordatorios() {
     const cont = document.getElementById("listaRecordatorios");
     if (!cont) return;
 
-    if (!estadoApp.operaciones.length) {
+    const operaciones = estadoApp?.operaciones || [];
+    if (!operaciones.length) {
         cont.innerHTML = `<p>No hay operaciones registradas en OperacionInmobiliaria.</p>`;
         return;
     }
 
-    cont.innerHTML = estadoApp.operaciones.map((op) => {
+    cont.innerHTML = operaciones.map((op) => {
         const cliente = extraerPrimerElemento(op.Cliente);
         const prop = extraerPrimerElemento(op.Propiedad);
         const esCompra = normalizarTexto(op.tipoOperacion) === "compra";
+        const idProp = prop?.idPropiedad ?? op.idPropiedad ?? "";
 
         return `
-            <article class="tarjeta-solicitud">
+            <article class="tarjeta-solicitud" data-id="${idProp}">
                 <div>
                     <p class="antetitulo">${op.folio} · ${op.tipoOperacion.toUpperCase()} · ${op.fechaInicio}</p>
                     <h4>${cliente?.nombre || "Cliente"} — ${prop?.direccion || "Propiedad"}</h4>
                     <p>Estado: <b>${op.estadoOperacion}</b> · Estado Propiedad: <b>${prop?.estado || ""}</b></p>
                 </div>
                 <div class="acciones-modal">
+                    ${idProp ? `<button type="button" class="boton boton-contorno" onclick="abrirModalEditarInmueblePorId(${idProp})">Editar inmueble</button>` : ""}
                     ${esCompra
-                        ? `<button class="boton boton-contorno" onclick="abrirModalSofom(${op.idOperacion})">SOFOM Credix</button>
-                           <button class="boton boton-dorado" onclick="abrirModalContratoDesdeOperacion(${op.idOperacion})">Notaría / Contrato / Pago</button>`
-                        : `<button class="boton boton-contorno" onclick="abrirModalAvaluo(${prop?.idPropiedad}, ${op.idOperacion})">Avalúo (Valuador)</button>
-                           <button class="boton boton-dorado" onclick="dictaminarGerenciaUC2(${prop?.idPropiedad}, ${op.idOperacion}, true)">Aprobar Gerencia</button>`
+                        ? `<button type="button" class="boton boton-contorno" onclick="abrirModalSofom(${op.idOperacion})">SOFOM Credix</button>
+                           <button type="button" class="boton boton-dorado" onclick="abrirModalContratoDesdeOperacion(${op.idOperacion})">Notaría / Contrato / Pago</button>`
+                        : `<button type="button" class="boton boton-contorno" onclick="abrirModalAvaluo(${idProp}, ${op.idOperacion})">Avalúo (Valuador)</button>
+                           <button type="button" class="boton boton-dorado" onclick="dictaminarGerenciaUC2(${idProp}, ${op.idOperacion}, true)">Aprobar Gerencia</button>`
                     }
                 </div>
             </article>
@@ -213,7 +216,7 @@ function abrirModalContratoDesdeOperacion(idOperacionPreseleccionada = null) {
     const form = document.getElementById("formularioContratoModal");
     if (!selectOp || !selectPer || !form) return;
 
-    const compras = estadoApp.operaciones.filter((o) => normalizarTexto(o.tipoOperacion) === "compra");
+    const compras = (estadoApp?.operaciones || []).filter((o) => normalizarTexto(o.tipoOperacion) === "compra");
     selectOp.innerHTML = compras.map((op) => {
         const cliente = extraerPrimerElemento(op.Cliente);
         const prop = extraerPrimerElemento(op.Propiedad);
@@ -224,7 +227,7 @@ function abrirModalContratoDesdeOperacion(idOperacionPreseleccionada = null) {
         selectOp.value = String(idOperacionPreseleccionada);
     }
 
-    selectPer.innerHTML = estadoApp.personalAdmin.map(
+    selectPer.innerHTML = (estadoApp?.personalAdmin || []).map(
         (p) => `<option value="${p.idPersonal}">${p.nombre} (${p.departamento})</option>`
     ).join("") || `<option value="1">Lic. Sofía Navarro</option>`;
 
@@ -233,7 +236,11 @@ function abrirModalContratoDesdeOperacion(idOperacionPreseleccionada = null) {
     form.fechaFirma.value = hoy;
     form.fechaVencimiento.value = hoy;
 
-    abrirModal("modalContrato");
+    if (typeof abrirModal === "function") {
+        abrirModal("modalContrato");
+    } else {
+        document.getElementById("modalContrato")?.showModal();
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -267,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         const datos = Object.fromEntries(new FormData(e.target).entries());
         const idOp = Number(datos.idOperacion);
-        const op = estadoApp.operaciones.find((o) => Number(o.idOperacion) === idOp);
+        const op = (estadoApp?.operaciones || []).find((o) => Number(o.idOperacion) === idOp);
 
         if (!op) {
             mostrarNotificacion("Primero registra una operación de compra (UC1).");
@@ -330,8 +337,15 @@ document.addEventListener("DOMContentLoaded", () => {
                     .eq("idPropiedad", Number(op.idPropiedad));
             }
 
-            cerrarModales();
-            await recargarTodoDesdeSupabase();
+            if (typeof cerrarModales === "function") {
+                cerrarModales();
+            } else {
+                document.getElementById("modalContrato")?.close();
+            }
+
+            if (typeof recargarTodoDesdeSupabase === "function") {
+                await recargarTodoDesdeSupabase();
+            }
 
             mostrarNotificacion(
                 bloqueado

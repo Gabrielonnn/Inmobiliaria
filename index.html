@@ -227,7 +227,7 @@
         </div>
       </div>
 
-      <div class="cuadricula-asesores">
+      <div class="cuadricula-asesores" id="listaAsesores">
         <article class="tarjeta-asesor-detalle">
           <div class="ficha-asesor">
             <span class="avatar">UG</span>
@@ -380,6 +380,80 @@
     <div id="detallePropiedad"></div>
   </dialog>
 
+  <!-- MODAL EDITAR PROPIEDAD (GERENCIA) -->
+  <dialog id="modalEditarPropiedad" class="modal">
+    <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
+    <p class="antetitulo">GERENCIA REGIONAL · EDICIÓN DE INMUEBLE</p>
+    <h2>Editar inmueble</h2>
+    <form id="formularioEditarPropiedad" class="formulario-apilado">
+      <input type="hidden" name="idPropiedad">
+      <input type="hidden" name="idEspecificacion">
+
+      <label>Título / Nombre del inmueble
+        <input name="titulo" type="text" required>
+      </label>
+
+      <div class="cuadricula-formulario">
+        <label>Ciudad / Región
+          <select name="ciudad" required>
+            <option value="">Selecciona ciudad</option>
+            <option value="Mazatlán">Mazatlán</option>
+            <option value="Culiacán">Culiacán</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Guadalajara">Guadalajara</option>
+            <option value="Monterrey">Monterrey</option>
+            <option value="San Pedro Garza García">San Pedro Garza García</option>
+          </select>
+        </label>
+
+        <label>Zona / Colonia
+          <input name="zona" type="text" placeholder="Ej. Cerritos, Tres Rios">
+        </label>
+      </div>
+
+      <div class="cuadricula-formulario">
+        <label>Tipo de inmueble
+          <select name="tipoInmueble" required>
+            <option value="Casa">Casa</option>
+            <option value="Departamento">Departamento</option>
+            <option value="Penthouse">Penthouse</option>
+            <option value="Terreno">Terreno</option>
+            <option value="Local comercial">Local comercial</option>
+            <option value="Oficina">Oficina</option>
+            <option value="Bodega">Bodega</option>
+          </select>
+        </label>
+
+        <label>Precio (MXN)
+          <input name="precio" type="number" min="1" required>
+        </label>
+      </div>
+
+      <div class="cuadricula-formulario">
+        <label>Superficie (m²)
+          <input name="superficie" type="number" min="0" required>
+        </label>
+        <label>Recámaras
+          <input name="habitaciones" type="number" min="0" required>
+        </label>
+        <label>Baños
+          <input name="banos" type="number" min="1" required>
+        </label>
+      </div>
+
+      <label>Nueva fotografía (opcional)
+        <input name="archivoImagen" type="file" accept="image/*" id="inputImagenEdicion">
+      </label>
+      <img id="previewImagenEdicion" class="imagen-modal oculto" alt="Vista previa del inmueble">
+
+      <label>Descripción
+        <textarea name="descripcion" rows="3" required></textarea>
+      </label>
+
+      <button class="boton boton-dorado" type="submit">Guardar cambios del inmueble</button>
+    </form>
+  </dialog>
+
   <!-- MODAL UC1: COMPRA DE CASA / VISITA / CRÉDITO -->
   <dialog id="modalCita" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
@@ -511,22 +585,38 @@
     </form>
   </dialog>
 
+  <!-- MODAL INICIAR SESIÓN / REGISTRARSE -->
   <dialog class="modal" id="modalLogin">
     <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
     <p class="antetitulo">CONTROL DE ACCESO · INMOBILIARIA SAGI</p>
-    <h2>Iniciar sesión</h2>
-    <p class="texto-portada" style="margin:0 0 16px;text-align:left;font-size:12px;">
-      Selecciona tu rol para habilitar las vistas y permisos correspondientes.
-    </p>
+    <h2 id="tituloModalAuth">Iniciar sesión</h2>
+
+    <div class="pestanas" style="margin-bottom: 14px;">
+      <button type="button" class="pestana activa" id="tabLogin">Iniciar Sesión</button>
+      <button type="button" class="pestana" id="tabRegistro">Registrarse</button>
+    </div>
+
+    <!-- Solo correo y contraseña al iniciar sesión -->
     <form id="formularioLogin" class="formulario-apilado">
-      <label>Correo o usuario
-        <input name="usuario" type="text" placeholder="ej. asesor@sagi.mx" required>
+      <label>Correo electrónico
+        <input name="correo" type="email" placeholder="ej. asesor@sagi.mx" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" placeholder="••••••••" required>
+      </label>
+      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
+    </form>
+
+    <!-- Correo, contraseña y rol al registrarse -->
+    <form id="formularioRegistro" class="formulario-apilado oculto">
+      <label>Correo electrónico
+        <input name="correo" type="email" placeholder="ej. nuevo@sagi.mx" required>
       </label>
       <label>Contraseña
         <input name="password" type="password" placeholder="••••••••" required>
       </label>
       <label>Rol de acceso
-        <select name="rol" id="selectRolLogin" required>
+        <select name="rol" required>
           <option value="cliente">Cliente</option>
           <option value="asesor">Asesor</option>
           <option value="valuador">Valuador</option>
@@ -534,7 +624,7 @@
           <option value="gerente">Gerente</option>
         </select>
       </label>
-      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
+      <button class="boton boton-dorado" type="submit">Crear cuenta</button>
     </form>
   </dialog>
 
