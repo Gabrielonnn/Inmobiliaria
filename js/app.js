@@ -73,14 +73,14 @@ function formatearPrecio(mxn, esRenta = false, moneda = estadoApp.moneda) {
 }
 
 function activarVista(idVista) {
-    const vistaSolicitada = idVista || "vistaInicio";
+    const vistaSolicitada = idVista || "vistaBienvenida";
     let vistaFinal = vistaSolicitada;
 
     if (typeof tienePermisoVista === "function" && !tienePermisoVista(vistaSolicitada)) {
         if (typeof mostrarNotificacion === "function") {
         mostrarNotificacion("Tu rol actual no tiene permisos para acceder a esa sección.");
         }
-        vistaFinal = "vistaInicio";
+        vistaFinal = "vistaBienvenida";
     }
 
     document.querySelectorAll(".vista-pagina").forEach((seccion) => {

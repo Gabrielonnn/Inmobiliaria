@@ -11,10 +11,10 @@
 </head>
 <body>
   <header class="barra-superior">
-    <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
+    <a class="marca" href="#inicio" data-ir-vista="vistaBienvenida">Inmobiliaria <span>Sagi</span></a>
     <button class="boton-menu" id="botonMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav id="navegacionPrincipal">
-      <a class="activo" href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
+      <a href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
       <a href="#preventas" data-ir-vista="vistaPreventas">Preventas</a>
       <a href="#simulador" data-ir-vista="vistaSimulador">Simulador</a>
       <a href="#valuar" data-ir-vista="vistaValuar">Vender / Valuar</a>
@@ -32,9 +32,48 @@
   </header>
 
   <main>
-    <!-- PANTALLA DE INICIO -->
-    <div id="vistaInicio" class="vista-pagina">
-      <section class="portada" id="inicio">
+    <!-- INICIO / BIENVENIDA -->
+    <section id="vistaBienvenida" class="vista-pagina vista-bienvenida">
+      <div class="hero-bienvenida" id="inicio">
+        <div class="contenido-bienvenida">
+          <p class="antetitulo">BIENVENIDO A INMOBILIARIA SAGI</p>
+          <h1>Encuentra el lugar para tu siguiente historia</h1>
+          <p>Explora casas y departamentos, descubre distintas zonas y encuentra una propiedad que se ajuste a tus planes.</p>
+          <div class="acciones-bienvenida">
+            <button class="boton boton-dorado" data-ir-vista="vistaInicio">Explorar propiedades</button>
+            <button class="boton boton-contorno" data-abrir="modalCita">Solicitar asesoría</button>
+          </div>
+        </div>
+        <aside class="tarjeta-firma-bienvenida" aria-label="Inmobiliaria Sagi">
+          <span class="marca-bienvenida" aria-hidden="true">S</span>
+          <p>INMOBILIARIA SAGI</p>
+          <h2>Un espacio para cada etapa.</h2>
+          <span class="firma-bienvenida-linea"></span>
+          <small>Compra · Renta · Asesoría</small>
+        </aside>
+      </div>
+      <div class="beneficios-bienvenida">
+        <article>
+          <span>01</span>
+          <h2>Explora opciones</h2>
+          <p>Revisa propiedades y conoce sus características principales.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h2>Encuentra tu zona</h2>
+          <p>Filtra por ciudad y tipo de inmueble para enfocar tu búsqueda.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h2>Da el siguiente paso</h2>
+          <p>Consulta con el equipo y resuelve tus dudas sobre el proceso.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PROPIEDADES -->
+    <div id="vistaInicio" class="vista-pagina oculto">
+      <section class="portada" id="portadaCatalogo">
         <div class="contenido-portada">
           <p class="antetitulo">INMOBILIARIA SAGI · PORTAFOLIO DE INMUEBLES EXCLUSIVOS</p>
           <h1>Encuentra tu próximo hogar<br>o desarrollo de inversión</h1>
@@ -410,7 +449,7 @@
   </main>
 
   <footer>
-    <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
+    <a class="marca" href="#inicio" data-ir-vista="vistaBienvenida">Inmobiliaria <span>Sagi</span></a>
     <p>© 2026 Inmobiliaria Sagi y Credix SOFOM. Proyecto académico.</p>
     
   </footer>

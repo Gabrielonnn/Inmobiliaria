@@ -3,7 +3,7 @@ const CLAVE_SESION = "sagi_sesion_v1";
 const PERMISOS_POR_ROL = {
   cliente: {
     etiqueta: "Cliente",
-    vistas: ["vistaInicio", "vistaPreventas", "vistaSimulador", "vistaValuar", "vistaAsesores"],
+    vistas: ["vistaBienvenida", "vistaInicio", "vistaPreventas", "vistaSimulador", "vistaValuar", "vistaAsesores"],
     puedeAgendarCita: true,
     puedePedirCredito: true,
     puedeSolicitarValuacion: true,
@@ -12,6 +12,7 @@ const PERMISOS_POR_ROL = {
   asesor: {
     etiqueta: "Asesor",
     vistas: [
+      "vistaBienvenida",
       "vistaInicio",
       "vistaPreventas",
       "vistaSimulador",
@@ -27,7 +28,7 @@ const PERMISOS_POR_ROL = {
   },
   valuador: {
     etiqueta: "Valuador",
-    vistas: ["vistaInicio", "vistaValuar", "vistaPanelAsesor"],
+    vistas: ["vistaBienvenida", "vistaInicio", "vistaValuar", "vistaPanelAsesor"],
     puedeAgendarCita: false,
     puedePedirCredito: false,
     puedeSolicitarValuacion: true,
@@ -35,7 +36,7 @@ const PERMISOS_POR_ROL = {
   },
   credix_sofom: {
     etiqueta: "Credix SOFOM",
-    vistas: ["vistaInicio", "vistaSimulador", "vistaSofomAsesor"],
+    vistas: ["vistaBienvenida", "vistaInicio", "vistaSimulador", "vistaSofomAsesor"],
     puedeAgendarCita: false,
     puedePedirCredito: true,
     puedeSolicitarValuacion: false,
@@ -44,6 +45,7 @@ const PERMISOS_POR_ROL = {
   gerente: {
     etiqueta: "Gerente",
     vistas: [
+      "vistaBienvenida",
       "vistaInicio",
       "vistaPreventas",
       "vistaSimulador",
@@ -140,10 +142,10 @@ function aplicarPermisosEnInterfaz() {
     selectorEstadoContrato.disabled = !permisos.puedeGestionarContratos;
   }
 
-  // Si la vista actual ya no está permitida, volver a vistaInicio
+  // Si la vista actual ya no está permitida, volver a la bienvenida
   const vistaActiva = document.querySelector(".vista-pagina:not(.oculto)");
   if (vistaActiva && !tienePermisoVista(vistaActiva.id) && typeof activarVista === "function") {
-    activarVista("vistaInicio");
+    activarVista("vistaBienvenida");
   }
 }
 
