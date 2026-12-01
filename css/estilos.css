@@ -1475,3 +1475,168 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+/* =========================================================
+   BANDEJA DE SOLICITUDES DE CRÉDITO HIPOTECARIO (SOFOM CREDIX)
+   ========================================================= */
+
+/* Contenedor principal de las solicitudes */
+.bandeja-solicitudes,
+.lista-creditos,
+.contenedor-solicitudes {
+    display: grid;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Tarjeta de cada solicitud */
+.tarjeta-solicitud,
+.item-solicitud,
+.solicitud-credito {
+    background: linear-gradient(155deg, #0e1930 0%, #091122 65%, #060c18 100%);
+    border: 1px solid #1e2e4a;
+    border-left: 4px solid var(--dorado);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.24s ease,
+                box-shadow 0.24s ease;
+}
+
+.tarjeta-solicitud:hover,
+.item-solicitud:hover,
+.solicitud-credito:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 160, 0, 0.55);
+    border-left-color: var(--dorado2);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.5),
+                0 0 18px rgba(255, 160, 0, 0.12);
+}
+
+/* Folio y fecha de inicio (ej. CMP-2026-5315 · INICIO: 2027-12-05) */
+.folio-solicitud,
+.meta-solicitud,
+.encabezado-solicitud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+/* Título principal: Cliente — Propiedad · Ubicación */
+.titulo-solicitud,
+.cliente-propiedad,
+.tarjeta-solicitud h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--texto);
+}
+
+/* Datos secundarios (Precio, Asesor, Estado de operación, Dictamen) */
+.datos-solicitud,
+.detalle-solicitud,
+.tarjeta-solicitud p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--tenue);
+}
+
+.datos-solicitud strong,
+.detalle-solicitud strong,
+.tarjeta-solicitud strong {
+    color: #dce4f0;
+    font-weight: 600;
+}
+
+/* Badges / insignias de estado (opcionales si los agregas en el HTML) */
+.badge-estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid transparent;
+}
+
+.badge-evaluacion {
+    background: rgba(255, 160, 0, 0.14);
+    color: var(--dorado2);
+    border-color: rgba(255, 160, 0, 0.35);
+}
+
+.badge-cerrada {
+    background: rgba(23, 166, 115, 0.15);
+    color: #34d399;
+    border-color: rgba(23, 166, 115, 0.35);
+}
+
+.badge-pendiente {
+    background: rgba(147, 161, 184, 0.12);
+    color: #cbd5e1;
+    border-color: rgba(147, 161, 184, 0.25);
+}
+
+/* Fila de acciones al pie de la tarjeta */
+.acciones-solicitud,
+.botones-solicitud,
+.pie-solicitud {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid #192740;
+}
+
+/* Botón secundario estilo contorno para "Notaría / Contrato / Pago" */
+.acciones-solicitud .boton-secundario,
+.acciones-solicitud .boton-contorno,
+.botones-solicitud .boton-contorno {
+    background: rgba(17, 27, 48, 0.75);
+    border: 1px solid #2b3e5e;
+    color: #dce4f0;
+}
+
+.acciones-solicitud .boton-secundario:hover,
+.acciones-solicitud .boton-contorno:hover,
+.botones-solicitud .boton-contorno:hover {
+    border-color: var(--dorado);
+    color: var(--dorado2);
+    background: rgba(255, 160, 0, 0.08);
+}
+
+@media (max-width: 650px) {
+    .tarjeta-solicitud,
+    .item-solicitud,
+    .solicitud-credito {
+        padding: 16px;
+    }
+
+    .acciones-solicitud,
+    .botones-solicitud,
+    .pie-solicitud {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-solicitud .boton,
+    .botones-solicitud .boton,
+    .pie-solicitud .boton {
+        width: 100%;
+    }
+}
