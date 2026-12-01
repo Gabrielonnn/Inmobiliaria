@@ -1114,3 +1114,64 @@ footer {
         grid-template-columns: 1fr 1fr;
     }
 }
+/* Vista de Mapa Interactivo */
+.mapa-propiedades {
+    width: 100%;
+    height: 540px;
+    border-radius: 16px;
+    border: 1px solid #1d2b44;
+    overflow: hidden;
+    z-index: 1;
+    background: #0b1426;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: #0b1426 !important;
+    color: var(--texto) !important;
+    border: 1px solid #293852;
+    border-radius: 12px !important;
+}
+
+.leaflet-popup-content {
+    margin: 12px !important;
+    font-family: 'DM Sans', Arial, sans-serif !important;
+    width: 220px !important;
+}
+
+.popup-mapa img {
+    width: 100%;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.popup-mapa h4 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #fff;
+}
+
+.popup-mapa .precio-popup {
+    color: var(--dorado);
+    font-weight: 800;
+    font-size: 14px;
+    margin: 0 0 6px;
+}
+
+.popup-mapa small {
+    display: block;
+    color: var(--tenue);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+.mapa-propiedades .leaflet-tile-pane {
+    filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+}
+
+/* Mantener los marcadores con sus colores reales sin invertir */
+.mapa-propiedades .leaflet-marker-pane,
+.mapa-propiedades .leaflet-overlay-pane {
+    filter: invert(100%) hue-rotate(180deg);
+}

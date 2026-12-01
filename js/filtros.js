@@ -57,6 +57,9 @@ function renderizarPropiedades() {
         if (conteo) {
             conteo.textContent = "0 propiedades coinciden - puedes guardar una alerta desde Agendar Cita";
         }
+        if (typeof actualizarMarcadoresMapa === "function") {
+            actualizarMarcadoresMapa([]);
+        }
         return;
     }
 
@@ -82,7 +85,7 @@ function renderizarPropiedades() {
             </div>
             <div class="cuerpo-propiedad">
                 <p class="precio">${formatearPrecio(prop.precioMXN, esRenta)}</p>
-                <p class="ubicacion">📍 ${prop.zona}, ${prop.ciudad}</p>
+                <p class="ubicacion"> ${prop.zona}, ${prop.ciudad}</p>
                 <h3 class="titulo-propiedad">${prop.titulo}</h3>
                 <div class="caracteristicas">
                     <span>${prop.tipo}</span>
@@ -102,6 +105,10 @@ function renderizarPropiedades() {
         `;
         grid.appendChild(card);
     });
+
+    if (typeof actualizarMarcadoresMapa === "function") {
+        actualizarMarcadoresMapa(lista);
+    }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

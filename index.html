@@ -6,6 +6,7 @@
   <meta name="description" content="Inmobiliaria Sagi y Credix SOFOM: encuentra tu próximo hogar, pon tu inmueble en venta y gestiona tu operación.">
   <title>Inmobiliaria Sagi | Propiedades exclusivas y Credix SOFOM</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
   <header class="barra-superior">
@@ -106,11 +107,12 @@
           </div>
           <div class="acciones-vista">
             <button class="boton-vista" id="mostrarFavoritos">♡ Favoritos (<span id="contadorFavoritos2">0</span>)</button>
-            <button class="boton-vista seleccionada">Cuadrícula</button>
+            <button class="boton-vista seleccionada" id="vistaCuadricula">Cuadrícula</button>
             <button class="boton-vista" id="avisoMapa">Mapa</button>
           </div>
         </div>
         <div class="cuadricula-propiedades" id="cuadriculaPropiedades"></div>
+        <div class="mapa-propiedades oculto" id="contenedorMapa"></div>
         <p class="estado-vacio oculto" id="estadoVacio">No encontramos propiedades con esos filtros. Prueba modificando tu búsqueda.</p>
       </section>
     </div>
@@ -303,7 +305,7 @@
   <footer>
     <a class="marca" href="#inicio">Inmobiliaria <span>Sagi</span></a>
     <p>© 2026 Inmobiliaria Sagi y Credix SOFOM. Proyecto académico.</p>
-    <p class="nota-pie">Conectado en tiempo real a Supabase (UC1 Compra de Casa · UC2 Venta de Casa).</p>
+    
   </footer>
 
   <!-- MODAL DETALLE PROPIEDAD -->
@@ -471,10 +473,12 @@
   <div class="notificacion" id="notificacion" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="js/supabase.js"></script>
   <script src="js/propiedades.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/mapa.js"></script>
   <script src="js/filtros.js"></script>
   <script src="js/contratos.js"></script>
 </body>
