@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Inmobiliaria Sagi y Credix SOFOM: encuentra tu próximo hogar, pon tu inmueble en venta o renta y gestiona tu operación.">
+  <meta name="description" content="Inmobiliaria Sagi y Credix SOFOM: encuentra tu próximo hogar, pon tu inmueble en venta y gestiona tu operación.">
   <title>Inmobiliaria Sagi | Propiedades exclusivas y Credix SOFOM</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
@@ -15,21 +15,21 @@
       <a class="activo" href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
       <a href="#preventas" data-ir-vista="vistaPreventas">Preventas</a>
       <a href="#simulador" data-ir-vista="vistaSimulador">Simulador</a>
-      <a href="#valuar" data-ir-vista="vistaValuar">Valuar</a>
+      <a href="#valuar" data-ir-vista="vistaValuar">Vender / Valuar (UC2)</a>
       <a href="#asesores" data-ir-vista="vistaAsesores">Asesores</a>
       <a href="#panelAsesor" data-ir-vista="vistaPanelAsesor">Panel Asesor</a>
-      <a href="#sofomAsesor" data-ir-vista="vistaSofomAsesor">SOFOM Asesor</a>
+      <a href="#sofomAsesor" data-ir-vista="vistaSofomAsesor">SOFOM Credix</a>
       <a href="#gerencia" data-ir-vista="vistaGerencia">Gerencia</a>
     </nav>
     <div class="acciones-superiores">
-      <button class="boton boton-contorno" data-abrir="modalCita"> Pedir Crédito SOFOM</button>
+      <button class="boton boton-contorno" data-abrir="modalCita">Pedir Crédito SOFOM</button>
       <button class="boton-icono" id="atajoFavoritos" title="Ver favoritos">♡ <span id="contadorFavoritos">0</span></button>
-      <button class="boton boton-dorado" data-abrir="modalCita"> Agendar Cita</button>
+      <button class="boton boton-dorado" data-abrir="modalCita">Agendar Cita (UC1)</button>
     </div>
   </header>
 
   <main>
-    <!-- PANTALLA DE INICIO (ÚNICA VISIBLE AL CARGAR) -->
+    <!-- PANTALLA DE INICIO -->
     <div id="vistaInicio" class="vista-pagina">
       <section class="portada" id="inicio">
         <div class="contenido-portada">
@@ -58,6 +58,7 @@
               <select id="filtroCiudad">
                 <option value="">Todas las ciudades</option>
                 <option>Mazatlán</option>
+                <option>Culiacán</option>
                 <option>Ciudad de México</option>
                 <option>Guadalajara</option>
                 <option>Monterrey</option>
@@ -86,7 +87,7 @@
               </select>
             </label>
             <label> Palabra clave
-              <input id="filtroPalabraClave" type="search" placeholder="Alberca, Polanco, Terraza...">
+              <input id="filtroPalabraClave" type="search" placeholder="Alberca, Cerritos, Tres Rios...">
             </label>
           </div>
 
@@ -100,12 +101,12 @@
       <section class="seccion-catalogo" id="propiedades">
         <div class="encabezado-seccion">
           <div>
-            <h2>Catálogo de Inmuebles</h2>
+            <h2>Catálogo de Inmuebles Disponibles</h2>
           </div>
           <div class="acciones-vista">
             <button class="boton-vista" id="mostrarFavoritos">♡ Favoritos (<span id="contadorFavoritos2">0</span>)</button>
-            <button class="boton-vista seleccionada"> Cuadrícula</button>
-            <button class="boton-vista" id="avisoMapa"> Mapa</button>
+            <button class="boton-vista seleccionada">Cuadrícula</button>
+            <button class="boton-vista" id="avisoMapa">Mapa</button>
           </div>
         </div>
         <div class="cuadricula-propiedades" id="cuadriculaPropiedades"></div>
@@ -113,7 +114,7 @@
       </section>
     </div>
 
-    <!-- VISTAS SECUNDARIAS (OCULTAS AL INICIO, SE ABREN DESDE EL MENÚ) -->
+    <!-- PREVENTAS -->
     <section id="vistaPreventas" class="seccion-informativa vista-pagina oculto">
       <div>
         <p class="antetitulo">OPORTUNIDADES SAGI</p>
@@ -123,6 +124,7 @@
       <button class="boton boton-contorno" data-ir-vista="vistaInicio">Explorar propiedades</button>
     </section>
 
+    <!-- SIMULADOR -->
     <section id="vistaSimulador" class="seccion-catalogo vista-pagina oculto">
       <article class="tarjeta-herramienta">
         <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
@@ -140,102 +142,120 @@
       </article>
     </section>
 
+    <!-- UC2: CONSIGNACIÓN Y VENTA DE CASA -->
     <section id="vistaValuar" class="seccion-catalogo vista-pagina oculto">
       <article class="tarjeta-herramienta">
-        <p class="antetitulo">SERVICIO PARA PROPIETARIOS (UC2 / UC4)</p>
-        <h2>¿Quieres vender o poner en renta?</h2>
-        <p>Registra los datos de tu inmueble para iniciar el avalúo, validación del asesor y aprobación del Gerente Regional.</p>
+        <p class="antetitulo">SERVICIO PARA PROPIETARIOS · CASO DE USO 2 (VENTA DE CASA)</p>
+        <h2>Pon tu inmueble en venta</h2>
+        <p>Registra los datos de tu propiedad en Supabase para iniciar la inspección técnica del Valuador y la autorización del Gerente Regional.</p>
         <form id="formularioValuacion" class="formulario-apilado">
           <input name="propietario" placeholder="Nombre completo del propietario" required>
-          <input name="telefono" placeholder="Teléfono" required>
-          <input name="correo" type="email" placeholder="Correo electrónico">
-          <input name="direccion" placeholder="Dirección de la propiedad" required>
-          <select name="modalidad" required>
-            <option value="">Modalidad de consignación</option>
-            <option value="Venta">Poner en venta (UC2)</option>
-            <option value="Renta">Poner en renta por plazo definido (UC4)</option>
+          <input name="telefono" placeholder="Teléfono de contacto" required>
+          <input name="correo" type="email" placeholder="Correo electrónico" required>
+          <select name="ciudad" required>
+            <option value="">Ciudad / Región del catálogo</option>
+            <option value="Mazatlán">Mazatlán</option>
+            <option value="Culiacán">Culiacán</option>
+            <option value="Ciudad de México">Ciudad de México</option>
+            <option value="Guadalajara">Guadalajara</option>
+            <option value="San Pedro Garza García">San Pedro Garza García</option>
           </select>
+          <input name="direccion" placeholder="Nombre / Dirección de la propiedad (ej. Casa Sol · Col. Las Quintas)" required>
           <select name="tipoInmueble" required>
             <option value="">Tipo de inmueble</option>
-            <option>Casa</option>
-            <option>Departamento</option>
-            <option>Terreno</option>
-            <option>Local comercial</option>
-            <option>Oficina</option>
+            <option value="Casa">Casa</option>
+            <option value="Departamento">Departamento</option>
+            <option value="Terreno">Terreno</option>
+            <option value="Local comercial">Local comercial</option>
+            <option value="Oficina">Oficina</option>
           </select>
-          <input name="precioPretendido" type="number" placeholder="Precio o canon de renta pretendido (MXN)" min="1">
-          <button class="boton boton-dorado" type="submit">Solicitar consignación y avalúo</button>
+          <div class="cuadricula-formulario">
+            <label>Superficie (m²)<input name="superficie" type="number" value="220" min="1" required></label>
+            <label>Recámaras<input name="habitaciones" type="number" value="3" min="0" required></label>
+            <label>Baños<input name="banos" type="number" value="2" min="1" required></label>
+            <label>Precio pretendido (MXN)<input name="precioPretendido" type="number" placeholder="Ej. 4500000" min="1" required></label>
+          </div>
+          <select name="imagen">
+            <label>Fotografía de la propiedad
+            <input name="archivoImagen" type="file" accept="image/*" id="inputImagenValuacion" required>
+          </label>
+          <img id="previewImagenValuacion" class="imagen-modal oculto" alt="Vista previa de la propiedad">
+          </select>
+          <input name="descripcion" placeholder="Descripción general y estado de escrituras / libre de gravamen" required>
+          <button class="boton boton-dorado" type="submit">Registrar propiedad y solicitar avalúo (UC2)</button>
         </form>
       </article>
     </section>
 
+    <!-- ASESORES -->
     <section id="vistaAsesores" class="seccion-informativa seccion-asesores vista-pagina oculto">
       <div>
         <p class="antetitulo">ATENCIÓN PERSONALIZADA</p>
         <h2>Asesores inmobiliarios</h2>
-        <p>Te acompañamos durante la búsqueda, visita, evaluación crediticia Credix, validación notarial, contrato y pagos.</p>
+        <p>Te acompañamos durante la búsqueda, visita, avalúo certificado, evaluación crediticia Credix SOFOM, validación notarial, contrato y pagos.</p>
       </div>
       <div class="ficha-asesor">
-        <span class="avatar">MS</span>
-        <span><b>Mariana Salgado</b><small>Asesora inmobiliaria · Zona Pacífico / Nacional</small></span>
+        <span class="avatar">UG</span>
+        <span><b>Usiel Garcia · Gabriel Romero · Mario Caro</b><small>Equipo comercial · Mazatlán y Culiacán</small></span>
       </div>
     </section>
 
+    <!-- PANEL ASESOR, VALUADOR, NOTARÍA, CONTRATOS Y PAGOS -->
     <section id="vistaPanelAsesor" class="panel-asesor-seccion vista-pagina oculto">
       <div class="barra-subpestanas-asesor">
         <div class="subpestanas-asesor">
-          <button class="subpestana-asesor activa" id="pestanaContratos"> Contratos &amp; Cobranza <span class="insignia-conteo" id="conteoContratos">4</span></button>
-          <button class="subpestana-asesor" id="pestanaRecordatorios"> Recordatorios (Visitas, Firmas &amp; Avalúos) <span class="insignia-alerta" id="conteoRecordatorios">9</span></button>
+          <button class="subpestana-asesor activa" id="pestanaContratos">Operaciones, Contratos &amp; Pagos <span class="insignia-conteo" id="conteoContratos">0</span></button>
+          <button class="subpestana-asesor" id="pestanaRecordatorios">Avalúos, Visitas &amp; Validación Notarial <span class="insignia-alerta" id="conteoRecordatorios">0</span></button>
         </div>
-        <button class="boton boton-dorado" id="botonNuevoContrato">+ Generar Nuevo Contrato</button>
+        <button class="boton boton-dorado" id="botonNuevoContrato">+ Generar Contrato / Pago (UC1)</button>
       </div>
 
       <div id="vistaContratosAsesor">
         <div class="kpis-contratos">
           <article class="tarjeta-kpi">
-            <span>CONTRATOS VIGENTES</span>
-            <strong id="kpiVigentes">3</strong>
-            <small id="kpiTotalesTexto">de 4 totales</small>
-            <em class="texto-verde">Instrumentos en curso legal</em>
+            <span>CONTRATOS REGISTRADOS</span>
+            <strong id="kpiVigentes">0</strong>
+            <small id="kpiTotalesTexto">en Supabase</small>
+            <em class="texto-verde">Instrumentos formalizados</em>
           </article>
           <article class="tarjeta-kpi">
-            <span>VALOR DE CARTERA</span>
-            <strong class="texto-dorado" id="kpiCartera">$57.7M</strong>
+            <span>VALOR OPERACIONES</span>
+            <strong class="texto-dorado" id="kpiCartera">$0</strong>
             <small>MXN</small>
-            <em class="texto-tenue">Monto acumulado contractual</em>
+            <em class="texto-tenue">Monto contractual acumulado</em>
           </article>
           <article class="tarjeta-kpi">
-            <span>MONTO COBRADO</span>
-            <strong class="texto-verde" id="kpiCobrado">$39.89M</strong>
+            <span>MONTO COBRADO (PAGOS)</span>
+            <strong class="texto-verde" id="kpiCobrado">$0</strong>
             <small>MXN</small>
-            <div class="barra-progreso"><span id="barraCobrado" style="width: 69%;"></span></div>
-            <em class="texto-tenue" id="porcentajeCobrado">69%</em>
+            <div class="barra-progreso"><span id="barraCobrado" style="width: 0%;"></span></div>
+            <em class="texto-tenue" id="porcentajeCobrado">0%</em>
           </article>
           <article class="tarjeta-kpi">
-            <span>POR VENCER (&lt;30 DÍAS)</span>
-            <strong class="texto-naranja" id="kpiPorVencer">1</strong>
+            <span>OPERACIONES ACTIVAS</span>
+            <strong class="texto-naranja" id="kpiPorVencer">0</strong>
             <small>&nbsp;</small>
-            <em class="texto-naranja">Atención notarial requerida</em>
+            <em class="texto-naranja">En seguimiento UC1 / UC2</em>
           </article>
         </div>
 
         <div class="rejilla-contratos">
           <aside class="columna-lista-contratos">
-            <input type="search" id="buscarContrato" placeholder="🔍 Buscar por folio, cliente, RFC o asesor...">
+            <input type="search" id="buscarContrato" placeholder="🔍 Buscar por número de contrato, folio o cliente...">
             <div class="filtros-contrato">
-              <label>Estado de Vigencia
+              <label>Estado Operación
                 <select id="filtroEstadoContrato">
                   <option value="">Todos los Estados</option>
-                  <option value="VIGENTE">Vigente</option>
-                  <option value="POR VENCER">Por vencer</option>
-                  <option value="CONCLUIDO">Concluido</option>
+                  <option value="CERRADA">Cerrada / Vendida</option>
+                  <option value="EN PROCESO">En Proceso</option>
+                  <option value="SUSPENDIDA">Suspendida / Gravamen</option>
                 </select>
               </label>
-              <label>Tipo de Contrato
+              <label>Tipo
                 <select id="filtroTipoContrato">
-                  <option value="">Todos los Tipos</option>
-                  <option value="COMPRAVENTA">Compraventa</option>
-                  <option value="ARRENDAMIENTO">Arrendamiento</option>
+                  <option value="">Todos</option>
+                  <option value="Compra">Compra (UC1)</option>
+                  <option value="Venta">Venta (UC2)</option>
                 </select>
               </label>
             </div>
@@ -247,78 +267,187 @@
       </div>
 
       <div class="vista-recordatorios oculto" id="vistaRecordatoriosAsesor">
-        <p class="antetitulo">AGENDA OPERATIVA (UC1 – UC4)</p>
-        <h3>Recordatorios de visitas, firmas notariales y avalúos</h3>
+        <p class="antetitulo">GESTIÓN INTEGRAL DE ACTORES (UC1 – UC2)</p>
+        <h3>Seguimiento de Visitas, Avalúos Técnicos y Validación Notarial</h3>
         <div class="lista-recordatorios" id="listaRecordatorios"></div>
       </div>
     </section>
 
+    <!-- BANDEJA FINANCIERA CREDIX SOFOM (UC1) -->
     <section id="vistaSofomAsesor" class="seccion-administrativa vista-pagina oculto">
       <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1 / UC3)</p>
-          <h2>Bandeja de solicitudes de crédito y solvencia</h2>
+          <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1)</p>
+          <h2>Bandeja de solicitudes de crédito hipotecario y dictámenes</h2>
         </div>
       </div>
-      <div class="lista-solicitudes" id="listaSolicitudes">Aún no hay solicitudes registradas.</div>
+      <div class="lista-solicitudes" id="listaSolicitudes">Cargando expedientes de crédito...</div>
     </section>
 
+    <!-- GERENCIA REGIONAL (UC2 / SUPERVISIÓN GENERAL) -->
     <section id="vistaGerencia" class="seccion-administrativa vista-pagina oculto">
       <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">GERENCIA REGIONAL · APROBACIÓN Y REPORTES (UC2 / UC4)</p>
-          <h2>Supervisión de altas y cartera regional</h2>
+          <p class="antetitulo">GERENCIA REGIONAL · APROBACIÓN DE PROPIEDADES Y CARTERA (UC2 / UC1)</p>
+          <h2>Supervisión de altas en catálogo y operaciones</h2>
         </div>
       </div>
       <div class="estadisticas-admin">
-        <div><strong id="totalCitas">0</strong><span>Citas y créditos (UC1 / UC3)</span></div>
-        <div><strong id="totalValuaciones">0</strong><span>Consignaciones y avalúos (UC2 / UC4)</span></div>
+        <div><strong id="totalCitas">0</strong><span>Operaciones Compra (UC1)</span></div>
+        <div><strong id="totalValuaciones">0</strong><span>Consignaciones Venta (UC2)</span></div>
         <div><strong id="totalFavoritos">0</strong><span>Favoritos</span></div>
       </div>
+      <div class="lista-solicitudes" id="listaGerencia">Cargando propiedades en revisión y aprobadas...</div>
     </section>
   </main>
 
   <footer>
     <a class="marca" href="#inicio">Inmobiliaria <span>Sagi</span></a>
     <p>© 2026 Inmobiliaria Sagi y Credix SOFOM. Proyecto académico.</p>
-    <p class="nota-pie">Prototipo de interfaz: los datos de demostración se guardan localmente en este navegador.</p>
+    <p class="nota-pie">Conectado en tiempo real a Supabase (UC1 Compra de Casa · UC2 Venta de Casa).</p>
   </footer>
 
+  <!-- MODAL DETALLE PROPIEDAD -->
   <dialog id="modalPropiedad" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
     <div id="detallePropiedad"></div>
   </dialog>
 
+  <!-- MODAL UC1: COMPRA DE CASA / VISITA / CRÉDITO -->
   <dialog id="modalCita" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
-    <p class="antetitulo">AGENDA Y SOLICITUDES SAGI (UC1 / UC3)</p>
-    <h2>Agendar cita o solicitar trámite</h2>
+    <p class="antetitulo">CASO DE USO 1 · COMPRA DE CASA Y CRÉDITO SOFOM</p>
+    <h2>Agendar visita o iniciar compra</h2>
     <form id="formularioCita" class="formulario-apilado">
-      <input name="nombre" placeholder="Nombre completo" required>
+      <input name="nombre" placeholder="Nombre completo del comprador" required>
       <input name="telefono" placeholder="Teléfono" required>
-      <input name="correo" type="email" placeholder="Correo electrónico">
+      <input name="correo" type="email" placeholder="Correo electrónico" required>
+      <input name="direccion" placeholder="Domicilio actual del comprador" required>
       <select name="tipoSolicitud" required>
-        <option value="Visita y compra">Visita y proceso de compra (UC1)</option>
-        <option value="Solicitud de renta">Solicitud de arrendamiento y solvencia (UC3)</option>
-        <option value="Alerta de búsqueda">Guardar alerta de búsqueda sin coincidencias</option>
+        <option value="Compra con Crédito Credix SOFOM">Compra con Crédito Hipotecario Credix SOFOM (UC1)</option>
+        <option value="Compra de Contado">Compra de Contado / Recurso Propio (UC1)</option>
+        <option value="Visita previa a oferta">Agendar visita al inmueble (UC1)</option>
       </select>
-      <select name="propiedad" id="propiedadCita">
-        <option value="">Selecciona una propiedad (opcional)</option>
+      <select name="propiedad" id="propiedadCita" required>
+        <option value="">Selecciona una propiedad disponible</option>
       </select>
-      <input name="presupuesto" type="number" placeholder="Presupuesto / monto aproximado de inversión (MXN)" min="0">
-      <label>Fecha y hora de visita
-        <input name="fecha" type="datetime-local" required>
+      <input name="presupuesto" type="number" placeholder="Enganche / presupuesto disponible (MXN)" min="0">
+      <label>Fecha de inicio / visita
+        <input name="fecha" type="date" required>
       </label>
-      <button class="boton boton-dorado" type="submit">Enviar solicitud</button>
+      <button class="boton boton-dorado" type="submit">Registrar solicitud en Supabase</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL VALUADOR (UC2) -->
+  <dialog id="modalAvaluo" class="modal">
+    <button class="cerrar-modal" data-cerrar>×</button>
+    <p class="antetitulo">ACTOR: VALUADOR CERTIFICADO (UC2)</p>
+    <h2>Registrar dictamen de avalúo comercial</h2>
+    <form id="formularioAvaluoModal" class="formulario-apilado">
+      <input type="hidden" name="idPropiedad">
+      <input type="hidden" name="idOperacion">
+      <p id="infoPropiedadAvaluo" class="texto-tenue"></p>
+      <label>Valuador asignado
+        <select name="idValuador" id="selectValuadorAvaluo" required></select>
+      </label>
+      <label>Folio del Avalúo
+        <input name="folioAvaluo" placeholder="Ej. AVL-2026-105" required>
+      </label>
+      <label>Valor Comercial Dictaminado (MXN)
+        <input name="valorComercial" type="number" min="1" required>
+      </label>
+      <label>Resultado / Observaciones técnicas
+        <select name="resultadoAvaluo" required>
+          <option value="Conforme">Valor conforme con precio pretendido (Apto para Gerencia)</option>
+          <option value="Discrepancia">Discrepancia de valor (Requiere ajuste de precio con propietario)</option>
+        </select>
+      </label>
+      <input name="observaciones" placeholder="Observaciones del perito valuador..." required>
+      <button class="boton boton-dorado" type="submit">Guardar Avalúo en Supabase</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL CREDIX SOFOM (UC1) -->
+  <dialog id="modalSofom" class="modal">
+    <button class="cerrar-modal" data-cerrar>×</button>
+    <p class="antetitulo">ACTOR: FINANCIERA CREDIX SOFOM (UC1)</p>
+    <h2>Emitir dictamen de evaluación crediticia</h2>
+    <form id="formularioSofomModal" class="formulario-apilado">
+      <input type="hidden" name="idOperacion">
+      <p id="infoOperacionSofom" class="texto-tenue"></p>
+      <label>Folio de Evaluación SOFOM
+        <input name="folioEvaluacion" placeholder="Ej. CRX-2026-880" required>
+      </label>
+      <label>Dictamen Crediticio
+        <select name="dictamen" required>
+          <option value="Aprobado">Aprobado (Autoriza financiamiento)</option>
+          <option value="Sujeto a Mayor Enganche">Sujeto a Mayor Enganche / Reestructura (Escenario 4)</option>
+          <option value="Rechazado">Rechazado por capacidad de pago (Escenario 4)</option>
+        </select>
+      </label>
+      <label>Monto Autorizado (MXN)
+        <input name="montoAutorizado" type="number" min="0" required>
+      </label>
+      <button class="boton boton-dorado" type="submit">Guardar Dictamen en EvaluacionCrediticia</button>
+    </form>
+  </dialog>
+
+  <!-- MODAL CONTRATO, NOTARÍA Y PAGO (UC1) -->
+  <dialog id="modalContrato" class="modal">
+    <button class="cerrar-modal" data-cerrar>×</button>
+    <p class="antetitulo">ACTORES: NOTARIO PÚBLICO Y PERSONAL ADMINISTRATIVO (UC1)</p>
+    <h2>Formalizar contrato, validación notarial y pago</h2>
+    <form id="formularioContratoModal" class="formulario-apilado">
+      <label>Operación de Compra (UC1)
+        <select name="idOperacion" id="selectOperacionContrato" required></select>
+      </label>
+      <label>Personal Administrativo Responsable
+        <select name="idPersonal" id="selectPersonalContrato" required></select>
+      </label>
+      <label>Número de Contrato
+        <input name="numeroContrato" placeholder="Ej. CTR-COMP-2026-01" required>
+      </label>
+      <div class="cuadricula-formulario">
+        <label>Fecha de Firma<input name="fechaFirma" type="date" required></label>
+        <label>Fecha de Vencimiento / Escritura<input name="fechaVencimiento" type="date" required></label>
+      </div>
+      <label>Dictamen Jurídico / Notarial
+        <select name="estadoNotarial" required>
+          <option value="Libre de Gravamen">Escritura validada y libre de gravamen (Continúa cierre)</option>
+          <option value="Gravamen Detectado">Gravamen o problema registral detectado (Bloquear operación - Escenario 5)</option>
+        </select>
+      </label>
+      <label>Términos del Contrato y Notaría
+        <input name="terminos" placeholder="Ej. Notaría Pública #42 · Compraventa definitiva con hipoteca Credix" required>
+      </label>
+      <hr>
+      <p class="antetitulo">REGISTRO DE PAGO / ENGANCHE (TABLA PAGO)</p>
+      <div class="cuadricula-formulario">
+        <label>Monto del Pago / Enganche (MXN)<input name="montoPago" type="number" min="0" value="500000" required></label>
+        <label>Forma de Pago
+          <select name="formaPago" required>
+            <option value="Transferencia SPEI">Transferencia SPEI</option>
+            <option value="Cheque Certificado">Cheque Certificado</option>
+            <option value="Dispersión Crédito SOFOM">Dispersión Crédito SOFOM</option>
+          </select>
+        </label>
+      </div>
+      <label>Validación de Comprobante Bancario
+        <select name="estadoComprobante" required>
+          <option value="Validado">Comprobante validado correctamente (Cerrar venta -> Propiedad Vendida)</option>
+          <option value="Invalido">Comprobante inválido / fondos no reflejados (Suspender cierre - Escenario 5)</option>
+        </select>
+      </label>
+      <input name="comprobante" placeholder="Folio o referencia de comprobante (Ej. SPEI-994821)" required>
+      <button class="boton boton-dorado" type="submit">Ejecutar Formalización y Guardar</button>
     </form>
   </dialog>
 
   <div class="notificacion" id="notificacion" role="status"></div>
-  <!--Librería de Supabase -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- 2. archivo de conexión -->
   <script src="js/supabase.js"></script>
-  <!-- 3.scripts de la página -->
   <script src="js/propiedades.js"></script>
   <script src="js/app.js"></script>
   <script src="js/filtros.js"></script>
