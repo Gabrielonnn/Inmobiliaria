@@ -176,7 +176,7 @@ function abrirDetallePropiedad(id) {
             </div>
             <p>Asesor responsable: <b>${prop.asesor}</b>${prop.valuadorNombre ? ` · Valuador: <b>${prop.valuadorNombre}</b>` : ""}</p>
             <div class="acciones-modal">
-                <button class="boton boton-dorado" onclick="iniciarCitaPropiedad(${prop.id})">Iniciar Compra / Solicitar Crédito SOFOM (UC1)</button>
+                <button class="boton boton-dorado" onclick="iniciarCitaPropiedad(${prop.id})">Iniciar Compra / Solicitar Crédito SOFOM</button>
                 <button class="boton boton-contorno" onclick="alternarFavorito(${prop.id})">♡ Favorito</button>
             </div>
         `;
