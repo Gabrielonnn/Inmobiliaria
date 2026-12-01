@@ -1,299 +1,242 @@
-    const CONTRATOS_INICIALES = [];
+let contratosAsesor = [];
+let idContratoSeleccionado = null;
 
-    const RECORDATORIOS_INICIALES = [
-    "Visita técnica agendada — Residencia Las Fuentes en San Pedro (UC1)",
-    "Revisión de dictamen crediticio Credix SOFOM — Folio CRD-8841",
-    "Validación notarial de libertad de gravamen — CTR-2026-001",
-    "Entrega de avalúo comercial — Torre Providencia Inversión (UC2)",
-    "Seguimiento de pago de enganche / depósito — CTR-2026-004",
-    "Autorización regional de canon de renta — Local Paseo Cumbres (UC4)",
-    "Carga de expediente legal — Departamento Reforma Skyline",
-    "Confirmación de cita con propietario — Penthouse Vista Sierra",
-    "Cierre de firma de escritura — Operación OP-2026-019"
-    ];
+async function cargarContratosDesdeSupabase() {
+    if (typeof supabaseClient === "undefined" || !supabaseClient) return;
 
-    const estadoContratos = {
-    lista: [...CONTRATOS_INICIALES],
-    folioSeleccionado: null
-    };
-
-    async function cargarContratosDesdeSupabase() {
-    if (typeof supabaseClient === "undefined" || !supabaseClient) return null;
     try {
         const { data, error } = await supabaseClient
-        .from("Contrato")
-        .select("*");
+            .from("Contrato")
+            .select(`
+                idContrato,
+                idOperacion,
+                idPersonal,
+                numeroContrato,
+                fechaFirma,
+                fechaVencimiento,
+                terminos,
+                PersonalAdministrativo ( idPersonal, nombre, departamento ),
+                OperacionInmobiliaria (
+                    idOperacion, folio, fechaInicio, tipoOperacion, estadoOperacion,
+                    Cliente ( idCliente, nombre, telefono, correo ),
+                    AsesorInmobiliario ( idAsesor, nombre ),
+                    Propiedad ( idPropiedad, direccion, precio, estado )
+                ),
+                Pago ( idPago, monto, fecha, formaPago, comprobante )
+            `)
+            .order("idContrato", { ascending: false });
 
         if (error) {
-        console.warn("Aviso al leer Contrato en Supabase:", error.message);
-        return null;
+            console.warn("No se pudo leer Contrato en Supabase:", error.message);
+            return;
         }
 
-        if (!Array.isArray(data)) return [];
-        if (data.length === 0) return [];
+        contratosAsesor = (data || []).map((fila) => {
+            const op = extraerPrimerElemento(fila.OperacionInmobiliaria);
+            const cliente = extraerPrimerElemento(op?.Cliente);
+            const asesor = extraerPrimerElemento(op?.AsesorInmobiliario);
+            const prop = extraerPrimerElemento(op?.Propiedad);
+            const personal = extraerPrimerElemento(fila.PersonalAdministrativo);
+            const pagos = Array.isArray(fila.Pago) ? fila.Pago : [];
+            const totalCobrado = pagos.reduce((acc, p) => acc + Number(p.monto || 0), 0);
 
-        return data.map((fila, idx) => ({
-        folio: fila.folio || `CTR-2026-${String(idx + 1).padStart(3, "0")}`,
-        tipo: fila.tipo || "COMPRAVENTA",
-        estado: fila.estado || "VIGENTE",
-        cliente: fila.cliente || "Cliente Sagi",
-        rfc: fila.rfc || "XAXX010101000",
-        propiedad: fila.propiedad || "Inmueble Sagi",
-        idAsesor: fila.idAsesor || fila.id_asesor || "agent-1",
-        asesor: fila.asesor || "Mariana Salgado",
-        fechaFirma: fila.fechaFirma || fila.fecha_firma || "2026-09-15",
-        fechaVencimiento: fila.fechaVencimiento || fila.fecha_vencimiento || "2027-03-15",
-        valorTotal: Number(fila.valorTotal ?? fila.valor_total ?? 0),
-        cobrado: Number(fila.cobrado ?? 0),
-        pagosRealizados: Number(fila.pagosRealizados ?? fila.pagos_realizados ?? 1),
-        notaria: fila.notaria || "Notaría Pública Asignada",
-        ubicacionNotaria: fila.ubicacionNotaria || fila.ubicacion_notaria || "México"
-        }));
-    } catch (err) {
-        console.warn("Error de red al leer Contrato:", err);
-        return null;
-    }
-    }
+            return {
+                id: fila.idContrato,
+                numeroContrato: fila.numeroContrato,
+                folioOperacion: op?.folio || "SIN-FOLIO",
+                tipoOperacion: op?.tipoOperacion || "Compra",
+                estadoOperacion: op?.estadoOperacion || "En Proceso",
+                cliente: cliente?.nombre || "Cliente",
+                telefono: cliente?.telefono || "",
+                asesor: asesor?.nombre || "Usiel Garcia",
+                personal: personal?.nombre || "Lic. Sofía Navarro",
+                propiedad: prop?.direccion || "Inmueble",
+                estadoPropiedad: prop?.estado || "Disponible",
+                valorTotal: Number(prop?.precio || 0),
+                cobrado: totalCobrado,
+                fechaFirma: fila.fechaFirma || "Pendiente",
+                fechaVencimiento: fila.fechaVencimiento || "Pendiente",
+                terminos: fila.terminos || "",
+                pagos
+            };
+        });
 
-    async function sincronizarContratoSupabase(contrato) {
-    if (typeof supabaseClient === "undefined" || !supabaseClient) return;
-    try {
-        const { error } = await supabaseClient
-        .from("Contrato")
-        .upsert([
-            {
-            folio: contrato.folio,
-            tipo: contrato.tipo,
-            estado: contrato.estado,
-            cliente: contrato.cliente,
-            rfc: contrato.rfc,
-            propiedad: contrato.propiedad,
-            fechaFirma: contrato.fechaFirma,
-            fechaVencimiento: contrato.fechaVencimiento,
-            valorTotal: contrato.valorTotal,
-            cobrado: contrato.cobrado,
-            notaria: contrato.notaria
-            }
-        ], { onConflict: "folio" });
-
-        if (error) {
-        console.warn("Aviso al sincronizar Contrato en Supabase:", error.message);
+        if (!idContratoSeleccionado && contratosAsesor.length > 0) {
+            idContratoSeleccionado = contratosAsesor[0].id;
         }
     } catch (err) {
-        console.warn("Error de red al sincronizar Contrato:", err);
+        console.warn("Error de red al leer Contrato en Supabase:", err);
     }
-    }
+}
 
-    function formatoMillones(valor) {
-    return `$${(Number(valor) / 1000000).toFixed(2).replace(/\.00$/, "")}M`;
-    }
+function formatoMillones(valor) {
+    const num = Number(valor || 0);
+    if (num >= 1000000) return `$${(num / 1000000).toFixed(2)}M`;
+    return `$${num.toLocaleString("es-MX")}`;
+}
 
-    function formatoPesos(valor) {
-    return `$${Number(valor).toLocaleString("es-MX")} MXN`;
-    }
+function actualizarKpisContratos() {
+    const total = contratosAsesor.length;
+    const cartera = contratosAsesor.reduce((acc, c) => acc + c.valorTotal, 0);
+    const cobrado = contratosAsesor.reduce((acc, c) => acc + c.cobrado, 0);
+    const porcentaje = cartera > 0 ? Math.min(100, Math.round((cobrado / cartera) * 100)) : 0;
+    const opsActivas = estadoApp.operaciones.filter(
+        (o) => !normalizarTexto(o.estadoOperacion).includes("cerrada")
+    ).length;
 
-    function obtenerContratosFiltrados() {
-    const texto = (document.getElementById("buscarContrato")?.value || "").trim().toLowerCase();
-    const estado = document.getElementById("filtroEstadoContrato")?.value || "";
-    const tipo = document.getElementById("filtroTipoContrato")?.value || "";
-
-    return estadoContratos.lista.filter((c) => {
-        if (estado && c.estado !== estado) return false;
-        if (tipo && c.tipo !== tipo) return false;
-        if (texto) {
-        const cadena = `${c.folio} ${c.cliente} ${c.rfc} ${c.propiedad} ${c.asesor} ${c.idAsesor}`.toLowerCase();
-        if (!cadena.includes(texto)) return false;
-        }
-        return true;
-    });
-    }
-
-    function actualizarKpisContratos() {
-    const total = estadoContratos.lista.length;
-    const vigentes = estadoContratos.lista.filter((c) => c.estado === "VIGENTE").length;
-    const porVencer = estadoContratos.lista.filter((c) => c.estado === "POR VENCER").length;
-    const cartera = estadoContratos.lista.reduce((acc, c) => acc + Number(c.valorTotal || 0), 0);
-    const cobrado = estadoContratos.lista.reduce((acc, c) => acc + Number(c.cobrado || 0), 0);
-    const pct = cartera > 0 ? Math.round((cobrado / cartera) * 100) : 0;
-
-    const setTexto = (id, val) => {
+    const set = (id, val) => {
         const el = document.getElementById(id);
         if (el) el.textContent = val;
     };
 
-    setTexto("conteoContratos", total);
-    setTexto("conteoRecordatorios", RECORDATORIOS_INICIALES.length);
-    setTexto("kpiVigentes", vigentes);
-    setTexto("kpiTotalesTexto", `de ${total} totales`);
-    setTexto("kpiCartera", formatoMillones(cartera));
-    setTexto("kpiCobrado", formatoMillones(cobrado));
-    setTexto("porcentajeCobrado", `${pct}%`);
-    setTexto("kpiPorVencer", porVencer);
+    set("conteoContratos", total);
+    set("conteoRecordatorios", estadoApp.operaciones.length);
+    set("kpiVigentes", total);
+    set("kpiTotalesTexto", `en tabla Contrato`);
+    set("kpiCartera", formatoMillones(cartera));
+    set("kpiCobrado", formatoMillones(cobrado));
+    set("porcentajeCobrado", `${porcentaje}%`);
+    set("kpiPorVencer", opsActivas);
 
     const barra = document.getElementById("barraCobrado");
-    if (barra) barra.style.width = `${pct}%`;
-    }
+    if (barra) barra.style.width = `${porcentaje}%`;
+}
 
-    function renderizarDetalleContrato() {
-    const contenedor = document.getElementById("detalleContrato");
-    if (!contenedor) return;
+function renderizarContratos() {
+    actualizarKpisContratos();
+    const listaEl = document.getElementById("listaContratos");
+    const detalleEl = document.getElementById("detalleContrato");
+    if (!listaEl || !detalleEl) return;
 
-    if (!estadoContratos.lista.length) {
-        contenedor.innerHTML = `<p class="estado-vacio">No hay contratos registrados en la base de datos.</p>`;
-        return;
-    }
+    const texto = normalizarTexto(document.getElementById("buscarContrato")?.value || "");
+    const estadoFiltro = normalizarTexto(document.getElementById("filtroEstadoContrato")?.value || "");
+    const tipoFiltro = normalizarTexto(document.getElementById("filtroTipoContrato")?.value || "");
 
-    const contrato = estadoContratos.lista.find((c) => c.folio === estadoContratos.folioSeleccionado) || estadoContratos.lista[0];
-    estadoContratos.folioSeleccionado = contrato.folio;
-
-    contenedor.innerHTML = `
-        <div class="detalle-contrato-cabecera">
-        <div>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
-            <span class="folio-etiqueta">${contrato.folio}</span>
-            <span class="tipo-etiqueta">${contrato.tipo}</span>
-            <span class="estado-vigencia ${contrato.estado === "POR VENCER" ? "por-vencer" : ""}">${contrato.estado}</span>
-            </div>
-            <h3 style="margin:0;font-size:20px;">${contrato.propiedad}</h3>
-        </div>
-        <select id="selectorEstadoContrato" style="width:auto;min-width:165px;">
-            <option value="VIGENTE" ${contrato.estado === "VIGENTE" ? "selected" : ""}>Marcar Vigente</option>
-            <option value="POR VENCER" ${contrato.estado === "POR VENCER" ? "selected" : ""}>Marcar Por Vencer</option>
-            <option value="CONCLUIDO" ${contrato.estado === "CONCLUIDO" ? "selected" : ""}>Marcar Concluido</option>
-        </select>
-        </div>
-
-        <div class="rejilla-ficha-contrato">
-        <div class="caja-dato-contrato">
-            <span>ID DEL ASESOR RESPONSABLE</span>
-            <strong>${contrato.idAsesor}</strong>
-            <small>${contrato.asesor}</small>
-        </div>
-        <div class="caja-dato-contrato">
-            <span>FECHA DE FIRMA</span>
-            <strong>${contrato.fechaFirma}</strong>
-            <small>Suscrito ante notario</small>
-        </div>
-        <div class="caja-dato-contrato">
-            <span>FECHA DE VENCIMIENTO</span>
-            <strong>${contrato.fechaVencimiento}</strong>
-            <small>Plazo límite de vigencia</small>
-        </div>
-        <div class="caja-dato-contrato">
-            <span>TITULAR / CONTRATANTE</span>
-            <strong>${contrato.cliente}</strong>
-            <small>RFC: ${contrato.rfc}</small>
-        </div>
-        <div class="caja-dato-contrato">
-            <span>VALOR TOTAL CONTRACTUAL</span>
-            <strong>${formatoPesos(contrato.valorTotal)}</strong>
-            <small>Precio pactado en instrumento</small>
-        </div>
-        <div class="caja-dato-contrato">
-            <span>PROTOCOLIZACIÓN NOTARIAL</span>
-            <strong>${contrato.notaria}</strong>
-            <small>${contrato.ubicacionNotaria}</small>
-        </div>
-        </div>
-    `;
-
-    document.getElementById("selectorEstadoContrato")?.addEventListener("change", async (e) => {
-        contrato.estado = e.target.value;
-        actualizarKpisContratos();
-        renderizarListaContratos();
-        renderizarDetalleContrato();
-        await sincronizarContratoSupabase(contrato);
-        if (typeof mostrarNotificacion === "function") {
-        mostrarNotificacion(`Estado de ${contrato.folio} actualizado a ${contrato.estado}.`);
+    const filtrados = contratosAsesor.filter((c) => {
+        if (estadoFiltro && !normalizarTexto(c.estadoOperacion).includes(estadoFiltro)) return false;
+        if (tipoFiltro && normalizarTexto(c.tipoOperacion) !== tipoFiltro) return false;
+        if (texto) {
+            const combo = normalizarTexto(`${c.numeroContrato} ${c.folioOperacion} ${c.cliente} ${c.propiedad} ${c.asesor}`);
+            if (!combo.includes(texto)) return false;
         }
+        return true;
     });
-    }
 
-    function renderizarListaContratos() {
-    const lista = document.getElementById("listaContratos");
-    if (!lista) return;
-
-    if (!estadoContratos.lista.length) {
-        lista.innerHTML = `<p class="estado-vacio">Sin contratos en la base de datos.</p>`;
-        return;
-    }
-
-    const filtrados = obtenerContratosFiltrados();
     if (!filtrados.length) {
-        lista.innerHTML = `<p class="estado-vacio">Sin coincidencias para ese filtro.</p>`;
+        listaEl.innerHTML = `<p class="texto-tenue">No hay contratos formalizados aún. Usa "+ Generar Contrato / Pago (UC1)" para cerrar o suspender una operación.</p>`;
+        detalleEl.innerHTML = `
+            <p class="antetitulo">EXPEDIENTE CONTRACTUAL Y NOTARIAL</p>
+            <h3>Sin contrato seleccionado</h3>
+            <p>Cuando formalices una operación de compra (UC1), aquí verás el número de contrato, términos notariales, pagos registrados y el estado final de la propiedad.</p>
+        `;
         return;
     }
 
-    if (!filtrados.some((c) => c.folio === estadoContratos.folioSeleccionado)) {
-        estadoContratos.folioSeleccionado = filtrados[0].folio;
+    if (!filtrados.some((c) => c.id === idContratoSeleccionado)) {
+        idContratoSeleccionado = filtrados[0].id;
     }
 
-    lista.innerHTML = filtrados.map((c) => {
-        const pct = c.valorTotal > 0 ? Math.min(100, Math.round((c.cobrado / c.valorTotal) * 100)) : 0;
-        const activa = c.folio === estadoContratos.folioSeleccionado ? "activa" : "";
+    listaEl.innerHTML = filtrados.map((c) => {
+        const activo = c.id === idContratoSeleccionado;
         return `
-        <div class="tarjeta-contrato-item ${activa}" data-folio="${c.folio}">
-            <div class="encabezado-contrato-item">
-            <div style="display:flex;gap:6px;align-items:center;">
-                <span class="folio-etiqueta">${c.folio}</span>
-                <span class="tipo-etiqueta">${c.tipo}</span>
-            </div>
-            <span class="estado-vigencia ${c.estado === "POR VENCER" ? "por-vencer" : ""}">${c.estado}</span>
-            </div>
-            <strong style="display:block;font-size:15px;margin-bottom:4px;">${c.cliente}</strong>
-            <small style="display:block;color:var(--tenue);margin-bottom:10px;">${c.propiedad}</small>
-            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:8px;">
-            <span style="color:var(--tenue);">ID Asesor: ${c.idAsesor} · ${c.asesor.split(" ").pop()}</span>
-            <strong class="texto-dorado">${formatoMillones(c.valorTotal)}</strong>
-            </div>
-            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--tenue);margin-bottom:5px;">
-            <span>Cobrado: ${formatoPesos(c.cobrado)} (${c.pagosRealizados} pagos)</span>
-            <span class="texto-verde">${pct}%</span>
-            </div>
-            <div class="barra-progreso"><span style="width:${pct}%;"></span></div>
-        </div>
+            <article class="tarjeta-contrato ${activo ? "activa" : ""}" onclick="seleccionarContrato(${c.id})">
+                <div class="fila-superior-contrato">
+                    <strong>${c.numeroContrato}</strong>
+                    <span class="insignia-estado">${c.estadoPropiedad.toUpperCase()}</span>
+                </div>
+                <p><b>${c.cliente}</b> · ${c.propiedad}</p>
+                <small>Operación: ${c.folioOperacion} · Cobrado: ${formatoMillones(c.cobrado)} / ${formatoMillones(c.valorTotal)}</small>
+            </article>
         `;
     }).join("");
 
-    lista.querySelectorAll(".tarjeta-contrato-item").forEach((item) => {
-        item.addEventListener("click", () => {
-        estadoContratos.folioSeleccionado = item.dataset.folio;
-        renderizarListaContratos();
-        renderizarDetalleContrato();
-        });
-    });
-    }
+    const sel = filtrados.find((c) => c.id === idContratoSeleccionado) || filtrados[0];
+    const historialPagos = sel.pagos.length
+        ? sel.pagos.map((p) => `<li><b>${p.fecha}</b> · ${formatearPrecio(p.monto)} (${p.formaPago}) · Comp: <code>${p.comprobante || "N/A"}</code></li>`).join("")
+        : `<li>Sin pagos validados (operación detenida o pendiente de validación).</li>`;
 
-    function renderizarRecordatorios() {
+    detalleEl.innerHTML = `
+        <p class="antetitulo">${sel.folioOperacion} · ${sel.tipoOperacion.toUpperCase()}</p>
+        <h3>Contrato ${sel.numeroContrato}</h3>
+        <p>Comprador: <b>${sel.cliente}</b> (${sel.telefono}) · Asesor: <b>${sel.asesor}</b></p>
+        <p>Inmueble: <b>${sel.propiedad}</b> · Estado en catálogo: <b>${sel.estadoPropiedad}</b></p>
+        <p>Estado Operación: <b>${sel.estadoOperacion}</b></p>
+        <p>Firma: <b>${sel.fechaFirma}</b> · Vencimiento: <b>${sel.fechaVencimiento}</b> · Admin/Notaría: <b>${sel.personal}</b></p>
+        <p>Términos: ${sel.terminos}</p>
+        <h4>Pagos registrados en Supabase</h4>
+        <ul>${historialPagos}</ul>
+    `;
+}
+
+function seleccionarContrato(id) {
+    idContratoSeleccionado = Number(id);
+    renderizarContratos();
+}
+
+function renderizarRecordatorios() {
     const cont = document.getElementById("listaRecordatorios");
     if (!cont) return;
-    cont.innerHTML = RECORDATORIOS_INICIALES.map((r, i) => `• <b>#${i + 1}</b> — ${r}`).join("<br>");
+
+    if (!estadoApp.operaciones.length) {
+        cont.innerHTML = `<p>No hay operaciones registradas en OperacionInmobiliaria.</p>`;
+        return;
     }
 
-    document.addEventListener("DOMContentLoaded", async () => {
-    const contratosBD = await cargarContratosDesdeSupabase();
-    if (Array.isArray(contratosBD)) {
-        estadoContratos.lista = contratosBD;
-        estadoContratos.folioSeleccionado = contratosBD[0]?.folio || null;
+    cont.innerHTML = estadoApp.operaciones.map((op) => {
+        const cliente = extraerPrimerElemento(op.Cliente);
+        const prop = extraerPrimerElemento(op.Propiedad);
+        const esCompra = normalizarTexto(op.tipoOperacion) === "compra";
+
+        return `
+            <article class="tarjeta-solicitud">
+                <div>
+                    <p class="antetitulo">${op.folio} · ${op.tipoOperacion.toUpperCase()} · ${op.fechaInicio}</p>
+                    <h4>${cliente?.nombre || "Cliente"} — ${prop?.direccion || "Propiedad"}</h4>
+                    <p>Estado: <b>${op.estadoOperacion}</b> · Estado Propiedad: <b>${prop?.estado || ""}</b></p>
+                </div>
+                <div class="acciones-modal">
+                    ${esCompra
+                        ? `<button class="boton boton-contorno" onclick="abrirModalSofom(${op.idOperacion})">SOFOM Credix</button>
+                           <button class="boton boton-dorado" onclick="abrirModalContratoDesdeOperacion(${op.idOperacion})">Notaría / Contrato / Pago</button>`
+                        : `<button class="boton boton-contorno" onclick="abrirModalAvaluo(${prop?.idPropiedad}, ${op.idOperacion})">Avalúo (Valuador)</button>
+                           <button class="boton boton-dorado" onclick="dictaminarGerenciaUC2(${prop?.idPropiedad}, ${op.idOperacion}, true)">Aprobar Gerencia</button>`
+                    }
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+function abrirModalContratoDesdeOperacion(idOperacionPreseleccionada = null) {
+    const selectOp = document.getElementById("selectOperacionContrato");
+    const selectPer = document.getElementById("selectPersonalContrato");
+    const form = document.getElementById("formularioContratoModal");
+    if (!selectOp || !selectPer || !form) return;
+
+    const compras = estadoApp.operaciones.filter((o) => normalizarTexto(o.tipoOperacion) === "compra");
+    selectOp.innerHTML = compras.map((op) => {
+        const cliente = extraerPrimerElemento(op.Cliente);
+        const prop = extraerPrimerElemento(op.Propiedad);
+        return `<option value="${op.idOperacion}">${op.folio} · ${cliente?.nombre || "Cliente"} · ${prop?.direccion || "Propiedad"}</option>`;
+    }).join("") || `<option value="">No hay operaciones de compra registradas</option>`;
+
+    if (idOperacionPreseleccionada) {
+        selectOp.value = String(idOperacionPreseleccionada);
     }
 
-    actualizarKpisContratos();
-    renderizarListaContratos();
-    renderizarDetalleContrato();
-    renderizarRecordatorios();
+    selectPer.innerHTML = estadoApp.personalAdmin.map(
+        (p) => `<option value="${p.idPersonal}">${p.nombre} (${p.departamento})</option>`
+    ).join("") || `<option value="1">Lic. Sofía Navarro</option>`;
 
-    ["buscarContrato", "filtroEstadoContrato", "filtroTipoContrato"].forEach((id) => {
-        const el = document.getElementById(id);
-        el?.addEventListener("input", () => {
-        renderizarListaContratos();
-        renderizarDetalleContrato();
-        });
-        el?.addEventListener("change", () => {
-        renderizarListaContratos();
-        renderizarDetalleContrato();
-        });
-    });
+    const hoy = new Date().toISOString().slice(0, 10);
+    form.numeroContrato.value = `CTR-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
+    form.fechaFirma.value = hoy;
+    form.fechaVencimiento.value = hoy;
 
+    abrirModal("modalContrato");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("pestanaContratos")?.addEventListener("click", () => {
         document.getElementById("pestanaContratos")?.classList.add("activa");
         document.getElementById("pestanaRecordatorios")?.classList.remove("activa");
@@ -306,35 +249,98 @@
         document.getElementById("pestanaContratos")?.classList.remove("activa");
         document.getElementById("vistaRecordatoriosAsesor")?.classList.remove("oculto");
         document.getElementById("vistaContratosAsesor")?.classList.add("oculto");
+        renderizarRecordatorios();
     });
 
-    document.getElementById("botonNuevoContrato")?.addEventListener("click", async () => {
-        const num = String(estadoContratos.lista.length + 1).padStart(3, "0");
-        const nuevo = {
-        folio: `CTR-2026-${num}`,
-        tipo: "COMPRAVENTA",
-        estado: "VIGENTE",
-        cliente: "Nuevo Cliente Sagi",
-        rfc: "XAXX010101000",
-        propiedad: "Residencia Marina Dorada",
-        idAsesor: "agent-1",
-        asesor: "Mariana Salgado",
-        fechaFirma: "2026-11-26",
-        fechaVencimiento: "2027-05-26",
-        valorTotal: 6800000,
-        cobrado: 1360000,
-        pagosRealizados: 1,
-        notaria: "Notaría Pública 44 de Monterrey",
-        ubicacionNotaria: "San Pedro Garza García, N.L."
-        };
-        estadoContratos.lista.unshift(nuevo);
-        estadoContratos.folioSeleccionado = nuevo.folio;
-        actualizarKpisContratos();
-        renderizarListaContratos();
-        renderizarDetalleContrato();
-        await sincronizarContratoSupabase(nuevo);
-        if (typeof mostrarNotificacion === "function") {
-        mostrarNotificacion(`Contrato ${nuevo.folio} generado.`);
+    document.getElementById("botonNuevoContrato")?.addEventListener("click", () => {
+        abrirModalContratoDesdeOperacion();
+    });
+
+    ["buscarContrato", "filtroEstadoContrato", "filtroTipoContrato"].forEach((id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener("input", renderizarContratos);
+        el?.addEventListener("change", renderizarContratos);
+    });
+
+    // Submit Formalización: Notario + Contrato + Pago + Cambio de estado de Propiedad a "Vendida"
+    document.getElementById("formularioContratoModal")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const datos = Object.fromEntries(new FormData(e.target).entries());
+        const idOp = Number(datos.idOperacion);
+        const op = estadoApp.operaciones.find((o) => Number(o.idOperacion) === idOp);
+
+        if (!op) {
+            mostrarNotificacion("Primero registra una operación de compra (UC1).");
+            return;
+        }
+
+        try {
+            const tieneGravamen = datos.estadoNotarial === "Gravamen Detectado";
+            const pagoInvalido = datos.estadoComprobante === "Invalido";
+            const bloqueado = tieneGravamen || pagoInvalido;
+
+            const notaBloqueo = tieneGravamen
+                ? " [BLOQUEADO POR NOTARÍA: GRAVAMEN DETECTADO]"
+                : pagoInvalido
+                    ? " [SUSPENDIDO: COMPROBANTE DE PAGO INVÁLIDO]"
+                    : " [VALIDADO NOTARIALMENTE]";
+
+            const { data: contratoCreado, error: errCtr } = await supabaseClient
+                .from("Contrato")
+                .insert([{
+                    idOperacion: idOp,
+                    idPersonal: Number(datos.idPersonal),
+                    numeroContrato: datos.numeroContrato,
+                    fechaFirma: datos.fechaFirma,
+                    fechaVencimiento: datos.fechaVencimiento,
+                    terminos: `${datos.terminos}${notaBloqueo}`
+                }])
+                .select()
+                .single();
+            if (errCtr) throw errCtr;
+
+            if (!bloqueado && Number(datos.montoPago) > 0) {
+                const { error: errPago } = await supabaseClient
+                    .from("Pago")
+                    .insert([{
+                        idContrato: contratoCreado.idContrato,
+                        monto: Number(datos.montoPago),
+                        fecha: datos.fechaFirma,
+                        formaPago: datos.formaPago,
+                        comprobante: datos.comprobante
+                    }]);
+                if (errPago) throw errPago;
+            }
+
+            const estadoOpFinal = tieneGravamen
+                ? "Suspendida por Gravamen Notarial"
+                : pagoInvalido
+                    ? "Suspendida por Comprobante de Pago Inválido"
+                    : "Cerrada · Compraventa Concluida";
+
+            await supabaseClient
+                .from("OperacionInmobiliaria")
+                .update({ estadoOperacion: estadoOpFinal })
+                .eq("idOperacion", idOp);
+
+            if (!bloqueado && op.idPropiedad) {
+                await supabaseClient
+                    .from("Propiedad")
+                    .update({ estado: "Vendida" })
+                    .eq("idPropiedad", Number(op.idPropiedad));
+            }
+
+            cerrarModales();
+            await recargarTodoDesdeSupabase();
+
+            mostrarNotificacion(
+                bloqueado
+                    ? `Operación detenida: ${estadoOpFinal}. La propiedad NO se marcó como vendida.`
+                    : `Contrato ${datos.numeroContrato} y pago registrados. Propiedad marcada como VENDIDA y retirada del catálogo.`
+            );
+        } catch (err) {
+            console.error(err);
+            mostrarNotificacion("Error al formalizar contrato o pago en Supabase.");
         }
     });
-    });
+});

@@ -1,96 +1,114 @@
-function obtenerPropiedadesFiltradas(){
+function esVisibleEnCatalogoPublico(prop) {
+    if (!prop || !prop.titulo) return false;
+    const estadoNorm = normalizarTexto(prop.estado);
+    // Solo se muestran propiedades activas para clientes (UC1 / catálogo).
+    // Inmuebles "En Revision", "Rechazada", "Suspendida" o "Vendida" no salen en la vitrina pública.
+    return estadoNorm === "disponible" || estadoNorm === "preventa";
+}
+
+function obtenerPropiedadesFiltradas() {
     const ciudad = document.getElementById("filtroCiudad")?.value || "";
-    const tipo = document.getElementById("filtroTio")?.value || "";
+    const tipo = document.getElementById("filtroTipo")?.value || "";
     const recamarasMin = Number(document.getElementById("filtroRecamaras")?.value || 0);
-    const palabra = (document.getElementById("filtroPalabraClave")?.value || "").trim().toLowerCase();
+    const palabra = normalizarTexto(document.getElementById("filtroPalabraClave")?.value || "");
 
     return estadoApp.propiedades.filter((prop) => {
-        if(estadoApp.soloFavoritos && !estadoApp.favoritos.includes(prop.id)){
+        if (!esVisibleEnCatalogoPublico(prop)) {
             return false;
         }
-        if(estadoApp.operaion !== "todos" && prop.operacion !== estadoApp.operacion){
+        if (estadoApp.soloFavoritos && !estadoApp.favoritos.includes(Number(prop.id))) {
             return false;
         }
-        if(ciudad && prop.ciudad !==ciudad){
+        if (estadoApp.operacion !== "Todos" && normalizarTexto(prop.operacion) !== normalizarTexto(estadoApp.operacion)) {
             return false;
         }
-        if(tipo && prop.tipo !== tipo){
+        if (ciudad && normalizarTexto(prop.ciudad) !== normalizarTexto(ciudad)) {
             return false;
         }
-        if(recamarasMin > 0 && Number(prop.recamaras) <recamarasMin){
+        if (tipo && normalizarTexto(prop.tipo) !== normalizarTexto(tipo)) {
             return false;
         }
-        if(palabra){
-            const texto = '${prop.titulo} ${prop.ciudad} ${prop.zona} ${prop.tipo} ${prop.descripcion} ${prop.estado}'.toLowerCase();
-                if(!texto.includes(palabra)) {
-                    return false;
-                }
+        if (recamarasMin > 0 && Number(prop.recamaras) < recamarasMin) {
+            return false;
+        }
+        if (palabra) {
+            const texto = normalizarTexto(
+                `${prop.titulo} ${prop.ciudad} ${prop.zona} ${prop.tipo} ${prop.descripcion} ${prop.estado}`
+            );
+            if (!texto.includes(palabra)) {
+                return false;
             }
-            return true;
-        });
-    }
-    function renderizarPropiedades(){
-        const grid = document.getElementById("cuadriculaPropiedades");
-        const emptyState = document.getElementById("estadoVacio");
-        const conteo = document.getElementById("conteoResultados");
-        if(!grid) return;
+        }
+        return true;
+    });
+}
 
-        const lista = obtenerPropiedadesFiltradas();
-        grid.innerHTML = "";
-        if(!lista.length){
-            emptyState?.classList.remove("oculto");
-            if(conteo){
-                conteo.textContent = "0 propiedades coinciden - puedes guardar una alerta desde Agendar Cita";
-            }
-            return;
+function renderizarPropiedades() {
+    const grid = document.getElementById("cuadriculaPropiedades");
+    const emptyState = document.getElementById("estadoVacio");
+    const conteo = document.getElementById("conteoResultados");
+    if (!grid) return;
+
+    const lista = obtenerPropiedadesFiltradas();
+    grid.innerHTML = "";
+
+    if (!lista.length) {
+        emptyState?.classList.remove("oculto");
+        if (conteo) {
+            conteo.textContent = "0 propiedades coinciden - puedes guardar una alerta desde Agendar Cita";
         }
-        emptyState?.classList.add("oculto");
-        if(conteo){
-            conteo.textContent = 'Monstrando ${lista.length} ${lista.length === 1 ? "propiedad" : "propiedades"} (${estadoApp.operacion === "Todos" ? "todas las modalidades" : estadoApp.operacion})';
-        }
-        lista.forEach((prop) =>{
-            const esFavorito = estadoApp.favoritos.includes(prop.id);
-            const esRenta = prop.operacion =="Renta";
-            const card = document.createElement("article");
-            card.className = "tarjeta-propiedades";
-            
-            card.innerHTML = `
-                <div class="imagen-propiedad">
-                    <img src="${prop.imagen}" alt="${prop.titulo}" loading="lazy">
-                    <span class="etiqueta-propiedad">${prop.operacion.toUpperCase()} · ${prop.estado.toUpperCase()}</span>
-                    <button class="corazon ${esFavorito ? "favorito" : ""}" title="Guardar en favoritos" onclick="alternarFavorito(${prop.id})">
+        return;
+    }
+
+    emptyState?.classList.add("oculto");
+    if (conteo) {
+        const etiquetaOperacion = estadoApp.operacion === "Todos" ? "todas las modalidades" : estadoApp.operacion;
+        conteo.textContent = `Mostrando ${lista.length} ${lista.length === 1 ? "propiedad" : "propiedades"} (${etiquetaOperacion})`;
+    }
+
+    lista.forEach((prop) => {
+        const esFavorito = estadoApp.favoritos.includes(Number(prop.id));
+        const esRenta = normalizarTexto(prop.operacion) === "renta";
+        const card = document.createElement("article");
+        card.className = "tarjeta-propiedad";
+
+        card.innerHTML = `
+            <div class="imagen-propiedad">
+                <img src="${prop.imagen}" alt="${prop.titulo}" loading="lazy">
+                <span class="etiqueta-propiedad">${String(prop.operacion).toUpperCase()} · ${String(prop.estado).toUpperCase()}</span>
+                <button class="corazon ${esFavorito ? "favorito" : ""}" title="Guardar en favoritos" onclick="alternarFavorito(${prop.id})">
                     ${esFavorito ? "♥" : "♡"}
-                    </button>
-                </div>
-                <div class="cuerpo-propiedad">
-                    <p class="precio">${formatearPrecio(prop.precioMXN, esRenta)}</p>
-                    <p class="ubicacion"> ${prop.zona}, ${prop.ciudad}</p>
-                    <h3 class="titulo-propiedad">${prop.titulo}</h3>
-                    <div class="caracteristicas">
+                </button>
+            </div>
+            <div class="cuerpo-propiedad">
+                <p class="precio">${formatearPrecio(prop.precioMXN, esRenta)}</p>
+                <p class="ubicacion">📍 ${prop.zona}, ${prop.ciudad}</p>
+                <h3 class="titulo-propiedad">${prop.titulo}</h3>
+                <div class="caracteristicas">
                     <span>${prop.tipo}</span>
-                    <span> ${prop.recamaras} rec.</span>
-                    <span> ${prop.banos} baños</span>
-                    <span> ${prop.superficie} m²</span>
-                    </div>
-                    <p class="descripcion">${prop.descripcion}</p>
+                    <span>${prop.recamaras} rec.</span>
+                    <span>${prop.banos} baños</span>
+                    <span>${prop.superficie} m²</span>
                 </div>
-                <div class="pie-propiedad">
-                    <div class="asesor">
+                <p class="descripcion">${prop.descripcion}</p>
+            </div>
+            <div class="pie-propiedad">
+                <div class="asesor">
                     <span class="avatar">${prop.iniciales}</span>
-                    <span><b>${prop.asesor}</b><small>Asesora asignada</small></span>
-                    </div>
-                    <button class="boton-pequeno" onclick="abrirDetallePropiedad(${prop.id})">Ver detalle</button>
-                    </div>
-                `;
-                grid.appendChild(card);
-        });
-    }
+                    <span><b>${prop.asesor}</b><small>Asesor asignado</small></span>
+                </div>
+                <button class="boton-pequeno" onclick="abrirDetallePropiedad(${prop.id})">Ver detalle</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
 
-    document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", () => {
     renderizarPropiedades();
 
-        document.querySelectorAll("#pestanasOperacion .pestana").forEach((pestana) => {
-            pestana.addEventListener("click", () => {
+    document.querySelectorAll("#pestanasOperacion .pestana").forEach((pestana) => {
+        pestana.addEventListener("click", () => {
             document.querySelectorAll("#pestanasOperacion .pestana").forEach((p) => p.classList.remove("activa"));
             pestana.classList.add("activa");
             estadoApp.operacion = pestana.dataset.operacion || "Todos";
@@ -106,10 +124,10 @@ function obtenerPropiedadesFiltradas(){
             btn.classList.add("activa");
             estadoApp.moneda = btn.dataset.moneda || "MXN";
             renderizarPropiedades();
-        })
-    })
+        });
+    });
 
-    ["filtroCiudad", "filtroTipo", "filtroRecamaras","filtroPalabraClave"].forEach((id) => {
+    ["filtroCiudad", "filtroTipo", "filtroRecamaras", "filtroPalabraClave"].forEach((id) => {
         const el = document.getElementById(id);
         el?.addEventListener("input", renderizarPropiedades);
         el?.addEventListener("change", renderizarPropiedades);
@@ -129,7 +147,9 @@ function obtenerPropiedadesFiltradas(){
         });
         document.getElementById("mostrarFavoritos")?.classList.remove("seleccionada");
         renderizarPropiedades();
-        mostrarNotificacion("Filtros restablecidos.");
+        if (typeof mostrarNotificacion === "function") {
+            mostrarNotificacion("Filtros restablecidos.");
+        }
     });
 
     const activarVistaFavoritos = () => {
@@ -143,8 +163,8 @@ function obtenerPropiedadesFiltradas(){
     document.getElementById("atajoFavoritos")?.addEventListener("click", activarVistaFavoritos);
 
     document.getElementById("avisoMapa")?.addEventListener("click", () => {
-        mostrarNotificacion("Vista de mapa disponible próximamente con el catálogo de zonas.");
+        if (typeof mostrarNotificacion === "function") {
+            mostrarNotificacion("Vista de mapa disponible próximamente con el catálogo de zonas.");
+        }
     });
 });
-
-
