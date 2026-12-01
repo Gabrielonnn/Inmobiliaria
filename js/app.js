@@ -255,6 +255,41 @@ async function subirImagenPropiedadASupabase(archivo) {
     return publicData?.publicUrl || "imagenes/id_1_2.jpg";
 }
 
+async function subirPdfDocumentacionASupabase(archivo) {
+    if (!archivo) {
+        throw new Error("Adjunta el PDF con la documentación de la casa.");
+    }
+    if (archivo.type !== "application/pdf" && !archivo.name.toLowerCase().endsWith(".pdf")) {
+        throw new Error("El archivo de documentación debe estar en formato PDF.");
+    }
+    if (archivo.size > 10 * 1024 * 1024) {
+        throw new Error("El PDF de documentación no puede exceder 10 MB.");
+    }
+    if (typeof supabaseClient === "undefined" || !supabaseClient?.storage) {
+        throw new Error("Supabase Storage no está disponible.");
+    }
+
+    const nombreLimpio = archivo.name
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-zA-Z0-9._-]/g, "_");
+    const nombreUnico = `uc2/documentacion_${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${nombreLimpio}`;
+
+    const { error: errUpload } = await supabaseClient
+        .storage
+        .from("propiedades")
+        .upload(nombreUnico, archivo, {
+            contentType: "application/pdf",
+            upsert: false
+        });
+
+    if (errUpload) {
+        throw new Error(`Error al subir el PDF: ${errUpload.message}`);
+    }
+
+    return nombreUnico;
+}
+
 async function cargarCatalogosYActoresDesdeSupabase() {
     if (typeof supabaseClient === "undefined" || !supabaseClient) return;
     try {
@@ -449,6 +484,16 @@ async function registrarConsignacionUC2(datosForm) {
         .select()
         .single();
     if (errProp) throw errProp;
+
+    const { error: errDocumento } = await supabaseClient
+        .from("DocumentacionPropiedad")
+        .insert([{
+            idPropiedad: propNueva.idPropiedad,
+            nombreArchivo: datosForm.archivoPdf.name,
+            rutaArchivo: datosForm.documentacionPdf,
+            tamanoBytes: datosForm.archivoPdf.size
+        }]);
+    if (errDocumento) throw errDocumento;
 
     const { error: errFoto } = await supabaseClient.from("FotografiaPropiedad").insert([{
         idPropiedad: propNueva.idPropiedad,
@@ -839,6 +884,32 @@ document.addEventListener("DOMContentLoaded", async () => {
         preview.classList.remove("oculto");
     });
 
+    document.getElementById("inputPdfValuacion")?.addEventListener("change", (e) => {
+        const archivo = e.target.files?.[0];
+        const mensaje = document.getElementById("nombrePdfValuacion");
+        if (!mensaje) return;
+        if (!archivo) {
+            mensaje.classList.add("oculto");
+            mensaje.textContent = "";
+            return;
+        }
+        const esPdf = archivo.type === "application/pdf" || archivo.name.toLowerCase().endsWith(".pdf");
+        if (!esPdf) {
+            e.target.value = "";
+            mensaje.textContent = "Selecciona un archivo PDF válido.";
+            mensaje.classList.remove("oculto");
+            return;
+        }
+        if (archivo.size > 10 * 1024 * 1024) {
+            e.target.value = "";
+            mensaje.textContent = "El PDF no puede exceder 10 MB.";
+            mensaje.classList.remove("oculto");
+            return;
+        }
+        mensaje.textContent = `PDF seleccionado: ${archivo.name}`;
+        mensaje.classList.remove("oculto");
+    });
+
     document.getElementById("inputImagenEdicion")?.addEventListener("change", (e) => {
         const archivo = e.target.files?.[0];
         const preview = document.getElementById("previewImagenEdicion");
@@ -944,18 +1015,26 @@ document.addEventListener("DOMContentLoaded", async () => {
         const form = e.target;
         const datos = Object.fromEntries(new FormData(form).entries());
         const archivo = form.elements.namedItem("archivoImagen")?.files?.[0];
+        const archivoPdf = form.elements.namedItem("archivoPdf")?.files?.[0];
 
         try {
             const urlImagen = await subirImagenPropiedadASupabase(archivo);
+            const urlPdf = await subirPdfDocumentacionASupabase(archivoPdf);
             const resultado = await registrarConsignacionUC2({
                 ...datos,
-                imagen: urlImagen
+                imagen: urlImagen,
+                documentacionPdf: urlPdf
             });
             form.reset();
             const preview = document.getElementById("previewImagenValuacion");
             if (preview) {
                 preview.classList.add("oculto");
                 preview.removeAttribute("src");
+            }
+            const nombrePdf = document.getElementById("nombrePdfValuacion");
+            if (nombrePdf) {
+                nombrePdf.classList.add("oculto");
+                nombrePdf.textContent = "";
             }
             await recargarTodoDesdeSupabase();
             mostrarNotificacion(`Consignación registrada con folio ${resultado.folio}. En revisión para avalúo.`);

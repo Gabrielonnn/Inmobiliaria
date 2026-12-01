@@ -3,6 +3,10 @@ let capaMarcadores = null;
 let vistaMapaActiva = false;
 let ultimaListaMapa = [];
 
+// Variables para el selector de ubicación exacta en el formulario de registro
+let mapaSelectorFormulario = null;
+let marcadorSelectorFormulario = null;
+
 const COORDENADAS_CIUDADES = {
   "culiacan": [24.8091, -107.3940],
   "mazatlan": [23.2494, -106.4111],
@@ -19,6 +23,70 @@ function normalizarClaveCiudad(texto) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+/**
+ * Obtiene las coordenadas exactas (latitud y longitud) de una dirección usando OpenStreetMap (Nominatim).
+ */
+async function geocodificarDireccionExacta(direccion, ciudad) {
+  const dirLimpia = String(direccion || "").trim();
+  const ciudadLimpia = String(ciudad || "").trim();
+
+  if (!dirLimpia) return null;
+
+  // Limpia prefijos como "Casa Sol · Col. Las Quintas" si el usuario escribió nombre + dirección
+  const direccionBuscable = dirLimpia.includes("·")
+    ? dirLimpia.split("·").pop().trim()
+    : dirLimpia;
+
+  const consulta = `${direccionBuscable}, ${ciudadLimpia}, Mexico`;
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(consulta)}`;
+
+  try {
+    const respuesta = await fetch(url, {
+      headers: {
+        "Accept-Language": "es"
+      }
+    });
+
+    if (!respuesta.ok) return null;
+
+    const resultados = await respuesta.json();
+    if (Array.isArray(resultados) && resultados.length > 0) {
+      return {
+        latitud: parseFloat(resultados[0].lat),
+        longitud: parseFloat(resultados[0].lon)
+      };
+    }
+  } catch (error) {
+    console.warn("No se pudo geocodificar la direccion exacta:", error);
+  }
+
+  return null;
+}
+
+/**
+ * Resuelve y asigna latitud/longitud exactas a un objeto propiedad antes de guardarlo.
+ */
+async function asignarCoordenadasExactasAPropiedad(propiedad) {
+  if (!propiedad) return propiedad;
+
+  if (propiedad.latitud && propiedad.longitud) {
+    propiedad.latitud = Number(propiedad.latitud);
+    propiedad.longitud = Number(propiedad.longitud);
+    return propiedad;
+  }
+
+  const direccion = propiedad.ubicacion || propiedad.direccion || propiedad.titulo || "";
+  const ciudad = propiedad.ciudad || "";
+  const coords = await geocodificarDireccionExacta(direccion, ciudad);
+
+  if (coords) {
+    propiedad.latitud = coords.latitud;
+    propiedad.longitud = coords.longitud;
+  }
+
+  return propiedad;
 }
 
 function obtenerCoordenadasPropiedad(prop, indice) {
@@ -58,7 +126,7 @@ function renderizarMapaRespaldo(lista) {
       <article style="background:#101a30;border:1px solid #263650;border-radius:12px;padding:14px;display:grid;gap:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <span class="folio-etiqueta">PIN #${idx + 1} · ${prop.ciudad}</span>
-          <span class="tipo-etiqueta">${coords[0].toFixed(4)}, ${coords[1].toFixed(4)}</span>
+          <span class="tipo-etiqueta">${coords[0].toFixed(5)}, ${coords[1].toFixed(5)}</span>
         </div>
         <strong style="font-size:14px;color:#fff;">${prop.titulo}</strong>
         <span style="font-size:12px;color:var(--tenue);">📍 ${formatearUbicacionPropiedad(prop)}</span>
@@ -106,7 +174,7 @@ function inicializarMapaSiEsNecesario() {
   return true;
 }
 
-function actualizarMarcadoresMapa(listaPropiedades) {
+async function actualizarMarcadoresMapa(listaPropiedades) {
   const lista = Array.isArray(listaPropiedades)
     ? listaPropiedades
     : (typeof obtenerPropiedadesFiltradas === "function"
@@ -116,6 +184,22 @@ function actualizarMarcadoresMapa(listaPropiedades) {
   ultimaListaMapa = lista;
 
   if (!vistaMapaActiva) return;
+
+  // Geocodifica en segundo plano cualquier propiedad registrada que aún no tenga latitud/longitud
+  let huboNuevasCoords = false;
+  for (const prop of lista) {
+    if (!prop.latitud || !prop.longitud) {
+      const antes = prop.latitud;
+      await asignarCoordenadasExactasAPropiedad(prop);
+      if (prop.latitud && prop.latitud !== antes) {
+        huboNuevasCoords = true;
+      }
+    }
+  }
+
+  if (huboNuevasCoords && typeof guardarEstado === "function") {
+    guardarEstado();
+  }
 
   if (!inicializarMapaSiEsNecesario()) {
     renderizarMapaRespaldo(lista);
@@ -158,7 +242,7 @@ function actualizarMarcadoresMapa(listaPropiedades) {
     setTimeout(() => {
       mapaSagi.invalidateSize(true);
       if (bounds.length === 1) {
-        mapaSagi.setView(bounds[0], 13);
+        mapaSagi.setView(bounds[0], 16);
       } else if (bounds.length > 1) {
         mapaSagi.fitBounds(bounds, { padding: [45, 45] });
       } else {
@@ -186,6 +270,66 @@ function alternarVistaCatalogo(modo) {
   }
 }
 
+/**
+ * Inicializa un mini-mapa interactivo en el formulario de venta (si existen los IDs en el HTML)
+ * para que el pin se posicione al escribir la dirección y pueda arrastrarse sobre la casa exacta.
+ */
+function inicializarSelectorUbicacionFormulario({
+  idMapa = "mapaSelectorVenta",
+  idInputDireccion = "direccionInmueble",
+  idSelectCiudad = "ciudadInmueble",
+  idInputLat = "latitudInmueble",
+  idInputLng = "longitudInmueble"
+} = {}) {
+  const contenedor = document.getElementById(idMapa);
+  if (!contenedor || typeof L === "undefined") return;
+
+  const coordsIniciales = COORDENADAS_CIUDADES["culiacan"];
+  mapaSelectorFormulario = L.map(idMapa).setView(coordsIniciales, 14);
+
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+    maxZoom: 19
+  }).addTo(mapaSelectorFormulario);
+
+  marcadorSelectorFormulario = L.marker(coordsIniciales, { draggable: true }).addTo(mapaSelectorFormulario);
+
+  const actualizarInputsCoordenadas = (lat, lng) => {
+    const inputLat = document.getElementById(idInputLat);
+    const inputLng = document.getElementById(idInputLng);
+    if (inputLat) inputLat.value = lat.toFixed(6);
+    if (inputLng) inputLng.value = lng.toFixed(6);
+  };
+
+  marcadorSelectorFormulario.on("dragend", () => {
+    const pos = marcadorSelectorFormulario.getLatLng();
+    actualizarInputsCoordenadas(pos.lat, pos.lng);
+  });
+
+  const buscarYCentrar = async () => {
+    const direccion = document.getElementById(idInputDireccion)?.value || "";
+    const ciudad = document.getElementById(idSelectCiudad)?.value || "";
+    const coords = await geocodificarDireccionExacta(direccion, ciudad);
+
+    if (coords) {
+      const punto = [coords.latitud, coords.longitud];
+      mapaSelectorFormulario.setView(punto, 17);
+      marcadorSelectorFormulario.setLatLng(punto);
+      actualizarInputsCoordenadas(coords.latitud, coords.longitud);
+    } else if (ciudad) {
+      const base = COORDENADAS_CIUDADES[normalizarClaveCiudad(ciudad)];
+      if (base) {
+        mapaSelectorFormulario.setView(base, 14);
+        marcadorSelectorFormulario.setLatLng(base);
+        actualizarInputsCoordenadas(base[0], base[1]);
+      }
+    }
+  };
+
+  document.getElementById(idInputDireccion)?.addEventListener("blur", buscarYCentrar);
+  document.getElementById(idSelectCiudad)?.addEventListener("change", buscarYCentrar);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("vistaCuadricula")?.addEventListener("click", () => {
     alternarVistaCatalogo("cuadricula");
@@ -194,4 +338,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("avisoMapa")?.addEventListener("click", () => {
     alternarVistaCatalogo("mapa");
   });
+
+  inicializarSelectorUbicacionFormulario();
 });
