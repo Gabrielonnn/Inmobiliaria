@@ -304,7 +304,7 @@
           <button class="subpestana-asesor activa" id="pestanaContratos">Operaciones, Contratos &amp; Pagos <span class="insignia-conteo" id="conteoContratos">0</span></button>
           <button class="subpestana-asesor" id="pestanaRecordatorios">Avalúos, Visitas &amp; Validación Notarial <span class="insignia-alerta" id="conteoRecordatorios">0</span></button>
         </div>
-        <button class="boton boton-dorado" id="botonNuevoContrato">+ Generar Contrato / Pago</button>
+        <button class="boton boton-dorado" id="botonNuevoContrato">+ Generar Contrato / Pago (UC1)</button>
       </div>
 
       <div id="vistaContratosAsesor">
@@ -332,7 +332,7 @@
             <span>OPERACIONES ACTIVAS</span>
             <strong class="texto-naranja" id="kpiPorVencer">0</strong>
             <small>&nbsp;</small>
-            <em class="texto-naranja">Operaciones en seguimiento</em>
+            <em class="texto-naranja">En seguimiento UC1 / UC2</em>
           </article>
         </div>
 
@@ -351,8 +351,8 @@
               <label>Tipo
                 <select id="filtroTipoContrato">
                   <option value="">Todos</option>
-                  <option value="Compra">Compra</option>
-                  <option value="Venta">Venta</option>
+                  <option value="Compra">Compra (UC1)</option>
+                  <option value="Venta">Venta (UC2)</option>
                 </select>
               </label>
             </div>
@@ -364,7 +364,7 @@
       </div>
 
       <div class="vista-recordatorios oculto" id="vistaRecordatoriosAsesor">
-        <p class="antetitulo">GESTIÓN INTEGRAL DEL PROCESO</p>
+        <p class="antetitulo">GESTIÓN INTEGRAL DE ACTORES (UC1 – UC2)</p>
         <h3>Seguimiento de Visitas, Avalúos Técnicos y Validación Notarial</h3>
         <div class="lista-recordatorios" id="listaRecordatorios"></div>
       </div>
@@ -374,7 +374,7 @@
     <section id="vistaSofomAsesor" class="seccion-administrativa vista-pagina oculto">
       <div class="encabezado-seccion encabezado-sofom">
         <div>
-          <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA</p>
+          <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1)</p>
           <h2>Bandeja de solicitudes de crédito hipotecario y dictámenes</h2>
           <p>Revisa expedientes y da seguimiento a los dictámenes de crédito.</p>
         </div>
@@ -401,13 +401,13 @@
           <span class="icono-indicador">01</span>
           <strong id="totalCitas">0</strong>
           <span>Operaciones de compra</span>
-          <small>Solicitudes de compra</small>
+          <small>Solicitudes UC1</small>
         </article>
         <article class="tarjeta-indicador-gerencia">
           <span class="icono-indicador">02</span>
           <strong id="totalValuaciones">0</strong>
           <span>Consignaciones de venta</span>
-          <small>Consignaciones de venta</small>
+          <small>Solicitudes UC2</small>
         </article>
         <article class="tarjeta-indicador-gerencia">
           <span class="icono-indicador">03</span>
@@ -463,7 +463,7 @@
   <!-- MODAL UC1: COMPRA DE CASA / VISITA / CRÉDITO -->
   <dialog id="modalCita" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
-    <p class="antetitulo">COMPRA DE CASA · VISITA Y CRÉDITO SOFOM</p>
+    <p class="antetitulo">CASO DE USO 1 · COMPRA DE CASA Y CRÉDITO SOFOM</p>
     <h2>Agendar visita o iniciar compra</h2>
     <form id="formularioCita" class="formulario-apilado">
       <input name="nombre" placeholder="Nombre completo del comprador" required>
@@ -471,9 +471,9 @@
       <input name="correo" type="email" placeholder="Correo electrónico" required>
       <input name="direccion" placeholder="Domicilio actual del comprador" required>
       <select name="tipoSolicitud" required>
-        <option value="Compra con Crédito Credix SOFOM">Compra con Crédito Hipotecario Credix SOFOM</option>
-        <option value="Compra de Contado">Compra de Contado / Recurso Propio</option>
-        <option value="Visita previa a oferta">Agendar visita al inmueble</option>
+        <option value="Compra con Crédito Credix SOFOM">Compra con Crédito Hipotecario Credix SOFOM (UC1)</option>
+        <option value="Compra de Contado">Compra de Contado / Recurso Propio (UC1)</option>
+        <option value="Visita previa a oferta">Agendar visita al inmueble (UC1)</option>
       </select>
       <select name="propiedad" id="propiedadCita" required>
         <option value="">Selecciona una propiedad disponible</option>
@@ -489,7 +489,7 @@
   <!-- MODAL VALUADOR (UC2) -->
   <dialog id="modalAvaluo" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
-    <p class="antetitulo">VALUADOR CERTIFICADO</p>
+    <p class="antetitulo">ACTOR: VALUADOR CERTIFICADO (UC2)</p>
     <h2>Registrar dictamen de avalúo comercial</h2>
     <form id="formularioAvaluoModal" class="formulario-apilado">
       <input type="hidden" name="idPropiedad">
@@ -518,7 +518,7 @@
   <!-- MODAL CREDIX SOFOM (UC1) -->
   <dialog id="modalSofom" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
-    <p class="antetitulo">FINANCIERA CREDIX SOFOM</p>
+    <p class="antetitulo">ACTOR: FINANCIERA CREDIX SOFOM (UC1)</p>
     <h2>Emitir dictamen de evaluación crediticia</h2>
     <form id="formularioSofomModal" class="formulario-apilado">
       <input type="hidden" name="idOperacion">
@@ -543,10 +543,10 @@
   <!-- MODAL CONTRATO, NOTARÍA Y PAGO (UC1) -->
   <dialog id="modalContrato" class="modal">
     <button class="cerrar-modal" data-cerrar>×</button>
-    <p class="antetitulo">NOTARÍA Y PERSONAL ADMINISTRATIVO</p>
+    <p class="antetitulo">ACTORES: NOTARIO PÚBLICO Y PERSONAL ADMINISTRATIVO (UC1)</p>
     <h2>Formalizar contrato, validación notarial y pago</h2>
     <form id="formularioContratoModal" class="formulario-apilado">
-      <label>Operación de Compra
+      <label>Operación de Compra (UC1)
         <select name="idOperacion" id="selectOperacionContrato" required></select>
       </label>
       <label>Personal Administrativo Responsable
@@ -651,19 +651,40 @@
   <dialog class="modal" id="modalLogin">
     <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
     <p class="antetitulo">CONTROL DE ACCESO · INMOBILIARIA SAGI</p>
-    <h2>Iniciar sesión</h2>
-    <p class="texto-portada" style="margin:0 0 16px;text-align:left;font-size:12px;">
-      Selecciona tu rol para habilitar las vistas y permisos correspondientes.
-    </p>
+    <h2 id="tituloModalAuth">Iniciar sesión</h2>
+
+    <div class="pestanas" style="margin-bottom: 16px;">
+      <button type="button" class="pestana activa" id="tabLogin">Iniciar sesión</button>
+      <button type="button" class="pestana" id="tabRegistro">Registrarse</button>
+    </div>
+
+    <!-- FORMULARIO INICIAR SESIÓN -->
     <form id="formularioLogin" class="formulario-apilado">
-      <label>Correo o usuario
-        <input name="usuario" type="text" placeholder="ej. asesor@sagi.mx" required>
+      <p class="texto-portada" style="margin:0 0 6px;text-align:left;font-size:12px;">
+        Ingresa tu correo y contraseña registrados. Tu rol y permisos se cargarán automáticamente.
+      </p>
+      <label>Correo electrónico
+        <input name="correo" type="email" placeholder="ej. asesor@sagi.mx" required>
       </label>
       <label>Contraseña
         <input name="password" type="password" placeholder="••••••••" required>
       </label>
+      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
+    </form>
+
+    <!-- FORMULARIO REGISTRAR USUARIO -->
+    <form id="formularioRegistro" class="formulario-apilado oculto">
+      <p class="texto-portada" style="margin:0 0 6px;text-align:left;font-size:12px;">
+        Crea una cuenta con tu correo, contraseña y el rol que desempeñarás en el sistema.
+      </p>
+      <label>Correo electrónico
+        <input name="correo" type="email" placeholder="ej. gerente@sagi.mx" required>
+      </label>
+      <label>Contraseña
+        <input name="password" type="password" minlength="4" placeholder="Mínimo 4 caracteres" required>
+      </label>
       <label>Rol de acceso
-        <select name="rol" id="selectRolLogin" required>
+        <select name="rol" id="selectRolRegistro" required>
           <option value="cliente">Cliente</option>
           <option value="asesor">Asesor</option>
           <option value="valuador">Valuador</option>
@@ -671,7 +692,7 @@
           <option value="gerente">Gerente</option>
         </select>
       </label>
-      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
+      <button class="boton boton-dorado" type="submit">Crear cuenta e iniciar sesión</button>
     </form>
   </dialog>
   <div class="notificacion" id="notificacion" role="status"></div>
