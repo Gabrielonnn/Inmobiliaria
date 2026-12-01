@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Inmobiliaria Sagi y Credix SOFOM: encuentra tu próximo hogar, pon tu inmueble en venta y gestiona tu operación.">
   <title>Inmobiliaria Sagi | Propiedades exclusivas y Credix SOFOM</title>
-  <link rel="icon" type="image/svg+xml" href="imagenes/favicon-casa.svg">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 </head>
 <body>
   <header class="barra-superior">
-    <a class="marca" href="#inicio" data-ir-vista="vistaBienvenida">Inmobiliaria<span>Sagi</span></a>
-    <button class="boton-menu" id="botonMenu" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <a class="marca" href="#inicio" data-ir-vista="vistaInicio">Inmobiliaria <span>Sagi</span></a>
+    <button class="boton-menu" id="botonMenu" aria-label="Abrir menú">☰</button>
     <nav id="navegacionPrincipal">
-      <a href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
+      <a class="activo" href="#propiedades" data-ir-vista="vistaInicio">Propiedades</a>
       <a href="#preventas" data-ir-vista="vistaPreventas">Preventas</a>
       <a href="#simulador" data-ir-vista="vistaSimulador">Simulador</a>
       <a href="#valuar" data-ir-vista="vistaValuar">Vender / Valuar</a>
@@ -32,48 +31,9 @@
   </header>
 
   <main>
-    <!-- INICIO / BIENVENIDA -->
-    <section id="vistaBienvenida" class="vista-pagina vista-bienvenida">
-      <div class="hero-bienvenida" id="inicio">
-        <div class="contenido-bienvenida">
-          <p class="antetitulo">BIENVENIDO A INMOBILIARIA SAGI</p>
-          <h1>Encuentra el lugar para tu siguiente historia</h1>
-          <p>Explora casas y departamentos, descubre distintas zonas y encuentra una propiedad que se ajuste a tus planes.</p>
-          <div class="acciones-bienvenida">
-            <button class="boton boton-dorado" data-ir-vista="vistaInicio">Explorar propiedades</button>
-            <button class="boton boton-contorno" data-abrir="modalCita">Solicitar asesoría</button>
-          </div>
-        </div>
-        <aside class="tarjeta-firma-bienvenida" aria-label="Inmobiliaria Sagi">
-          <span class="marca-bienvenida" aria-hidden="true">S</span>
-          <p>INMOBILIARIA SAGI</p>
-          <h2>Un espacio para cada etapa.</h2>
-          <span class="firma-bienvenida-linea"></span>
-          <small>Compra · Renta · Asesoría</small>
-        </aside>
-      </div>
-      <div class="beneficios-bienvenida">
-        <article>
-          <span>01</span>
-          <h2>Explora opciones</h2>
-          <p>Revisa propiedades y conoce sus características principales.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h2>Encuentra tu zona</h2>
-          <p>Filtra por ciudad y tipo de inmueble para enfocar tu búsqueda.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h2>Da el siguiente paso</h2>
-          <p>Consulta con el equipo y resuelve tus dudas sobre el proceso.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- CATÁLOGO DE PROPIEDADES -->
-    <div id="vistaInicio" class="vista-pagina oculto">
-      <section class="portada" id="portadaCatalogo">
+    <!-- PANTALLA DE INICIO -->
+    <div id="vistaInicio" class="vista-pagina">
+      <section class="portada" id="inicio">
         <div class="contenido-portada">
           <p class="antetitulo">INMOBILIARIA SAGI · PORTAFOLIO DE INMUEBLES EXCLUSIVOS</p>
           <h1>Encuentra tu próximo hogar<br>o desarrollo de inversión</h1>
@@ -86,6 +46,7 @@
               <button class="pestana activa" data-operacion="Todos">Todos los Inmuebles</button>
               <button class="pestana" data-operacion="Venta">Comprar (Venta)</button>
               <button class="pestana" data-operacion="Renta">Rentar</button>
+              <button class="pestana" data-operacion="Preventa">Preventas &amp; Inversión</button>
             </div>
             <div class="selector-moneda">
               <span>Moneda:</span>
@@ -111,6 +72,11 @@
                 <option value="">Cualquier tipología</option>
                 <option>Casa</option>
                 <option>Departamento</option>
+                <option>Penthouse</option>
+                <option>Local comercial</option>
+                <option>Oficina</option>
+                <option>Terreno</option>
+                <option>Bodega</option>
               </select>
             </label>
             <label>Recámaras Mínimas
@@ -152,56 +118,46 @@
     </div>
 
     <!-- PREVENTAS -->
-    <section id="vistaPreventas" class="vista-pagina vista-preventas oculto">
-      <header class="hero-preventas">
+    <section id="vistaPreventas" class="seccion-catalogo vista-pagina oculto">
+      <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">OPORTUNIDADES SAGI · COMPRA ANTICIPADA</p>
-          <h2>Invierte en el siguiente capítulo</h2>
-          <p>Conoce opciones en etapa de preventa, compara sus características y revisa cómo planear tu compra.</p>
+          <p class="antetitulo">OPORTUNIDADES SAGI · DESARROLLOS E INVERSIÓN</p>
+          <h2>Preventas e inversión</h2>
+          <p class="texto-tenue">Explora proyectos con potencial de crecimiento, opciones para invertir y precalificación con Credix SOFOM.</p>
         </div>
-        <span class="sello-preventas" aria-hidden="true">PRE<br>VENTA</span>
-      </header>
-      <div class="beneficios-preventas">
-        <article class="tarjeta-beneficio-preventa">
-          <span>01</span>
-          <h3>Explora el catálogo</h3>
-          <p>Consulta las propiedades disponibles y revisa ubicación, precio y características.</p>
+        <button class="boton boton-dorado" data-ir-vista="vistaInicio">Explorar propiedades</button>
+      </div>
+
+      <div class="cuadricula-preventas">
+        <article class="tarjeta-preventa">
+          <span class="folio-etiqueta">ETAPA INICIAL</span>
+          <h3>Esquemas de inversión</h3>
+          <p>Accede a desarrollos en preventa con planeación de pagos y acompañamiento comercial desde el inicio.</p>
         </article>
-        <article class="tarjeta-beneficio-preventa">
-          <span>02</span>
-          <h3>Compara con calma</h3>
-          <p>Define qué tipo de inmueble y zona se ajustan mejor a tus planes.</p>
+        <article class="tarjeta-preventa">
+          <span class="folio-etiqueta">PLUSVALÍA</span>
+          <h3>Zonas de crecimiento</h3>
+          <p>Opciones residenciales y patrimoniales ubicadas en corredores con proyección de valorización.</p>
         </article>
-        <article class="tarjeta-beneficio-preventa">
-          <span>03</span>
-          <h3>Planea tu compra</h3>
-          <p>Usa el simulador hipotecario como referencia para estimar una mensualidad.</p>
+        <article class="tarjeta-preventa">
+          <span class="folio-etiqueta">CREDIX SOFOM</span>
+          <h3>Simulación y crédito</h3>
+          <p>Calcula tu mensualidad estimada y revisa alternativas de financiamiento antes de tomar decisión.</p>
         </article>
       </div>
-      <div class="acciones-preventas">
-        <button class="boton boton-dorado" data-ir-vista="vistaInicio">Explorar propiedades</button>
-        <button class="boton boton-contorno" data-ir-vista="vistaSimulador">Ir al simulador</button>
+
+      <div class="acciones-modal" style="margin-top: 20px;">
+        <button class="boton boton-dorado" data-ir-vista="vistaSimulador">Ir al simulador</button>
+        <button class="boton boton-contorno" data-abrir="modalCita">Agendar asesoría</button>
       </div>
     </section>
 
     <!-- SIMULADOR -->
-    <section id="vistaSimulador" class="seccion-catalogo vista-pagina vista-simulador oculto">
-      <header class="hero-simulador">
-        <div>
-          <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
-          <h2>Calcula tu mensualidad estimada</h2>
-          <p>Prueba distintos escenarios de precio, enganche, tasa y plazo antes de dar el siguiente paso.</p>
-        </div>
-        <span class="sello-simulador" aria-hidden="true">MXN<br>↗</span>
-      </header>
-      <article class="tarjeta-herramienta tarjeta-simulador">
-        <div class="encabezado-simulador">
-          <span class="paso-simulador">01</span>
-          <div>
-            <h3>Configura tu escenario</h3>
-            <p>Modifica los valores para obtener una estimación ilustrativa.</p>
-          </div>
-        </div>
+    <section id="vistaSimulador" class="seccion-catalogo vista-pagina oculto">
+      <article class="tarjeta-herramienta">
+        <p class="antetitulo">PLANEACIÓN FINANCIERA · CREDIX SOFOM</p>
+        <h2>Simulador hipotecario y solvencia</h2>
+        <p>Calcula una mensualidad estimada con base en el precio, enganche, tasa y plazo.</p>
         <div class="cuadricula-formulario">
           <label>Precio de la propiedad (MXN)<input id="precioCredito" type="number" value="2500000" min="1"></label>
           <label>Enganche (%)<input id="enganchePorcentaje" type="number" value="20" min="0" max="99"></label>
@@ -209,28 +165,18 @@
           <label>Plazo (años)<select id="plazoAnios"><option>10</option><option selected>15</option><option>20</option><option>25</option></select></label>
         </div>
         <button class="boton boton-dorado" id="calcularCredito">Calcular mensualidad</button>
-        <p class="resultado-calculo" id="resultadoCredito" aria-live="polite">Ingresa los datos para calcular.</p>
+        <p class="resultado-calculo" id="resultadoCredito">Ingresa los datos para calcular.</p>
         <small>Estimación ilustrativa; la autorización definitiva depende del dictamen de Financiera Credix SOFOM.</small>
       </article>
     </section>
 
     <!-- UC2: CONSIGNACIÓN Y VENTA DE CASA -->
-    <section id="vistaValuar" class="seccion-catalogo vista-pagina vista-valuar oculto">
-      <header class="hero-valuar">
-        <p class="antetitulo">SERVICIO PARA PROPIETARIOS · INMOBILIARIA SAGI</p>
+    <section id="vistaValuar" class="seccion-catalogo vista-pagina oculto">
+      <article class="tarjeta-herramienta">
+        <p class="antetitulo">SERVICIO PARA PROPIETARIOS · CASO DE USO 2 (VENTA DE CASA)</p>
         <h2>Pon tu inmueble en venta</h2>
-        <p>Comparte la información de tu propiedad para iniciar el proceso de avalúo y revisión de Gerencia.</p>
-      </header>
-      <div class="consignacion-layout">
-        <article class="tarjeta-herramienta tarjeta-consignacion">
-          <div class="encabezado-consignacion">
-            <span class="paso-simulador">01</span>
-            <div>
-              <h3>Datos del inmueble</h3>
-              <p>Completa los campos para enviar la solicitud de consignación.</p>
-            </div>
-          </div>
-          <form id="formularioValuacion" class="formulario-apilado">
+        <p>Registra los datos de tu propiedad en Supabase para iniciar la inspección técnica del Valuador y la autorización del Gerente Regional.</p>
+        <form id="formularioValuacion" class="formulario-apilado">
           <input name="propietario" placeholder="Nombre completo del propietario" required>
           <input name="telefono" placeholder="Teléfono de contacto" required>
           <input name="correo" type="email" placeholder="Correo electrónico" required>
@@ -240,7 +186,6 @@
             <option value="Culiacán">Culiacán</option>
             <option value="Ciudad de México">Ciudad de México</option>
             <option value="Guadalajara">Guadalajara</option>
-            <option value="Monterrey">Monterrey</option>
             <option value="San Pedro Garza García">San Pedro Garza García</option>
           </select>
           <input name="direccion" placeholder="Nombre / Dirección de la propiedad (ej. Casa Sol · Col. Las Quintas)" required>
@@ -248,6 +193,9 @@
             <option value="">Tipo de inmueble</option>
             <option value="Casa">Casa</option>
             <option value="Departamento">Departamento</option>
+            <option value="Terreno">Terreno</option>
+            <option value="Local comercial">Local comercial</option>
+            <option value="Oficina">Oficina</option>
           </select>
           <div class="cuadricula-formulario">
             <label>Superficie (m²)<input name="superficie" type="number" value="220" min="1" required></label>
@@ -260,45 +208,66 @@
           </label>
           <img id="previewImagenValuacion" class="imagen-modal oculto" alt="Vista previa de la propiedad">
           <input name="descripcion" placeholder="Descripción general y estado de escrituras / libre de gravamen" required>
-          <button class="boton boton-dorado" type="submit">Registrar propiedad y solicitar avalúo</button>
-          </form>
-        </article>
-        <aside class="panel-proceso-consignacion">
-          <p class="antetitulo">¿QUÉ SIGUE?</p>
-          <h3>Un proceso claro, paso a paso</h3>
-          <ol>
-            <li><span>1</span><div><b>Registro</b><small>Recibimos tus datos y fotografías.</small></div></li>
-            <li><span>2</span><div><b>Avalúo</b><small>El equipo revisa la información del inmueble.</small></div></li>
-            <li><span>3</span><div><b>Dictamen</b><small>Gerencia determina si se publica o requiere ajustes.</small></div></li>
-          </ol>
-          <p class="nota-proceso">Ten a la mano los datos de superficie, habitaciones, baños y precio pretendido.</p>
-        </aside>
-      </div>
+          <button class="boton boton-dorado" type="submit">Registrar propiedad y solicitar avalúo (UC2)</button>
+        </form>
+      </article>
     </section>
 
     <!-- ASESORES -->
-    <section id="vistaAsesores" class="seccion-asesores vista-pagina oculto">
-      <header class="encabezado-asesores">
+    <section id="vistaAsesores" class="seccion-catalogo vista-pagina oculto">
+      <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">ATENCIÓN PERSONALIZADA</p>
-          <h2>Conoce a nuestros asesores</h2>
-          <p>Asesoría personalizada para encontrar, visitar y comprar o rentar tu próximo inmueble.</p>
+          <p class="antetitulo">ATENCIÓN PERSONALIZADA · EQUIPO COMERCIAL</p>
+          <h2>Asesores inmobiliarios</h2>
+          <p class="texto-tenue">Te acompañamos durante la búsqueda, visita, avalúo certificado, evaluación crediticia Credix SOFOM, validación notarial, contrato y pagos.</p>
         </div>
-        <span class="insignia-equipo">Equipo comercial · Inmobiliaria Sagi</span>
-      </header>
-      <div class="rejilla-asesores" id="listaAsesores" aria-live="polite"></div>
+        <div class="ficha-asesor">
+          <span class="avatar">UG</span>
+          <span><b>Usiel Garcia · Gabriel Romero · Mario Caro</b><small>Equipo comercial · Mazatlán y Culiacán</small></span>
+        </div>
+      </div>
+
+      <div class="cuadricula-asesores">
+        <article class="tarjeta-asesor-detalle">
+          <div class="ficha-asesor">
+            <span class="avatar">UG</span>
+            <span><b>Usiel Garcia</b><small>Asesor inmobiliario · Mazatlán y Culiacán</small></span>
+          </div>
+          <p class="descripcion">Acompañamiento en visitas, presentación de inmuebles y seguimiento de operaciones de compra.</p>
+          <div class="pie-asesor-tarjeta">
+            <span class="tipo-etiqueta">Equipo Sagi</span>
+            <button class="boton-pequeno" data-abrir="modalCita">Agendar cita</button>
+          </div>
+        </article>
+
+        <article class="tarjeta-asesor-detalle">
+          <div class="ficha-asesor">
+            <span class="avatar">GR</span>
+            <span><b>Gabriel Romero</b><small>Asesor inmobiliario · Mazatlán y Culiacán</small></span>
+          </div>
+          <p class="descripcion">Apoyo en consignación de inmuebles, coordinación de avalúos y seguimiento de cartera.</p>
+          <div class="pie-asesor-tarjeta">
+            <span class="tipo-etiqueta">Equipo Sagi</span>
+            <button class="boton-pequeno" data-abrir="modalCita">Agendar cita</button>
+          </div>
+        </article>
+
+        <article class="tarjeta-asesor-detalle">
+          <div class="ficha-asesor">
+            <span class="avatar">MC</span>
+            <span><b>Mario Caro</b><small>Asesor inmobiliario · Mazatlán y Culiacán</small></span>
+          </div>
+          <p class="descripcion">Seguimiento en evaluación crediticia con Credix SOFOM, formalización de contratos y pagos.</p>
+          <div class="pie-asesor-tarjeta">
+            <span class="tipo-etiqueta">Equipo Sagi</span>
+            <button class="boton-pequeno" data-abrir="modalCita">Agendar cita</button>
+          </div>
+        </article>
+      </div>
     </section>
 
     <!-- PANEL ASESOR, VALUADOR, NOTARÍA, CONTRATOS Y PAGOS -->
     <section id="vistaPanelAsesor" class="panel-asesor-seccion vista-pagina oculto">
-      <header class="hero-panel-operativo">
-        <div>
-          <p class="antetitulo">OPERACIÓN COMERCIAL · INMOBILIARIA SAGI</p>
-          <h2>Panel de seguimiento</h2>
-          <p>Consulta expedientes, contratos, pagos y tareas relacionadas con las operaciones.</p>
-        </div>
-        <span class="sello-panel-operativo" aria-hidden="true">SG<br>CRM</span>
-      </header>
       <div class="barra-subpestanas-asesor">
         <div class="subpestanas-asesor">
           <button class="subpestana-asesor activa" id="pestanaContratos">Operaciones, Contratos &amp; Pagos <span class="insignia-conteo" id="conteoContratos">0</span></button>
@@ -372,86 +341,37 @@
 
     <!-- BANDEJA FINANCIERA CREDIX SOFOM (UC1) -->
     <section id="vistaSofomAsesor" class="seccion-administrativa vista-pagina oculto">
-      <div class="encabezado-seccion encabezado-sofom">
+      <div class="encabezado-seccion">
         <div>
           <p class="antetitulo">FINANCIERA CREDIX SOFOM · EVALUACIÓN CREDITICIA (UC1)</p>
           <h2>Bandeja de solicitudes de crédito hipotecario y dictámenes</h2>
-          <p>Revisa expedientes y da seguimiento a los dictámenes de crédito.</p>
         </div>
-        <span class="sello-sofom" aria-hidden="true">CREDIX</span>
       </div>
       <div class="lista-solicitudes" id="listaSolicitudes">Cargando expedientes de crédito...</div>
     </section>
 
     <!-- GERENCIA REGIONAL (UC2 / SUPERVISIÓN GENERAL) -->
     <section id="vistaGerencia" class="seccion-administrativa vista-pagina oculto">
-      <header class="hero-gerencia">
-        <div class="contenido-hero-gerencia">
-          <span class="icono-gerencia" aria-hidden="true">SG</span>
-          <div>
-            <p class="antetitulo">GERENCIA REGIONAL · INMOBILIARIA SAGI</p>
-            <h2>Centro de supervisión</h2>
-            <p>Revisa consignaciones, avalúos y operaciones desde un solo lugar.</p>
-          </div>
-        </div>
-        <span class="estado-panel-gerencia"><span></span> Panel de gestión</span>
-      </header>
-      <div class="estadisticas-admin">
-        <article class="tarjeta-indicador-gerencia">
-          <span class="icono-indicador">01</span>
-          <strong id="totalCitas">0</strong>
-          <span>Operaciones de compra</span>
-          <small>Solicitudes UC1</small>
-        </article>
-        <article class="tarjeta-indicador-gerencia">
-          <span class="icono-indicador">02</span>
-          <strong id="totalValuaciones">0</strong>
-          <span>Consignaciones de venta</span>
-          <small>Solicitudes UC2</small>
-        </article>
-        <article class="tarjeta-indicador-gerencia">
-          <span class="icono-indicador">03</span>
-          <strong id="gerenciaPendientes">0</strong>
-          <span>Propiedades por revisar</span>
-          <small>Pendientes de aprobación</small>
-        </article>
-        <article class="tarjeta-indicador-gerencia">
-          <span class="icono-indicador">04</span>
-          <strong id="totalFavoritos">0</strong>
-          <span>Favoritos guardados</span>
-          <small>Interés del catálogo</small>
-        </article>
-      </div>
-      <div class="encabezado-lista-gerencia">
+      <div class="encabezado-seccion">
         <div>
-          <p class="antetitulo">CATÁLOGO Y DICTÁMENES</p>
-          <h3>Propiedades bajo supervisión</h3>
-          <p>Consulta el estado de cada inmueble y continúa su proceso de revisión.</p>
+          <p class="antetitulo">GERENCIA REGIONAL · APROBACIÓN DE PROPIEDADES Y CARTERA (UC2 / UC1)</p>
+          <h2>Supervisión de altas en catálogo y operaciones</h2>
+          <p class="texto-tenue">Control general de operaciones de compra, consignaciones en venta, favoritos y propiedades en revisión o aprobadas.</p>
         </div>
-        <span class="contador-gerencia"><strong id="gerenciaTotalPropiedades">0</strong> inmuebles</span>
+        <button class="boton boton-contorno" data-ir-vista="vistaPanelAsesor">Ver operaciones y contratos</button>
       </div>
-      <div class="filtros-gerencia" role="group" aria-label="Filtrar propiedades por estado">
-        <button class="filtro-gerencia activo" type="button" aria-pressed="true" data-filtro-gerencia="todas">
-          Todas <span id="gerenciaCountTodas">0</span>
-        </button>
-        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="revision">
-          En revisión <span id="gerenciaCountRevision">0</span>
-        </button>
-        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="publicadas">
-          Publicadas <span id="gerenciaCountPublicadas">0</span>
-        </button>
-        <button class="filtro-gerencia" type="button" aria-pressed="false" data-filtro-gerencia="rechazadas">
-          Rechazadas <span id="gerenciaCountRechazadas">0</span>
-        </button>
+      <div class="estadisticas-admin">
+        <div><strong id="totalCitas">0</strong><span>Operaciones Compra (UC1)</span></div>
+        <div><strong id="totalValuaciones">0</strong><span>Consignaciones Venta (UC2)</span></div>
+        <div><strong id="totalFavoritos">0</strong><span>Favoritos</span></div>
       </div>
-      <div class="lista-solicitudes lista-gerencia" id="listaGerencia">Cargando propiedades en revisión y aprobadas...</div>
+      <div class="lista-solicitudes" id="listaGerencia">Cargando propiedades en revisión y aprobadas...</div>
     </section>
   </main>
 
   <footer>
-    <a class="marca" href="#inicio" data-ir-vista="vistaBienvenida">Inmobiliaria <span>Sagi</span></a>
+    <a class="marca" href="#inicio">Inmobiliaria <span>Sagi</span></a>
     <p>© 2026 Inmobiliaria Sagi y Credix SOFOM. Proyecto académico.</p>
-    
   </footer>
 
   <!-- MODAL DETALLE PROPIEDAD -->
@@ -590,101 +510,23 @@
       <button class="boton boton-dorado" type="submit">Ejecutar Formalización y Guardar</button>
     </form>
   </dialog>
-  <dialog id="modalEditarPropiedad" class="modal">
-    <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
-    <p class="antetitulo">GERENCIA REGIONAL · ACTUALIZACIÓN DE INMUEBLE</p>
-    <h2>Editar propiedad</h2>
-    <form id="formularioEditarPropiedad" class="formulario-apilado">
-      <input type="hidden" name="idPropiedad">
-      <input type="hidden" name="idEspecificacion">
-      <label>Nombre del inmueble
-        <input name="titulo" required>
-      </label>
-      <div class="cuadricula-formulario">
-        <label>Ciudad
-          <select name="ciudad" required>
-            <option value="Mazatlán">Mazatlán</option>
-            <option value="Culiacán">Culiacán</option>
-            <option value="Ciudad de México">Ciudad de México</option>
-            <option value="Guadalajara">Guadalajara</option>
-            <option value="Monterrey">Monterrey</option>
-            <option value="San Pedro Garza García">San Pedro Garza García</option>
-          </select>
-        </label>
-        <label>Zona / colonia
-          <input name="zona">
-        </label>
-      </div>
-      <div class="cuadricula-formulario">
-        <label>Tipo de inmueble
-          <select name="tipoInmueble" required>
-            <option value="Casa">Casa</option>
-            <option value="Departamento">Departamento</option>
-          </select>
-        </label>
-        <label>Precio (MXN)
-          <input name="precio" type="number" min="1" step="1" required>
-        </label>
-      </div>
-      <div class="cuadricula-formulario">
-        <label>Superficie (m²)
-          <input name="superficie" type="number" min="1" required>
-        </label>
-        <label>Recámaras
-          <input name="habitaciones" type="number" min="0" required>
-        </label>
-        <label>Baños
-          <input name="banos" type="number" min="1" required>
-        </label>
-      </div>
-      <label>Descripción
-        <input name="descripcion" required>
-      </label>
-      <label>Actualizar fotografía (opcional)
-        <input name="archivoImagen" type="file" accept="image/*" id="imagenEditarPropiedad">
-      </label>
-      <small class="ayuda-edicion">Si no seleccionas una foto, se conservará la actual.</small>
-      <img id="previewImagenEdicion" class="imagen-modal" alt="Fotografía actualizada de la propiedad">
-      <button class="boton boton-dorado" type="submit">Guardar cambios</button>
-    </form>
-  </dialog>
+
   <dialog class="modal" id="modalLogin">
     <button class="cerrar-modal" data-cerrar aria-label="Cerrar">&times;</button>
     <p class="antetitulo">CONTROL DE ACCESO · INMOBILIARIA SAGI</p>
-    <h2 id="tituloModalAuth">Iniciar sesión</h2>
-
-    <div class="pestanas" style="margin-bottom: 16px;">
-      <button type="button" class="pestana activa" id="tabLogin">Iniciar sesión</button>
-      <button type="button" class="pestana" id="tabRegistro">Registrarse</button>
-    </div>
-
-    <!-- FORMULARIO INICIAR SESIÓN -->
+    <h2>Iniciar sesión</h2>
+    <p class="texto-portada" style="margin:0 0 16px;text-align:left;font-size:12px;">
+      Selecciona tu rol para habilitar las vistas y permisos correspondientes.
+    </p>
     <form id="formularioLogin" class="formulario-apilado">
-      <p class="texto-portada" style="margin:0 0 6px;text-align:left;font-size:12px;">
-        Ingresa tu correo y contraseña registrados. Tu rol y permisos se cargarán automáticamente.
-      </p>
-      <label>Correo electrónico
-        <input name="correo" type="email" placeholder="ej. asesor@sagi.mx" required>
+      <label>Correo o usuario
+        <input name="usuario" type="text" placeholder="ej. asesor@sagi.mx" required>
       </label>
       <label>Contraseña
         <input name="password" type="password" placeholder="••••••••" required>
       </label>
-      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
-    </form>
-
-    <!-- FORMULARIO REGISTRAR USUARIO -->
-    <form id="formularioRegistro" class="formulario-apilado oculto">
-      <p class="texto-portada" style="margin:0 0 6px;text-align:left;font-size:12px;">
-        Crea una cuenta con tu correo, contraseña y el rol que desempeñarás en el sistema.
-      </p>
-      <label>Correo electrónico
-        <input name="correo" type="email" placeholder="ej. gerente@sagi.mx" required>
-      </label>
-      <label>Contraseña
-        <input name="password" type="password" minlength="4" placeholder="Mínimo 4 caracteres" required>
-      </label>
       <label>Rol de acceso
-        <select name="rol" id="selectRolRegistro" required>
+        <select name="rol" id="selectRolLogin" required>
           <option value="cliente">Cliente</option>
           <option value="asesor">Asesor</option>
           <option value="valuador">Valuador</option>
@@ -692,9 +534,10 @@
           <option value="gerente">Gerente</option>
         </select>
       </label>
-      <button class="boton boton-dorado" type="submit">Crear cuenta e iniciar sesión</button>
+      <button class="boton boton-dorado" type="submit">Entrar al sistema</button>
     </form>
   </dialog>
+
   <div class="notificacion" id="notificacion" role="status"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
